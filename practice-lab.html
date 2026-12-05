@@ -312,6 +312,7 @@
   </div>
 
   <main class="grid-main">
+    <!-- ฝั่งซ้าย: เลือกหมวด 6 อย่าง + เปลี่ยนโจทย์ + ช่องฝึกเขียนคำตอบ -->
     <section class="card">
       <h2>
         <span>๑. เลือกประเภทที่ทดสอบ & โจทย์ฝึกเขียน</span>
@@ -351,6 +352,7 @@
       </div>
     </section>
 
+    <!-- ฝั่งขวา: ผลตรวจโครงสร้าง + ผลตรวจจาก Gemini + ประวัติ -->
     <section style="display:grid; gap:14px; min-width:0;">
       <div class="card">
         <h2><span>๒. ผลตรวจจุดสำคัญ & โครงสร้างเบื้องต้น (ในเครื่อง)</span></h2>
@@ -398,7 +400,7 @@
           title: 'คำฟ้องอาญา • ร่วมกันเป็นซ่องโจร (ป.อ. ม. ๘๓, ๒๑๐)',
           source: 'อิงแนวข้อสอบเนติฯ สมัยที่ ๖๕ ข้อ ๙ และ ป.วิ.อ. มาตรา ๑๕๘',
           prompt:
-`ข้อเท็จจริงในสำนวนสอบสวนโดยย่อความว่า เมื่อคืนวันศุกร์ที่ ๑๕ มีนาคม ๒๕๕๖ เวลา ๒ นาฬิกา ผู้ต้องหาที่ ๑ ถึงที่ ๑๕ และที่หลบหนีไปอีก ๑ คน ซึ่งยังไม่ได้ตัวมาฟ้อง ได้แต่งตัวอำพรางตนเองโดยสวมชุดสีดำ มีหนวดเคราไหมพรม ปิดหน้า ร่วมปรึกษากันเพื่อที่จะเข้าไปลักทรัพย์ในโรงงานผลิตอาหารกระป๋องของบริษัท อิสระอุตสาหกรรม จำกัด และเพื่อที่จะไปฆ่านายเอกชนเจ้าของโรงงานดังกล่าวเสีย เหตุเกิดที่แขวงบางบางขุนนนท์ เขตบางกอกน้อย กรุงเทพมหานคร แต่เจ้าพนักงานตำรวจจับกุมผู้ต้องหาทั้ง ๑๕ คน ได้ในขณะที่ประชุมปรึกษาหารือกัน ในชั้นสอบสวนผู้ต้องหาทุกคนรับสารภาพและได้รับอนุญาตให้ปล่อยชั่วคราว ให้ร่างคำฟ้องเพื่อฟ้องผู้ต้องหาทุกคนในความผิดฐานซ่องโจร ตามประมวลกฎหมายอาญา มาตรา ๘๓ และมาตรา ๒๑๐ (ร่างเฉพาะความผิดในคำฟ้อง)`
+`ข้อเท็จจริงในสำนวนสอบสวนโดยย่อความว่า เมื่อคืนวันศุกร์ที่ ๑๕ มีนาคม ๒๕๕๖ เวลา ๒ นาฬิกา ผู้ต้องหาที่ ๑ ถึงที่ ๑๕ และที่หลบหนีไปอีก ๑ คน ซึ่งยังไม่ได้ตัวมาฟ้อง ได้แต่งตัวอำพรางตนเองโดยสวมชุดสีดำ มีหนวดเคราไหมพรม ปิดหน้า ร่วมปรึกษากันเพื่อที่จะเข้าไปลักทรัพย์ในโรงงานผลิตอาหารกระป๋องของบริษัท อิสระอุตสาหกรรม จำกัด และเพื่อที่จะไปฆ่านายเอกชนเจ้าของโรงงานดังกล่าวเสีย เหตุเกิดที่แขวงบางขุนนนท์ เขตบางกอกน้อย กรุงเทพมหานคร แต่เจ้าพนักงานตำรวจจับกุมผู้ต้องหาทั้ง ๑๕ คน ได้ในขณะที่ประชุมปรึกษาหารือกัน ในชั้นสอบสวนผู้ต้องหาทุกคนรับสารภาพและได้รับอนุญาตให้ปล่อยชั่วคราว ให้ร่างคำฟ้องเพื่อฟ้องผู้ต้องหาทุกคนในความผิดฐานซ่องโจร ตามประมวลกฎหมายอาญา มาตรา ๘๓ และมาตรา ๒๑๐ (ร่างเฉพาะความผิดในคำฟ้อง)`
         },
         {
           title: 'คำฟ้องอาญา • องค์ประกอบการบรรยายฟ้องตาม ป.วิ.อ. มาตรา ๑๕๘(๕)',
@@ -523,65 +525,53 @@
       showToast('เปลี่ยนโจทย์ใหม่แล้ว');
     }
 
-    async function callGeminiFast(systemInstruction, userPrompt, maxTokens = 900) {
-      const apiKey = (localStorage.getItem(KEY_STORAGE) || '').trim();
-      const modelEl = document.getElementById('geminiModelSelect');
-      const model = (modelEl && modelEl.value) ? modelEl.value.trim() : 'gemini-2.5-flash';
-
-      if (!apiKey) {
-        throw new Error('NO_API_KEY');
-      }
-
-      const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
-      const res = await fetch(endpoint, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          systemInstruction: { parts: [{ text: systemInstruction }] },
-          contents: [{ role: 'user', parts: [{ text: userPrompt }] }],
-          generationConfig: {
-            maxOutputTokens: maxTokens,
-            temperature: 0.35
-          }
-        })
-      });
-
-      const data = await res.json();
-      if (!res.ok) {
-        throw new Error(data.error?.message || `HTTP ${res.status}`);
-      }
-      return data.candidates?.[0]?.content?.parts?.map(p => p.text).join('\n').trim() || '';
-    }
-
     async function generateProblemWithGemini() {
+      const apiKey = (localStorage.getItem(KEY_STORAGE) || '').trim();
       const catSelect = document.getElementById('docTargetSelect');
       const catLabel = catSelect.options[catSelect.selectedIndex].text;
-      const outEl = document.getElementById('geminiReviewOutput');
+      const model = document.getElementById('geminiModelSelect').value;
 
-      const systemInstruction =
-        'คุณเป็นผู้ช่วยติวสอบตั๋วทนายไทย จงสร้างโจทย์ฝึกเขียนคำตอบ 1 ข้อแบบกระชับ ชัดเจน ' +
-        'อิงหลักประมวลกฎหมายและแนวคำพิพากษาฎีกาหรือตำราว่าความ ระบุข้อเท็จจริง คำสั่งให้ร่างเอกสาร ' +
-        'และหัวข้อประเด็นที่ต้องระวัง (ย้ำให้ตรวจตัวบทและฎีกาจริงด้วยตนเองทุกครั้ง)';
+      if (!apiKey) {
+        showToast('ยังไม่ได้ใส่ Gemini API Key — ใช้ปุ่ม "เปลี่ยนโจทย์" ในเครื่องหรือใส่ API Key ก่อนได้ครับ');
+        return;
+      }
+
+      const outEl = document.getElementById('geminiReviewOutput');
+      outEl.textContent = `กำลังให้ Gemini สร้างโจทย์ฝึกเขียน "${catLabel}" ที่อิงหลักกฎหมายและแนวคำพิพากษาฎีกา...`;
+
+      const systemInstruction = `คุณเป็นผู้ช่วยติวสอบตั๋วทนายและผู้ช่วยจัดทำเอกสารทางกฎหมายไทย
+จงสร้าง "โจทย์ฝึกเขียนคำตอบ" สำหรับหมวดเอกสารที่ผู้เรียนเลือก โดย:
+1. ตั้งข้อเท็จจริงที่เป็นเหตุการณ์สมจริงและท้าทายการร่างคำคู่ความ/เอกสารทางกฎหมายไทย
+2. อิงหลักประมวลกฎหมายและแนวคำพิพากษาฎีกาหรือตำราว่าความที่น่าเชื่อถือ โดยระบุประเด็นกฎหมาย/แนวฎีกาที่เกี่ยวข้องคร่าวๆ เพื่อให้ผู้เรียนนำไปค้นคว้าตรวจทานต่อ
+3. ระบุคำสั่งให้ชัดเจนว่าให้ร่างเอกสารใด และมีจุดใดที่ต้องระวังเป็นพิเศษ
+4. ลงท้ายด้วยคำเตือนว่าผู้เรียนต้องตรวจตัวบทกฎหมายและเลข/เนื้อหาคำพิพากษาฎีกาด้วยตนเองทุกครั้ง`;
 
       try {
-        outEl.textContent = `กำลังสร้างโจทย์ "${catLabel}"...`;
-        const generated = await callGeminiFast(systemInstruction, `สร้างโจทย์ 1 ข้อสำหรับหมวด: ${catLabel}`, 700);
-        if (!generated) {
-          throw new Error('ไม่ได้รับข้อความโจทย์จาก Gemini');
+        const res = await fetch(
+          `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`,
+          {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              systemInstruction: { parts: [{ text: systemInstruction }] },
+              contents: [{ role: 'user', parts: [{ text: `ขอโจทย์ฝึกเขียนคำตอบ 1 ข้อ สำหรับหมวด: ${catLabel}` }] }]
+            })
+          }
+        );
+
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error?.message || `HTTP ${res.status}`);
+
+        const generated = data.candidates?.[0]?.content?.parts?.map(p => p.text).join('\n') || '';
+        if (generated) {
+          document.getElementById('problemPrompt').value = generated;
+          document.getElementById('problemSourceNote').textContent =
+            `โจทย์สร้างใหม่โดย Gemini (${catLabel}) • กรุณาตรวจสอบตัวบทและคำพิพากษาฎีกาด้วยตนเองทุกครั้ง`;
+          outEl.textContent = 'สร้างโจทย์ใหม่ลงในช่องซ้ายเรียบร้อยแล้วครับ ลองพิมพ์คำตอบแล้วกด "ให้ Gemini ตรวจ" เพื่อรับข้อเสนอแนะได้เลย';
+          showToast('สร้างโจทย์ใหม่เสร็จแล้ว');
         }
-        document.getElementById('problemPrompt').value = generated;
-        document.getElementById('problemSourceNote').textContent =
-          `โจทย์สร้างใหม่โดย Gemini (${catLabel}) — ควรตรวจสอบตัวบทและฎีกาจริงด้วยตนเองเสมอ`;
-        outEl.textContent = 'สร้างโจทย์ใหม่เรียบร้อยแล้วครับ ลองพิมพ์คำตอบแล้วกด "ให้ Gemini ตรวจ" ได้เลย';
-        showToast('สร้างโจทย์ใหม่เสร็จแล้ว');
       } catch (err) {
-        if (err.message === 'NO_API_KEY') {
-          showToast('กรุณาใส่ Gemini API Key ก่อนครับ');
-          return;
-        }
-        outEl.textContent =
-          `สร้างโจทย์ไม่สำเร็จ: ${err.message}\n\n` +
-          'หากขึ้น Failed to fetch ให้ลองปิด Ad Blocker/Shield ในเบราว์เซอร์ ตรวจชื่อโมเดลในช่องด้านบน หรือกด F12 ดูแท็บ Console/Network ครับ';
+        outEl.textContent = `เกิดข้อผิดพลาดในการสร้างโจทย์: ${err.message}`;
         showToast('สร้างโจทย์ไม่สำเร็จ');
       }
     }
@@ -640,40 +630,56 @@
     }
 
     async function askGeminiReview() {
+      const apiKey = (localStorage.getItem(KEY_STORAGE) || '').trim();
       const promptText = (document.getElementById('problemPrompt').value || '').trim();
       const answerText = (document.getElementById('userDraftAnswer').value || '').trim();
       const catSelect = document.getElementById('docTargetSelect');
       const catLabel = catSelect.options[catSelect.selectedIndex].text;
-      const outEl = document.getElementById('geminiReviewOutput');
+      const model = document.getElementById('geminiModelSelect').value;
 
+      if (!apiKey) {
+        showToast('กรุณาใส่ Gemini API Key ก่อนใช้งานการตรวจด้วย AI');
+        return;
+      }
       if (!answerText) {
         showToast('กรุณาพิมพ์คำตอบหรือร่างเอกสารก่อนกดตรวจ');
         return;
       }
 
-      const systemInstruction =
-        'คุณเป็นผู้ช่วยตรวจร่างกฎหมายไทย ตอบสั้นกระชับ ตรงประเด็น แบ่งเป็น 3 หัวข้อ:\n' +
-        '1. จุดที่ทำได้ดี (ไม่เกิน 2 ข้อสั้น)\n' +
-        '2. จุดที่ขาด/เสี่ยงผิดหลักหรือข้อสอบ (ระบุเฉพาะจุดสำคัญ)\n' +
-        '3. ตัวบท/ฎีกา/ตำราที่ควรกลับไปตรวจเพิ่ม\n' +
-        'ย้ำสั้นๆ ว่าต้องตรวจตัวบทและฎีกาจริงด้วยตนเองเสมอ';
+      const outEl = document.getElementById('geminiReviewOutput');
+      outEl.textContent = 'กำลังส่งร่างให้ Gemini ช่วยตรวจทานและวิเคราะห์จุดสำคัญ...';
+
+      const systemInstruction = `คุณเป็นผู้ช่วยติวสอบตั๋วทนายและผู้ช่วยตรวจร่างเอกสารทางกฎหมายไทย (อิงหลักการว่าความ การจัดทำเอกสารทางกฎหมาย และแนวคำพิพากษาฎีกา)
+หน้าที่ของคุณคือตรวจ "คำตอบหรือร่างที่ผู้เรียนเขียน" สำหรับหมวด "${catLabel}" เทียบกับ "โจทย์/ข้อเท็จจริง" โดยจัดหัวข้อชัดเจนดังนี้:
+1. จุดที่เขียนได้ดีและตรงประเด็น
+2. จุดที่อาจขาดองค์ประกอบ / ขาดรายละเอียด / มีความเสี่ยงทางกฎหมายหรือข้อสอบ (เช่น การบรรยายฟ้อง องค์ประกอบความผิด อายุความ ดอกเบี้ย ระยะเวลาบอกกล่าว ความสอดคล้องของคำขอท้าย หรือข้อมูลที่โจทย์ไม่ได้ให้มา)
+3. ข้อเสนอแนะให้กลับไปตรวจตัวบทกฎหมาย / คำพิพากษาฎีกา / ตำราว่าความเพิ่มเติม
+หมายเหตุ: ย้ำเสมอว่าเป็นเพียงข้อเสนอแนะเพื่อช่วยตรวจทาน ผู้ร่างต้องตรวจสอบตัวบทและฎีกาปัจจุบันด้วยตนเองเสมอ`;
+
+      const fullPrompt = `หมวดที่ทดสอบ: ${catLabel}\nโจทย์ / ข้อเท็จจริง:\n${promptText || '(ไม่ได้ระบุโจทย์)'}\n\n---\nคำตอบ / แบบร่างของผู้เรียน:\n${answerText}`;
 
       try {
-        outEl.textContent = 'กำลังตรวจคำตอบแบบกระชับ...';
-        const replyText = await callGeminiFast(
-          systemInstruction,
-          `หมวด: ${catLabel}\nโจทย์:\n${promptText || '-'}\n\nคำตอบ:\n${answerText}`,
-          900
+        const res = await fetch(
+          `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`,
+          {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              systemInstruction: { parts: [{ text: systemInstruction }] },
+              contents: [{ role: 'user', parts: [{ text: fullPrompt }] }]
+            })
+          }
         );
-        outEl.textContent = replyText || 'ไม่ได้รับข้อความตอบกลับ';
-        showToast('ตรวจคำตอบเสร็จแล้ว');
+
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error?.message || `HTTP ${res.status}`);
+
+        const replyText = data.candidates?.[0]?.content?.parts?.map(p => p.text).join('\n') || 'ไม่ได้รับข้อความตอบกลับ';
+        outEl.textContent = replyText;
+        showToast('Gemini ตรวจร่างเสร็จแล้ว');
       } catch (err) {
-        if (err.message === 'NO_API_KEY') {
-          showToast('กรุณาใส่ Gemini API Key ก่อนครับ');
-          return;
-        }
-        outEl.textContent = `เกิดข้อผิดพลาดในการตรวจ: ${err.message}`;
-        showToast('ตรวจคำตอบไม่สำเร็จ');
+        outEl.textContent = `เกิดข้อผิดพลาดในการเชื่อมต่อ Gemini API: ${err.message}\n\nคำแนะนำ: ตรวจสอบว่าใส่ API Key ถูกต้อง และบัญชี/โปรเจกต์เปิดใช้งาน Gemini API แล้ว`;
+        showToast('เชื่อมต่อ Gemini ไม่สำเร็จ');
       }
     }
 
@@ -768,3 +774,5 @@
   </script>
 </body>
 </html>
+
+
