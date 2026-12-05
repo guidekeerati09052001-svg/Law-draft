@@ -240,9 +240,9 @@
   <div class="api-bar">
     <strong>Gemini API Key (เก็บในเครื่อง):</strong>
     <input id="geminiKeyInput" type="password" placeholder="วาง Gemini API Key ของคุณที่นี่ (บันทึกเฉพาะเครื่องนี้)" onchange="saveApiKey()">
-    <select id="geminiModelSelect" style="width:auto;">
-      <option value="gemini-2.5-flash">gemini-2.5-flash (เร็ว เหมาะกับตรวจร่าง)</option>
-      <option value="gemini-2.5-pro">gemini-2.5-pro (วิเคราะห์ละเอียด)</option>
+<select id="geminiModelSelect" style="width:auto;">
+      <option value="gemini-3.8-flash" selected>gemini-3.8-flash (แนะนำ • เร็วและตรวจร่างได้ดี)</option>
+      <option value="gemini-2.5-flash">gemini-2.5-flash (สำรอง)</option>
     </select>
     <button class="btn" onclick="clearApiKey()">ล้าง Key</button>
     <span id="keyStatusText" style="color:#94a3b8;">ยังไม่ได้ใส่ Key (ใช้ตรวจโครงสร้างในเครื่องได้ทันที)</span>
