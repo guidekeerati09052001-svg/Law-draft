@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Legal Draft Studio V2 • ผู้ช่วยร่างคำฟ้องและเอกสารกฎหมายครบทุกแขนง</title>
+  <title>Legal Draft Studio V3 • ผู้ช่วยร่างคำฟ้องและเอกสารกฎหมาย</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&family=Sarabun:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #f1f5f9;
+      --bg: #eef2f6;
       --surface: #ffffff;
       --surface-2: #f8fafc;
       --border: #cbd5e1;
@@ -24,12 +24,52 @@
     }
 
     * { box-sizing: border-box; }
-    body {
+    html, body {
       margin: 0;
+      padding: 0;
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
       font-family: 'Noto Sans Thai', sans-serif;
       background: var(--bg);
       color: var(--text);
       line-height: 1.5;
+    }
+
+    /* Splash Overlay */
+    #legalSplash {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: linear-gradient(145deg, #0f172a 0%, #1e3a8a 100%);
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      opacity: 1;
+      visibility: visible;
+      transition: opacity 360ms ease, visibility 360ms ease;
+    }
+    #legalSplash.hide {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .splash-icon {
+      width: 72px;
+      height: 72px;
+      border-radius: 20px;
+      background: rgba(255,255,255,0.12);
+      display: grid;
+      place-items: center;
+      font-size: 34px;
+      animation: splashPop 650ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    @keyframes splashPop {
+      0% { transform: scale(0.84); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
     }
 
     .topbar {
@@ -38,91 +78,85 @@
       z-index: 50;
       background: #0f172a;
       color: #fff;
-      padding: 10px 16px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.18);
-    }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-    .brand-badge {
-      background: linear-gradient(135deg, #2563eb, #0d9488);
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
-      display: grid;
-      place-items: center;
-      font-size: 18px;
-    }
-    .brand h1 { margin: 0; font-size: 15px; font-weight: 700; }
-    .brand p { margin: 0; font-size: 11px; color: #94a3b8; }
-
-    .toolbar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 6px;
-    }
-    .btn {
-      border: 1px solid rgba(255,255,255,0.2);
-      background: rgba(255,255,255,0.1);
-      color: #fff;
-      padding: 6px 11px;
-      border-radius: 8px;
-      font-family: inherit;
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: 0.15s;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-    }
-    .btn:hover { background: rgba(255,255,255,0.2); }
-    .btn-primary { background: #2563eb; border-color: #3b82f6; }
-    .btn-primary:hover { background: #1d4ed8; }
-    .btn-success { background: #0d9488; border-color: #14b8a6; }
-    .btn-success:hover { background: #0f766e; }
-    .btn-light {
-      background: #fff;
-      color: #0f172a;
-      border-color: var(--border);
-    }
-    .btn-light:hover { background: #f1f5f9; }
-
-    /* Doc Type Switcher Strip */
-    .doc-type-strip {
-      background: #e2e8f0;
-      border-bottom: 1px solid var(--border);
-      padding: 8px 16px;
+      padding: 10px 14px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.18);
     }
-    .doc-tabs {
+    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .brand-badge {
+      background: linear-gradient(135deg, #2563eb, #0d9488);
+      width: 36px; height: 36px; border-radius: 10px;
+      display: grid; place-items: center; font-size: 18px; flex-shrink: 0;
+    }
+    .brand h1 { margin: 0; font-size: 14px; font-weight: 700; }
+    .brand p { margin: 0; font-size: 11px; color: #94a3b8; }
+
+    .toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+    .btn {
+      border: 1px solid rgba(255,255,255,0.2);
+      background: rgba(255,255,255,0.1);
+      color: #fff;
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transform: none !important;
+    }
+    .btn:hover { background: rgba(255,255,255,0.2); }
+    .btn-primary { background: #2563eb; border-color: #3b82f6; }
+    .btn-success { background: #0d9488; border-color: #14b8a6; }
+    .btn-light { background: #fff; color: #0f172a; border-color: var(--border); }
+
+    /* Fixed Doc Type Tabs (no expansion on click) */
+    .doc-type-strip {
+      background: #e2e8f0;
+      border-bottom: 1px solid var(--border);
+      padding: 8px 14px;
       display: flex;
       flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      width: 100%;
+    }
+    .doc-tabs {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
       gap: 6px;
+      width: 100%;
+    }
+    @media (max-width: 820px) {
+      .doc-tabs {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+    @media (max-width: 480px) {
+      .doc-tabs {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
     }
     .doc-tab {
       border: 1px solid #94a3b8;
       background: #fff;
       color: #1e293b;
-      padding: 6px 12px;
+      padding: 7px 8px;
       border-radius: 9px;
       font-family: inherit;
       font-size: 12px;
       font-weight: 700;
       cursor: pointer;
-      transition: 0.15s;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      transform: none !important;
     }
     .doc-tab.active {
       background: #1e3a8a;
@@ -132,14 +166,15 @@
 
     .workspace {
       display: grid;
-      grid-template-columns: 1fr 1.08fr;
-      gap: 16px;
-      max-width: 1560px;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
+      gap: 14px;
+      max-width: 1580px;
       margin: 0 auto;
-      padding: 14px 16px 20px;
+      padding: 14px;
+      width: 100%;
     }
     @media (max-width: 1024px) {
-      .workspace { grid-template-columns: 1fr; }
+      .workspace { grid-template-columns: minmax(0, 1fr); }
     }
 
     .panel {
@@ -147,10 +182,10 @@
       border: 1px solid var(--border);
       border-radius: 14px;
       overflow: hidden;
-      box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+      min-width: 0;
     }
     .panel-header {
-      padding: 11px 16px;
+      padding: 10px 14px;
       background: var(--surface-2);
       border-bottom: 1px solid var(--border);
       display: flex;
@@ -162,13 +197,11 @@
     .panel-header h2 { margin: 0; font-size: 14px; color: var(--primary); }
 
     .form-body {
-      padding: 16px;
-      max-height: calc(100vh - 190px);
+      padding: 14px;
+      max-height: calc(100vh - 220px);
       overflow-y: auto;
     }
-    @media (max-width: 1024px) {
-      .form-body { max-height: none; }
-    }
+    @media (max-width: 1024px) { .form-body { max-height: none; } }
 
     .section-title {
       font-size: 13px;
@@ -182,162 +215,104 @@
 
     .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
     .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
-    @media (max-width: 600px) {
-      .grid-2, .grid-3 { grid-template-columns: 1fr; }
-    }
+    @media (max-width: 600px) { .grid-2, .grid-3 { grid-template-columns: minmax(0, 1fr); } }
 
-    .field { margin-bottom: 10px; }
+    .field { margin-bottom: 10px; min-width: 0; }
     .field label {
-      display: block;
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--muted);
-      margin-bottom: 4px;
+      display: block; font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 4px;
     }
-    .field input, .field textarea, .field select {
-      width: 100%;
-      padding: 8px 10px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      font-family: inherit;
-      font-size: 13px;
-      color: var(--text);
-      background: #fff;
+    .field input, .field textarea {
+      width: 100%; min-width: 0; padding: 8px 10px;
+      border: 1px solid var(--border); border-radius: 8px;
+      font-family: inherit; font-size: 13px; color: var(--text); background: #fff;
     }
-    .field input:focus, .field textarea:focus, .field select:focus {
-      outline: none;
-      border-color: #2563eb;
-      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
-    }
-    .field textarea { min-height: 84px; resize: vertical; }
+    .field textarea { min-height: 82px; resize: vertical; }
 
     .note-box {
-      background: #eff6ff;
-      border: 1px solid #bfdbfe;
-      color: #1e40af;
-      border-radius: 10px;
-      padding: 9px 12px;
-      font-size: 12px;
-      margin-bottom: 12px;
+      background: #eff6ff; border: 1px solid #bfdbfe; color: #1e40af;
+      border-radius: 10px; padding: 9px 12px; font-size: 12px; margin-bottom: 12px;
     }
 
     .checklist-bar {
-      padding: 9px 14px;
-      background: #f8fafc;
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
+      padding: 8px 14px; background: #f8fafc; border-bottom: 1px solid var(--border);
+      display: flex; flex-wrap: wrap; gap: 6px;
     }
-    .check-pill {
-      font-size: 11px;
-      font-weight: 600;
-      padding: 3px 9px;
-      border-radius: 999px;
-    }
+    .check-pill { font-size: 11px; font-weight: 600; padding: 3px 9px; border-radius: 999px; }
     .check-pill.ok { background: var(--ok-bg); color: var(--ok-text); }
     .check-pill.warn { background: var(--warn-bg); color: var(--warn-text); }
 
     .preview-scroll {
-      background: #cbd5e1;
-      padding: 18px;
-      max-height: calc(100vh - 190px);
-      overflow-y: auto;
+      background: #cbd5e1; padding: 16px;
+      max-height: calc(100vh - 220px); overflow-y: auto;
     }
-    @media (max-width: 1024px) {
-      .preview-scroll { max-height: none; padding: 10px; }
-    }
+    @media (max-width: 1024px) { .preview-scroll { max-height: none; padding: 10px; } }
 
     .court-page {
-      background: #fff;
-      color: #000;
-      font-family: 'Sarabun', serif;
-      font-size: 15.5px;
-      line-height: 1.65;
-      width: 100%;
-      max-width: 794px;
-      margin: 0 auto;
-      padding: 40px 46px;
-      box-shadow: 0 6px 20px rgba(0,0,0,0.16);
+      background: #fff; color: #000;
+      font-family: 'Sarabun', serif; font-size: 15.5px; line-height: 1.62;
+      width: 100%; max-width: 794px; margin: 0 auto;
+      padding: 36px 44px; box-shadow: 0 6px 20px rgba(0,0,0,0.16);
       border: 1px solid #94a3b8;
     }
-    @media (max-width: 600px) {
-      .court-page { padding: 22px 18px; font-size: 14px; }
-    }
+    @media (max-width: 600px) { .court-page { padding: 20px 16px; font-size: 14px; } }
 
-    .court-header-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 8px;
-      margin-bottom: 8px;
+    .court-top-row {
+      display: flex; justify-content: space-between; align-items: flex-start; gap: 8px;
     }
-    .court-emblem {
-      text-align: center;
-      font-weight: 700;
-      font-size: 13px;
-      border: 1px solid #475569;
-      padding: 3px 9px;
-      border-radius: 6px;
+    .form-badge-box {
+      border: 1px solid #334155; padding: 4px 10px; font-size: 12.5px; font-weight: 700; text-align: center;
     }
-    .court-center-meta { text-align: center; margin: 6px 0 12px; }
-    .party-box {
-      border-top: 1px solid #000;
-      border-bottom: 1px solid #000;
-      padding: 7px 0;
-      margin: 10px 0;
+    .court-center { text-align: center; margin: 4px 0 12px; }
+    .party-bracket {
+      border-top: 1px solid #000; border-bottom: 1px solid #000;
+      padding: 8px 0; margin: 10px 0;
     }
-    .party-row { display: flex; justify-content: space-between; margin: 3px 0; }
+    .party-line { display: flex; justify-content: space-between; margin: 4px 0; }
     .indent { text-indent: 2.5em; margin: 6px 0; text-align: justify; }
     .dotted { border-bottom: 1px dotted #334155; padding: 0 4px; font-weight: 600; }
-    .sig-block { margin-top: 22px; text-align: right; }
-    .page-divider {
-      border-top: 2px dashed #64748b;
-      margin: 20px 0 14px;
-      padding-top: 6px;
-      font-size: 12px;
-      color: #475569;
-      text-align: center;
+    .sig-right { margin-top: 20px; text-align: right; }
+    .divider-label {
+      border-top: 2px dashed #64748b; margin: 18px 0 12px; padding-top: 6px;
+      text-align: center; font-size: 12px; color: #475569;
+    }
+    .flip-box {
+      border: 1px solid #64748b; padding: 12px 14px; margin-top: 10px; background: #fafafa;
     }
 
     .toast {
-      position: fixed;
-      bottom: 18px;
-      right: 18px;
-      background: #0f172a;
-      color: #fff;
-      padding: 10px 14px;
-      border-radius: 10px;
-      font-size: 13px;
-      box-shadow: 0 8px 24px rgba(0,0,0,0.25);
-      opacity: 0;
-      pointer-events: none;
-      transition: 0.2s;
-      z-index: 999;
+      position: fixed; bottom: 16px; right: 16px; background: #0f172a; color: #fff;
+      padding: 10px 14px; border-radius: 10px; font-size: 13px; opacity: 0;
+      pointer-events: none; transition: 0.2s; z-index: 9999;
     }
     .toast.show { opacity: 1; }
 
     @media print {
       body { background: #fff; }
-      .topbar, .doc-type-strip, .form-panel, .preview-header, .checklist-bar, .toast { display: none !important; }
+      #legalSplash, .topbar, .doc-type-strip, .form-panel, .preview-header, .checklist-bar, .toast { display: none !important; }
       .workspace { display: block; padding: 0; max-width: none; }
-      .panel { border: none; box-shadow: none; }
+      .panel { border: none; }
       .preview-scroll { background: #fff; padding: 0; max-height: none; overflow: visible; }
       .court-page { box-shadow: none; border: none; margin: 0; padding: 15mm 18mm; max-width: none; }
+      .flip-box { background: #fff; }
     }
   </style>
 </head>
 <body>
 
+  <div id="legalSplash">
+    <div class="splash-icon">⚖️</div>
+    <div style="font-weight:700; font-size:17px;">Legal Draft Studio</div>
+    <div style="font-size:12px; color:#cbd5e1;">ผู้ช่วยร่างคำฟ้องและเอกสารทางกฎหมาย • แบบพิมพ์ศาล & ตำราว่าความ</div>
+  </div>
+
   <header class="topbar">
     <div class="brand">
       <div class="brand-badge">⚖️</div>
       <div>
-        <h1>Legal Draft Studio V2 • ผู้ช่วยร่างเอกสารและคำฟ้องครบทุกแขนง</h1>
-        <p>รองรับ แพ่ง • อาญา • คำให้การ • คำร้อง/คำแถลง • หนังสือบอกกล่าวทวงถาม | อิงแบบพิมพ์ศาล & ตำราว่าความ</p>
+        <h1>Legal Draft Studio V3 • ผู้ช่วยร่างคำฟ้องและเอกสารกฎหมาย</h1>
+        <p>อัปเดตฟอร์มคำฟ้องแพ่ง ๔ หน้า & หนังสือบอกกล่าวตามแบบตัวอย่าง</p>
       </div>
     </div>
-
     <div class="toolbar">
       <button class="btn" onclick="loadSampleForCurrentDoc()">📘 โหลดตัวอย่างหมวดนี้</button>
       <button class="btn" onclick="clearCurrentFields()">🧹 ล้างข้อมูล</button>
@@ -350,14 +325,14 @@
 
   <div class="doc-type-strip">
     <div class="doc-tabs" id="docTabs">
-      <button class="doc-tab active" data-doc="civil_plaint" onclick="selectDocType('civil_plaint')">๑. คำฟ้องแพ่ง (แบบ ๔, ๕)</button>
-      <button class="doc-tab" data-doc="criminal_plaint" onclick="selectDocType('criminal_plaint')">๒. คำฟ้องอาญา (แบบ ๔, ๖)</button>
-      <button class="doc-tab" data-doc="defense" onclick="selectDocType('defense')">๓. คำให้การจำเลย (แบบ ๑๑)</button>
-      <button class="doc-tab" data-doc="petition" onclick="selectDocType('petition')">๔. คำร้อง / คำแถลง (แบบ ๗)</button>
-      <button class="doc-tab" data-doc="notice" onclick="selectDocType('notice')">๕. หนังสือบอกกล่าวทวงถาม</button>
+      <button class="doc-tab active" data-doc="civil_plaint" onclick="selectDocType('civil_plaint')">คำฟ้องแพ่ง</button>
+      <button class="doc-tab" data-doc="criminal_plaint" onclick="selectDocType('criminal_plaint')">คำฟ้องอาญา</button>
+      <button class="doc-tab" data-doc="defense" onclick="selectDocType('defense')">คำให้การจำเลย</button>
+      <button class="doc-tab" data-doc="petition" onclick="selectDocType('petition')">คำร้อง / คำแถลง</button>
+      <button class="doc-tab" data-doc="notice" onclick="selectDocType('notice')">หนังสือบอกกล่าว</button>
     </div>
 
-    <div style="display:flex; gap:6px; align-items:center;">
+    <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
       <select id="savedDraftsSelect" onchange="loadSavedDraft(this.value)" style="padding:5px 8px; border-radius:8px; border:1px solid #94a3b8; font-size:12px; background:#fff;">
         <option value="">-- แบบร่างที่บันทึกไว้ --</option>
       </select>
@@ -390,16 +365,14 @@
 
   <script>
     const DOC_META = {
-      civil_plaint: { title: 'ฟอร์มร่างคำฟ้องคดีแพ่ง', badge: 'แบบพิมพ์ศาล แบบ ๔ & แบบ ๕' },
-      criminal_plaint: { title: 'ฟอร์มร่างคำฟ้องคดีอาญา', badge: 'แบบพิมพ์ศาล แบบ ๔ & แบบ ๖ (ป.วิ.อ. ม. ๑๕๘)' },
-      defense: { title: 'ฟอร์มร่างคำให้การจำเลย', badge: 'แบบพิมพ์ศาล แบบ ๑๑' },
-      petition: { title: 'ฟอร์มร่างคำร้อง / คำแถลง', badge: 'แบบพิมพ์ศาล แบบ ๗' },
-      notice: { title: 'ฟอร์มร่างหนังสือบอกกล่าวทวงถาม', badge: 'เอกสารนอกศาล (Notice)' }
+      civil_plaint: { title: 'ฟอร์มคำฟ้องคดีแพ่ง (แบบ ๔, ๕ และท้ายคำฟ้อง)', badge: 'อิงตัวอย่างหน้า ๒๓–๒๖' },
+      criminal_plaint: { title: 'ฟอร์มคำฟ้องคดีอาญา (แบบ ๔ และ ๖)', badge: 'ป.วิ.อ. ม. ๑๕๘' },
+      defense: { title: 'ฟอร์มคำให้การจำเลย (แบบ ๑๑)', badge: 'คำคู่ความต่อสู้' },
+      petition: { title: 'ฟอร์มคำร้อง / คำแถลง (แบบ ๗)', badge: 'คำร้องทั่วไป / ระหว่างพิจารณา' },
+      notice: { title: 'ฟอร์มหนังสือบอกกล่าว (Notice)', badge: 'อิงตัวอย่างหนังสือบอกกล่าวบังคับจำนอง' }
     };
 
     let currentDoc = 'civil_plaint';
-
-    // เก็บข้อมูลแยกตามประเภทเอกสาร
     const store = {
       civil_plaint: {},
       criminal_plaint: {},
@@ -447,7 +420,7 @@
       return Number(num || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
     }
 
-    function getFieldVal(key, fallback = '....................................') {
+    function getVal(key, fallback = '....................................') {
       const v = (store[currentDoc][key] || '').trim();
       return v ? v : fallback;
     }
@@ -462,259 +435,227 @@
         const total = +(p + acc).toFixed(2);
         store.civil_plaint.prayer1 = `ให้จำเลยชำระเงินจำนวน ${formatMoney(total)} บาท (${numberToThaiText(total)}) ให้กับโจทก์`;
         store.civil_plaint.prayer2 = `ให้จำเลยชำระดอกเบี้ยในอัตราร้อยละ ${rate} ต่อปี ของต้นเงินจำนวน ${formatMoney(p)} บาท (${numberToThaiText(p)}) นับถัดจากวันฟ้องเป็นต้นไป จนกว่าจะชำระเงินให้แก่โจทก์เสร็จสิ้น`;
-        const p1El = document.getElementById('f_prayer1');
-        const p2El = document.getElementById('f_prayer2');
-        const totEl = document.getElementById('f_totalDisplay');
-        if (p1El) p1El.value = store.civil_plaint.prayer1;
-        if (p2El) p2El.value = store.civil_plaint.prayer2;
-        if (totEl) totEl.value = `${formatMoney(total)} บาท (${numberToThaiText(total)})`;
+        const p1 = document.getElementById('f_prayer1');
+        const p2 = document.getElementById('f_prayer2');
+        const tot = document.getElementById('f_totalDisplay');
+        if (p1) p1.value = store.civil_plaint.prayer1;
+        if (p2) p2.value = store.civil_plaint.prayer2;
+        if (tot) tot.value = `${formatMoney(total)} บาท (${numberToThaiText(total)})`;
       }
 
       renderPreview();
     }
 
-    function fieldInput(label, key, placeholder = '', type = 'text', extraAttr = '') {
-      const val = store[currentDoc][key] || '';
+    function inp(label, key, placeholder = '', type = 'text', extra = '') {
+      const v = store[currentDoc][key] || '';
       return `
         <div class="field">
           <label>${label}</label>
-          <input id="f_${key}" type="${type}" value="${val.replace(/"/g, '&quot;')}" placeholder="${placeholder}" ${extraAttr} oninput="onInputChange('${key}', this.value)">
+          <input id="f_${key}" type="${type}" value="${v.replace(/"/g, '&quot;')}" placeholder="${placeholder}" ${extra} oninput="onInputChange('${key}', this.value)">
         </div>
       `;
     }
 
-    function fieldTextarea(label, key, placeholder = '') {
-      const val = store[currentDoc][key] || '';
+    function ta(label, key, placeholder = '') {
+      const v = store[currentDoc][key] || '';
       return `
         <div class="field">
           <label>${label}</label>
-          <textarea id="f_${key}" placeholder="${placeholder}" oninput="onInputChange('${key}', this.value)">${val}</textarea>
+          <textarea id="f_${key}" placeholder="${placeholder}" oninput="onInputChange('${key}', this.value)">${v}</textarea>
         </div>
       `;
     }
 
     function buildFormHTML() {
       const d = store[currentDoc];
+
       if (currentDoc === 'civil_plaint') {
         const p = parseFloat(d.principal) || 0;
         const acc = parseFloat(d.accruedInterest) || 0;
         const total = +(p + acc).toFixed(2);
         return `
-          <div class="note-box"><strong>หลักว่าความ (แพ่ง):</strong> แยกมูลหนี้ การผิดนัด/บอกกล่าว คำนวณเงินต้นและดอกเบี้ยถึงวันฟ้องให้ชัด และให้คำขอท้ายข้อ ๒ คิดดอกเบี้ยเฉพาะจาก "เงินต้น"</div>
           <div class="section-title">๑. หัวคำฟ้อง (แบบ ๔)</div>
           <div class="grid-2">
-            ${fieldInput('ชื่อศาล', 'courtName', 'ศาลแพ่ง')}
-            ${fieldInput('คดีหมายเลขดำที่', 'blackCaseNo', 'พ. ........ / ๒๕๖๙')}
+            ${inp('ศาล', 'courtName', 'แพ่ง')}
+            ${inp('คดีหมายเลขดำที่', 'blackCaseNo', 'พ. ........ / ๒๕๖๓')}
           </div>
           <div class="grid-3">
-            ${fieldInput('วันที่ยื่นฟ้อง', 'filingDay', '๒๙')}
-            ${fieldInput('เดือน', 'filingMonth', 'กันยายน')}
-            ${fieldInput('พ.ศ.', 'filingYear', '๒๕๖๙')}
+            ${inp('วันที่', 'filingDay', '๒๙')}
+            ${inp('เดือน', 'filingMonth', 'กันยายน')}
+            ${inp('พุทธศักราช', 'filingYear', '๒๕๖๓')}
           </div>
-          ${fieldInput('ข้อหาหรือฐานความผิด', 'causeOfAction', 'เช่น ผิดสัญญากู้ยืมเงิน, ละเมิด')}
-
-          <div class="section-title">๒. คู่ความ (โจทก์ / จำเลย)</div>
           <div class="grid-2">
-            ${fieldInput('ชื่อ-นามสกุล โจทก์', 'pName')}
-            ${fieldInput('เลขบัตรประชาชน โจทก์', 'pId', 'x-xxxx-xxxxx-xx-x')}
+            ${inp('โจทก์ (ในช่องระหว่าง)', 'pName')}
+            ${inp('จำเลย (ในช่องระหว่าง)', 'dName')}
           </div>
-          ${fieldInput('รายละเอียด/ที่อยู่ โจทก์', 'pDetail', 'เชื้อชาติ สัญชาติ อาชีพ อายุ ที่อยู่...')}
+          ${inp('ข้อหาหรือฐานความผิด', 'causeOfAction', 'ผิดสัญญากู้ยืมเงิน')}
+
+          <div class="section-title">๒. รายละเอียดโจทก์ และ จำเลย</div>
           <div class="grid-2">
-            ${fieldInput('ชื่อ-นามสกุล จำเลย', 'dName')}
-            ${fieldInput('เลขบัตรประชาชน จำเลย', 'dId', 'x-xxxx-xxxxx-xx-x')}
+            ${inp('เลขประจำตัวประชาชน โจทก์', 'pId', '๑-๐๐๐๐-๐๐๐๐๐-๐๐-๐')}
+            ${inp('เชื้อชาติ / สัญชาติ โจทก์', 'pRaceNat', 'เชื้อชาติ ไทย สัญชาติ ไทย')}
           </div>
-          ${fieldInput('รายละเอียด/ที่อยู่ จำเลย', 'dDetail', 'เชื้อชาติ สัญชาติ อาชีพ อายุ ที่อยู่...')}
+          <div class="grid-2">
+            ${inp('อาชีพ / อายุ โจทก์', 'pOccAge', 'อาชีพ ค้าขาย อายุ ๕๐ ปี')}
+            ${inp('ที่อยู่ โจทก์', 'pAddress', 'อยู่บ้านเลขที่ ๑ หมู่ที่ ๑ ถนนรัชดาภิเษก แขวงวงศ์สว่าง เขตบางซื่อ กรุงเทพมหานคร ๑๐๘๐๐')}
+          </div>
+          ${inp('โทรศัพท์ / โทรสาร / ไปรษณีย์อิเล็กทรอนิกส์ โจทก์', 'pContact', 'โทรศัพท์ - โทรสาร - ไปรษณีย์อิเล็กทรอนิกส์ -')}
 
-          <div class="section-title">๓. ข้อความตามที่จะกล่าวต่อไปนี้</div>
-          ${fieldTextarea('ข้อ ๑. มูลแห่งคดี / สัญญา / เอกสารท้ายฟ้อง', 'clause1')}
-          ${fieldTextarea('ข้อ ๒. การผิดนัด / ทวงถาม / หนังสือบอกกล่าว', 'clause2')}
-          ${fieldTextarea('ความเสียหายและขอพึ่งบารมีศาล', 'damageSummary')}
+          <div class="grid-2">
+            ${inp('เลขประจำตัวประชาชน จำเลย', 'dId', '๑-๐๐๐๐-๐๐๐๐๐-๐๐-๐')}
+            ${inp('เชื้อชาติ / สัญชาติ จำเลย', 'dRaceNat', 'เชื้อชาติ ไทย สัญชาติ ไทย')}
+          </div>
+          <div class="grid-2">
+            ${inp('อาชีพ / อายุ จำเลย', 'dOccAge', 'อาชีพ ค้าขาย อายุ ๔๐ ปี')}
+            ${inp('ที่อยู่ จำเลย', 'dAddress', 'อยู่บ้านเลขที่ ๑๑๑ หมู่ที่ ๕ ถนนรัชดาภิเษก แขวงวงศ์สว่าง เขตบางซื่อ กรุงเทพมหานคร ๑๐๘๐๐')}
+          </div>
+          ${inp('โทรศัพท์ / โทรสาร / ไปรษณีย์อิเล็กทรอนิกส์ จำเลย', 'dContact', 'โทรศัพท์ - โทรสาร - ไปรษณีย์อิเล็กทรอนิกส์ -')}
 
-          <div class="section-title">๔. เงินต้น ดอกเบี้ย และทุนทรัพย์</div>
+          <div class="section-title">๓. มีข้อความตามที่จะกล่าวต่อไปนี้ (คำบรรยายฟ้อง)</div>
+          ${ta('ข้อ ๑.', 'clause1')}
+          ${ta('ข้อ ๒.', 'clause2')}
           <div class="grid-3">
-            ${fieldInput('เงินต้น (บาท)', 'principal', '0', 'number', 'step="0.01"')}
-            ${fieldInput('ดอกเบี้ย (% ต่อปี)', 'interestRate', '10', 'number', 'step="0.01"')}
-            ${fieldInput('ดอกเบี้ยค้างถึงวันฟ้อง (บาท)', 'accruedInterest', '0', 'number', 'step="0.01"')}
+            ${inp('เงินต้น (บาท)', 'principal', '500000', 'number', 'step="0.01"')}
+            ${inp('ดอกเบี้ย (% ต่อปี)', 'interestRate', '10', 'number', 'step="0.01"')}
+            ${inp('ดอกเบี้ยค้างถึงวันฟ้อง (บาท)', 'accruedInterest', '62499.99', 'number', 'step="0.01"')}
           </div>
           <div class="grid-2">
-            ${fieldInput('วันเริ่มคิดดอกเบี้ย', 'interestStartText', 'เช่น วันที่ ๒๗ มิถุนายน ๒๕๖๒')}
-            ${fieldInput('ระยะเวลาคิดดอกเบี้ยถึงวันฟ้อง', 'interestPeriodText', 'เช่น ๑ ปี ๓ เดือน')}
+            ${inp('นับตั้งแต่วันที่', 'interestStartText', 'วันที่ ๒๗ มิถุนายน ๒๕๖๒')}
+            ${inp('เป็นระยะเวลา', 'interestPeriodText', '๑ ปี ๓ เดือน')}
           </div>
           <div class="field">
-            <label>รวมทุนทรัพย์ทั้งสิ้น (คำนวณอัตโนมัติ)</label>
+            <label>จำนวนทุนทรัพย์รวม (คำนวณอัตโนมัติ)</label>
             <input id="f_totalDisplay" readonly style="background:#f1f5f9; font-weight:700;" value="${formatMoney(total)} บาท (${numberToThaiText(total)})">
           </div>
+          ${ta('ความเสียหายและขอพึ่งบารมีศาล', 'damageSummary')}
 
-          <div class="section-title">๕. คำขอท้ายคำฟ้องแพ่ง (แบบ ๕) & ผู้เรียง/พิมพ์</div>
-          ${fieldTextarea('คำขอท้ายข้อ ๑.', 'prayer1')}
-          ${fieldTextarea('คำขอท้ายข้อ ๒. (ดอกเบี้ยจากเงินต้น)', 'prayer2')}
-          ${fieldInput('คำขอท้ายข้อ ๓.', 'prayer3', 'ให้จำเลยชดใช้ค่าฤชาธรรมเนียมและค่าทนายความแทนโจทก์')}
+          <div class="section-title">๔. คำขอท้ายคำฟ้องแพ่ง (แบบ ๕) & ท้ายคำฟ้อง (พลิก)</div>
+          ${ta('คำขอท้ายข้อ ๑.', 'prayer1')}
+          ${ta('คำขอท้ายข้อ ๒. (คิดจากเงินต้น)', 'prayer2')}
+          ${inp('คำขอท้ายข้อ ๓.', 'prayer3', 'ให้จำเลยชดใช้ค่าฤชาธรรมเนียมและค่าทนายความแทนโจทก์')}
+          ${inp('คำขอท้ายข้อ ๔. (ถ้ามี)', 'prayer4', '')}
           <div class="grid-2">
-            ${fieldInput('จำนวนสำเนาคำฟ้อง', 'copyCount', 'หนึ่ง')}
-            ${fieldInput('ชื่อทนายความผู้เรียงและพิมพ์', 'lawyerName')}
+            ${inp('จำนวนสำเนาคำฟ้องที่มาด้วย', 'copyCount', 'หนึ่ง')}
+            ${inp('ชื่อทนายความโจทก์', 'lawyerName', 'ขาว ยุติธรรม')}
           </div>
           <div class="grid-2">
-            ${fieldInput('ใบอนุญาตทนายความเลขที่', 'lawyerLicense', '๐๐๐/๒๕๕๐')}
-            ${fieldInput('ที่อยู่ผู้เรียงและพิมพ์', 'lawyerAddress')}
+            ${inp('เลขประจำตัวประชาชน ผู้เรียง', 'lawyerId', '๑-๐๐๐๐-๐๐๐๐๐-๐๐-๐')}
+            ${inp('ทนายความใบอนุญาตที่', 'lawyerLicense', '๐๐๐/๒๕๕๐')}
           </div>
+          ${inp('ที่อยู่และช่องทางติดต่อ ผู้เรียงและพิมพ์', 'lawyerAddress', 'อยู่บ้านเลขที่ ๓๓ แขวงวงศ์สว่าง เขตบางซื่อ กรุงเทพมหานคร ๑๐๘๐๐')}
+          ${inp('ผู้เขียนหรือพิมพ์ (ถ้ามี)', 'writerName', '')}
+        `;
+      }
+
+      if (currentDoc === 'notice') {
+        return `
+          <div class="note-box"><strong>โครงสร้างหนังสือบอกกล่าว (ตามตัวอย่างหนังสือบอกกล่าวบังคับจำนอง):</strong> ระบุ ทำที่ / วันที่ / เรื่อง / เรียน / อ้างถึง ข้อเท็จจริงแห่งหนี้และหลักประกัน การผิดนัด ระยะเวลาที่ให้ชำระ และผู้ลงนามทนายความผู้รับมอบอำนาจ</div>
+          <div class="section-title">๑. ส่วนหัวหนังสือบอกกล่าว</div>
+          ${inp('ทำที่', 'noticePlace', 'เลขที่ ๑ ซอยธนดาภ ๓ ถนนรัชดาภิเษก ๗๐ แขวงวงศ์สว่าง เขตบางซื่อ กรุงเทพมหานคร')}
+          <div class="grid-2">
+            ${inp('วันที่', 'noticeDate', '๑ ตุลาคม ๒๕๕๙')}
+            ${inp('เรื่อง', 'noticeSubject', 'ให้ชำระหนี้เงินกู้และบอกกล่าวบังคับจำนอง')}
+          </div>
+          ${inp('เรียน (ระบุชื่อและฐานะ)', 'noticeTo', 'นาง ก. ดีงาม ในฐานะผู้กู้และผู้จำนอง')}
+          ${inp('อ้างถึง', 'noticeRef', 'หนังสือสัญญากู้ยืมและสัญญาจำนองฉบับลงวันที่ ๑ มกราคม ๒๕๕๕')}
+
+          <div class="section-title">๒. เนื้อความบอกกล่าว</div>
+          ${ta('ย่อหน้าที่ ๑ : มูลหนี้ สัญญา และทรัพย์สินที่จำนอง/ประกัน', 'noticePara1')}
+          ${ta('ย่อหน้าที่ ๒ : การผิดนัดชำระ ยอดหนี้ค้างชำระ และการมอบอำนาจ', 'noticePara2')}
+          ${ta('ย่อหน้าที่ ๓ : คำบอกกล่าว กำหนดเวลา และผลหากเพิกเฉย', 'noticePara3')}
+
+          <div class="section-title">๓. ลงชื่อผู้บอกกล่าว</div>
+          <div class="grid-2">
+            ${inp('ชื่อลงนาม', 'signName', 'ค. ยุติธรรม')}
+            ${inp('ชื่อเต็มในวงเล็บ', 'signFull', '(นาย ค. ยุติธรรม)')}
+          </div>
+          ${inp('ตำแหน่ง / สถานะ', 'signRole', 'ทนายความผู้รับมอบอำนาจ')}
         `;
       }
 
       if (currentDoc === 'criminal_plaint') {
         return `
-          <div class="note-box"><strong>หลักว่าความ (อาญา - ป.วิ.อ. ม. ๑๕๘):</strong> บรรยายการกระทำทั้งหลายที่อ้างว่าจำเลยกระทำผิด ข้อเท็จจริงและรายละเอียดเกี่ยวกับเวลา สถานที่เกิดเหตุ บุคคล/สิ่งของ และฐานความผิด/บทมาตราให้ครบองค์ประกอบ</div>
           <div class="section-title">๑. หัวคำฟ้องอาญา (แบบ ๔)</div>
           <div class="grid-2">
-            ${fieldInput('ชื่อศาล', 'courtName', 'ศาลอาญา')}
-            ${fieldInput('คดีหมายเลขดำที่', 'blackCaseNo', 'อ. ........ / ๒๕๖๙')}
+            ${inp('ชื่อศาล', 'courtName', 'ศาลอาญา')}
+            ${inp('คดีหมายเลขดำที่', 'blackCaseNo', 'อ. ........ / ๒๕๖๙')}
           </div>
-          <div class="grid-3">
-            ${fieldInput('วันที่ยื่นฟ้อง', 'filingDay', '๑๘')}
-            ${fieldInput('เดือน', 'filingMonth', 'มีนาคม')}
-            ${fieldInput('พ.ศ.', 'filingYear', '๒๕๕๖')}
-          </div>
-          ${fieldInput('ฐานความผิด / บทมาตราที่ขอให้ลงโทษ', 'offenseArticles', 'เช่น ความผิดฐานซ่องโจร ตาม ป.อ. มาตรา ๘๓ และมาตรา ๒๑๐')}
-
-          <div class="section-title">๒. โจทก์ และ จำเลย</div>
           <div class="grid-2">
-            ${fieldInput('โจทก์ (พนักงานอัยการ / ราษฎร)', 'pName')}
-            ${fieldInput('จำเลย (ระบุชื่อหรือผู้ต้องหาที่ ๑ ถึง ...)', 'dName')}
+            ${inp('โจทก์', 'pName')}
+            ${inp('จำเลย', 'dName')}
           </div>
-          ${fieldInput('รายละเอียดจำเลย / สถานะการควบคุมตัวหรือปล่อยชั่วคราว', 'dDetail')}
-
-          <div class="section-title">๓. รายละเอียดแห่งการกระทำความผิด</div>
+          ${inp('ฐานความผิด / บทมาตรา', 'offenseArticles')}
           <div class="grid-2">
-            ${fieldInput('วัน เวลา ที่เกิดเหตุ', 'incidentTime', 'คืนวันศุกร์ที่ ๑๕ มีนาคม ๒๕๕๖ เวลาประมาณ ๐๒.๐๐ น.')}
-            ${fieldInput('สถานที่เกิดเหตุ', 'incidentPlace', 'แขวงบางกอกน้อย กรุงเทพมหานคร')}
+            ${inp('วัน เวลา เกิดเหตุ', 'incidentTime')}
+            ${inp('สถานที่เกิดเหตุ', 'incidentPlace')}
           </div>
-          ${fieldTextarea('ข้อ ๑. พฤติการณ์การสมคบ / วางแผน / เตรียมการ', 'fact1')}
-          ${fieldTextarea('ข้อ ๒. พฤติการณ์การกระทำ / การจับกุม / ชั้นสอบสวน', 'fact2')}
-          ${fieldTextarea('ข้อ ๓. การครบองค์ประกอบความผิดและบทมาตราที่อ้าง', 'fact3')}
-
-          <div class="section-title">๔. คำขอท้ายคำฟ้องอาญา (แบบ ๖) & ผู้เรียง</div>
-          ${fieldTextarea('คำขอให้ลงโทษและคำขออื่น (เช่น นับโทษต่อ / คืนของกลาง)', 'prayerCriminal')}
-          <div class="grid-2">
-            ${fieldInput('ชื่อพนักงานอัยการ / ทนายความผู้เรียงและฟ้อง', 'authorName')}
-            ${fieldInput('หน่วยงาน / สำนักงาน', 'authorOffice')}
-          </div>
+          ${ta('ข้อ ๑. พฤติการณ์การกระทำ / การสมคบ', 'fact1')}
+          ${ta('ข้อ ๒. การจับกุม / ชั้นสอบสวน / องค์ประกอบความผิด', 'fact2')}
+          ${ta('คำขอท้ายคำฟ้องอาญา (แบบ ๖)', 'prayerCriminal')}
+          ${inp('ผู้เรียงและฟ้อง', 'authorName')}
         `;
       }
 
       if (currentDoc === 'defense') {
         return `
-          <div class="note-box"><strong>หลักว่าความ (คำให้การจำเลย - แบบ ๑๑):</strong> ให้การปฏิเสธหรือรับข้อเท็จจริงแต่ละข้อให้ชัดเจน และยกข้อต่อสู้ทางกฎหมาย (เช่น อายุความขาด อำนาจฟ้อง มูลหนี้ไม่มีอยู่จริง หรือขอให้ศาลยกฟ้อง)</div>
-          <div class="section-title">๑. หัวคำให้การ (แบบ ๑๑)</div>
+          <div class="section-title">๑. คำให้การจำเลย (แบบ ๑๑)</div>
           <div class="grid-2">
-            ${fieldInput('ชื่อศาล', 'courtName', 'ศาลแพ่ง')}
-            ${fieldInput('คดีหมายเลขดำที่', 'blackCaseNo', 'พ. ........ / ๒๕๖๙')}
+            ${inp('ชื่อศาล', 'courtName', 'ศาลแพ่ง')}
+            ${inp('คดีหมายเลขดำที่', 'blackCaseNo', 'พ. ........ / ๒๕๖๙')}
           </div>
           <div class="grid-2">
-            ${fieldInput('โจทก์', 'pName')}
-            ${fieldInput('จำเลย (ผู้ยื่นคำให้การ)', 'dName')}
+            ${inp('โจทก์', 'pName')}
+            ${inp('จำเลย', 'dName')}
           </div>
-
-          <div class="section-title">๒. เนื้อหาคำให้การและข้อต่อสู้</div>
-          ${fieldTextarea('การรับหรือปฏิเสธข้อเท็จจริงตามคำฟ้องโจทก์', 'pleaFacts')}
-          ${fieldTextarea('ข้อต่อสู้และเหตุผลแห่งการต่อสู้คดี (เช่น อายุความ / ข้อเท็จจริงที่ถูกต้อง)', 'defenseArguments')}
-          ${fieldTextarea('คำขอท้ายคำให้การ', 'defensePrayer')}
-
-          <div class="grid-2">
-            ${fieldInput('จำนวนสำเนาคำให้การ', 'copyCount', 'หนึ่ง')}
-            ${fieldInput('ชื่อทนายความจำเลยผู้เรียงและพิมพ์', 'lawyerName')}
-          </div>
+          ${ta('การรับหรือปฏิเสธข้อเท็จจริง', 'pleaFacts')}
+          ${ta('ข้อต่อสู้และเหตุผล (เช่น อายุความ / อำนาจฟ้อง)', 'defenseArguments')}
+          ${ta('คำขอท้ายคำให้การ', 'defensePrayer')}
+          ${inp('ทนายความจำเลยผู้เรียงและพิมพ์', 'lawyerName')}
         `;
       }
 
-      if (currentDoc === 'petition') {
-        return `
-          <div class="note-box"><strong>หลักว่าความ (คำร้อง / คำแถลง - แบบ ๗):</strong> ใช้ยื่นขอคำสั่งศาลระหว่างพิจารณา คดีไม่มีข้อพิพาท หรือแถลงข้อเท็จจริง/ขอส่งเอกสารต่อศาล</div>
-          <div class="section-title">๑. หัวคำร้อง / คำแถลง (แบบ ๗)</div>
-          <div class="grid-2">
-            ${fieldInput('ประเภทเอกสาร', 'petitionType', 'คำร้อง / คำแถลง')}
-            ${fieldInput('ชื่อศาล', 'courtName', 'ศาลแพ่ง')}
-          </div>
-          <div class="grid-2">
-            ${fieldInput('คดีหมายเลขดำที่ / แดงที่', 'caseNo', 'พ. ........ / ๒๕๖๙')}
-            ${fieldInput('ผู้ร้อง / โจทก์ / จำเลย', 'applicantName')}
-          </div>
-
-          <div class="section-title">๒. ข้อเท็จจริง เหตุผล และคำขอ</div>
-          ${fieldTextarea('ข้อเท็จจริงและเหตุผลที่ยื่นคำร้องหรือคำแถลง', 'petitionFacts')}
-          ${fieldTextarea('คำขอท้ายคำร้อง / คำแถลง', 'petitionPrayer')}
-          <div class="grid-2">
-            ${fieldInput('จำนวนสำเนา', 'copyCount', 'หนึ่ง')}
-            ${fieldInput('ชื่อผู้ยื่น / ทนายความผู้เรียงและพิมพ์', 'lawyerName')}
-          </div>
-        `;
-      }
-
-      // notice
       return `
-        <div class="note-box"><strong>หลักการทำหนังสือบอกกล่าวทวงถาม (Notice):</strong> ระบุมูลหนี้/ข้อสัญญา ยอดเงินหรือสิ่งที่ต้องปฏิบัติ กำหนดระยะเวลาชัดเจน (เช่น ภายใน ๑๕ วัน หรือ ๓๐ วัน) และแจ้งผลหากเพิกเฉยเพื่อใช้เป็นพยานหลักฐาน</div>
-        <div class="section-title">๑. ข้อมูลหนังสือบอกกล่าวทวงถาม</div>
+        <div class="section-title">๑. คำร้อง / คำแถลง (แบบ ๗)</div>
         <div class="grid-2">
-          ${fieldInput('วันที่ทำหนังสือ', 'noticeDate', 'วันที่ ... เดือน ... พ.ศ. ...')}
-          ${fieldInput('เรื่อง', 'noticeSubject', 'บอกกล่าวทวงถามให้ชำระหนี้ตามสัญญากู้ยืมเงิน')}
+          ${inp('ประเภทเอกสาร', 'petitionType', 'คำร้อง / คำแถลง')}
+          ${inp('ชื่อศาล', 'courtName', 'ศาลแพ่ง')}
         </div>
         <div class="grid-2">
-          ${fieldInput('ผู้บอกกล่าว / ผู้มอบอำนาจ', 'senderName')}
-          ${fieldInput('ผู้รับหนังสือบอกกล่าว (ลูกหนี้/คู่สัญญา)', 'recipientName')}
+          ${inp('คดีหมายเลข', 'caseNo', 'พ. ........ / ๒๕๖๙')}
+          ${inp('ผู้ร้อง / คู่ความ', 'applicantName')}
         </div>
-        ${fieldInput('ที่อยู่ผู้รับหนังสือบอกกล่าว', 'recipientAddress')}
-
-        <div class="section-title">๒. เนื้อความบอกกล่าวและระยะเวลา</div>
-        ${fieldTextarea('ข้อเท็จจริงแห่งหนี้หรือข้อตกลงและการผิดนัด', 'noticeFacts')}
-        ${fieldTextarea('ข้อความทวงถาม กำหนดเวลา และผลของการเพิกเฉย', 'noticeDemand')}
-        <div class="grid-2">
-          ${fieldInput('ชื่อทนายความผู้บอกกล่าว', 'lawyerName')}
-          ${fieldInput('สำนักงานทนายความ / โทรศัพท์', 'lawyerOffice')}
-        </div>
+        ${ta('ข้อเท็จจริงและเหตุผล', 'petitionFacts')}
+        ${ta('คำขอท้าย', 'petitionPrayer')}
+        ${inp('ผู้ยื่น / ทนายความผู้เรียงและพิมพ์', 'lawyerName')}
       `;
     }
 
     function updateChecklist() {
       const d = store[currentDoc];
-      let checks = [];
+      let items = [];
       if (currentDoc === 'civil_plaint') {
-        checks = [
-          { label: 'ระบุศาล', ok: !!(d.courtName || '').trim() },
-          { label: 'คู่ความครบ', ok: !!(d.pName || '').trim() && !!(d.dName || '').trim() },
+        items = [
+          { label: 'ระบุศาล & คดี', ok: !!(d.courtName || '').trim() },
+          { label: 'คู่ความ & เลขบัตร', ok: !!(d.pName || '').trim() && !!(d.dName || '').trim() },
           { label: 'คำบรรยายฟ้อง', ok: !!(d.clause1 || '').trim() },
           { label: 'ทุนทรัพย์ > 0', ok: (parseFloat(d.principal) || 0) > 0 },
           { label: 'ผู้เรียง/พิมพ์', ok: !!(d.lawyerName || '').trim() }
         ];
-      } else if (currentDoc === 'criminal_plaint') {
-        checks = [
-          { label: 'ระบุศาล', ok: !!(d.courtName || '').trim() },
-          { label: 'วันเวลา & สถานที่', ok: !!(d.incidentTime || '').trim() && !!(d.incidentPlace || '').trim() },
-          { label: 'พฤติการณ์การกระทำ', ok: !!(d.fact1 || '').trim() },
-          { label: 'บทมาตรา/ฐานความผิด', ok: !!(d.offenseArticles || '').trim() },
-          { label: 'ผู้เรียง/ฟ้อง', ok: !!(d.authorName || '').trim() }
-        ];
-      } else if (currentDoc === 'defense') {
-        checks = [
-          { label: 'ระบุศาล & คดี', ok: !!(d.courtName || '').trim() && !!(d.blackCaseNo || '').trim() },
-          { label: 'คู่ความครบ', ok: !!(d.pName || '').trim() && !!(d.dName || '').trim() },
-          { label: 'รับ/ปฏิเสธข้อเท็จจริง', ok: !!(d.pleaFacts || '').trim() },
-          { label: 'คำขอท้ายคำให้การ', ok: !!(d.defensePrayer || '').trim() }
-        ];
-      } else if (currentDoc === 'petition') {
-        checks = [
-          { label: 'ระบุศาล', ok: !!(d.courtName || '').trim() },
-          { label: 'ผู้ยื่นคำร้อง/แถลง', ok: !!(d.applicantName || '').trim() },
-          { label: 'เหตุผล/ข้อเท็จจริง', ok: !!(d.petitionFacts || '').trim() },
-          { label: 'คำขอท้าย', ok: !!(d.petitionPrayer || '').trim() }
+      } else if (currentDoc === 'notice') {
+        items = [
+          { label: 'ทำที่ & วันที่', ok: !!(d.noticePlace || '').trim() && !!(d.noticeDate || '').trim() },
+          { label: 'เรื่อง & เรียน', ok: !!(d.noticeSubject || '').trim() && !!(d.noticeTo || '').trim() },
+          { label: 'มูลหนี้ & ระยะเวลา', ok: !!(d.noticePara1 || '').trim() && !!(d.noticePara3 || '').trim() },
+          { label: 'ผู้ลงนามทนายความ', ok: !!(d.signName || '').trim() }
         ];
       } else {
-        checks = [
-          { label: 'เรื่อง & วันที่', ok: !!(d.noticeSubject || '').trim() && !!(d.noticeDate || '').trim() },
-          { label: 'ผู้รับ & ที่อยู่', ok: !!(d.recipientName || '').trim() && !!(d.recipientAddress || '').trim() },
-          { label: 'ข้อความทวงถาม', ok: !!(d.noticeDemand || '').trim() },
-          { label: 'ผู้ลงชื่อบอกกล่าว', ok: !!(d.lawyerName || '').trim() }
+        items = [
+          { label: 'ระบุหัวข้อหลัก', ok: !!(d.courtName || d.noticeSubject || d.petitionType || '').trim() },
+          { label: 'เนื้อหาครบถ้วน', ok: !!(d.fact1 || d.pleaFacts || d.petitionFacts || '').trim() }
         ];
       }
-      document.getElementById('checklistBar').innerHTML = checks.map(c =>
-        `<span class="check-pill ${c.ok ? 'ok' : 'warn'}">${c.ok ? '✓' : '!'} ${c.label}</span>`
+      document.getElementById('checklistBar').innerHTML = items.map(x =>
+        `<span class="check-pill ${x.ok ? 'ok' : 'warn'}">${x.ok ? '✓' : '!'} ${x.label}</span>`
       ).join('');
     }
 
@@ -729,149 +670,177 @@
         const acc = parseFloat(d.accruedInterest) || 0;
         const total = +(p + acc).toFixed(2);
         const [bahtStr, satangStr] = total.toFixed(2).split('.');
-        const pName = getFieldVal('pName');
-        const dName = getFieldVal('dName');
-        const lawyerName = getFieldVal('lawyerName');
+        const pName = getVal('pName');
+        const dName = getVal('dName');
+        const lawyerName = getVal('lawyerName');
 
         html = `
-          <div class="court-header-top">
+          <div class="court-top-row">
             <div style="font-weight:700; font-size:17px;">คำฟ้อง</div>
-            <div class="court-emblem">แบบพิมพ์ศาล (แบบ ๔)</div>
-            <div>คดีหมายเลขดำที่ <span class="dotted">${getFieldVal('blackCaseNo', 'พ. ........ / ๒๕....')}</span></div>
+            <div class="form-badge-box">ครุฑ / แบบพิมพ์ศาล (แบบ ๔)</div>
+            <div>คดีหมายเลขดำที่ <span class="dotted">${getVal('blackCaseNo', 'พ. ........ / ๒๕....')}</span></div>
           </div>
-          <div class="court-center-meta">
-            <div>ศาล <span class="dotted">${getFieldVal('courtName', 'ศาลแพ่ง')}</span></div>
-            <div>วันที่ <span class="dotted">${getFieldVal('filingDay', '......')}</span> เดือน <span class="dotted">${getFieldVal('filingMonth', '................')}</span> พุทธศักราช <span class="dotted">${getFieldVal('filingYear', '๒๕....')}</span></div>
+
+          <div class="court-center">
+            <div>ศาล <span class="dotted">${getVal('courtName', 'แพ่ง')}</span></div>
+            <div>วันที่ <span class="dotted">${getVal('filingDay', '......')}</span> เดือน <span class="dotted">${getVal('filingMonth', '................')}</span> พุทธศักราช <span class="dotted">${getVal('filingYear', '๒๕....')}</span></div>
             <div>ความ <span class="dotted">แพ่ง</span></div>
           </div>
-          <div class="party-box">
-            <div class="party-row"><div><span class="dotted">${pName}</span></div><div><strong>โจทก์</strong></div></div>
-            <div style="margin:2px 0; font-weight:600;">ระหว่าง</div>
-            <div class="party-row"><div><span class="dotted">${dName}</span></div><div><strong>จำเลย</strong></div></div>
+
+          <div class="party-bracket">
+            <div class="party-line"><div><span class="dotted">${pName}</span></div><div><strong>โจทก์</strong></div></div>
+            <div style="font-weight:600; margin:2px 0;">ระหว่าง</div>
+            <div class="party-line"><div><span class="dotted">${dName}</span></div><div><strong>จำเลย</strong></div></div>
           </div>
-          <div>ข้อหาหรือฐานความผิด <span class="dotted">${getFieldVal('causeOfAction')}</span></div>
+
+          <div>ข้อหาหรือฐานความผิด <span class="dotted">${getVal('causeOfAction')}</span></div>
           <div>จำนวนทุนทรัพย์ <span class="dotted">${Number(bahtStr).toLocaleString('en-US')}</span> บาท <span class="dotted">${satangStr}</span> สตางค์</div>
-          <p class="indent">ข้าพเจ้า <span class="dotted">${pName}</span> เลขประจำตัวประชาชน <span class="dotted">${getFieldVal('pId', 'x-xxxx-xxxxx-xx-x')}</span> โจทก์ <span class="dotted">${getFieldVal('pDetail')}</span></p>
-          <p class="indent">ขอยื่นฟ้อง <span class="dotted">${dName}</span> เลขประจำตัวประชาชน <span class="dotted">${getFieldVal('dId', 'x-xxxx-xxxxx-xx-x')}</span> จำเลย <span class="dotted">${getFieldVal('dDetail')}</span></p>
-          <div style="font-weight:700; margin-top:8px;">มีข้อความตามที่จะกล่าวต่อไปนี้</div>
-          <p class="indent"><strong>ข้อ ๑.</strong> ${getFieldVal('clause1', '[ระบุมูลแห่งคดี สัญญา/เหตุการณ์ และเอกสารท้ายฟ้อง]')}</p>
-          <p class="indent"><strong>ข้อ ๒.</strong> ${getFieldVal('clause2', '[ระบุการผิดนัด การทวงถาม หนังสือบอกกล่าว และเอกสารท้ายฟ้อง]')}</p>
+
           <p class="indent">
-            การกระทำของจำเลยเป็นการผิดนัดผิดสัญญาต่อโจทก์ จำเลยมีหน้าที่ต้องชดใช้เงินจำนวน ${formatMoney(p)} บาท (${numberToThaiText(p)}) และดอกเบี้ยในอัตราร้อยละ ${rate} ต่อปี นับตั้งแต่${getFieldVal('interestStartText', '[วันเริ่มนับดอกเบี้ย]')} เป็นต้นมาจนถึงวันฟ้องเป็นระยะเวลา ${getFieldVal('interestPeriodText', '[ระยะเวลา]')} คิดเป็นเงิน ${formatMoney(acc)} บาท (${numberToThaiText(acc)}) รวมเป็นต้นเงินและดอกเบี้ยที่จำเลยจะต้องชำระให้แก่โจทก์เป็นเงินทั้งสิ้น ${formatMoney(total)} บาท (${numberToThaiText(total)})
+            ข้าพเจ้า <span class="dotted">${pName}</span> เลขประจำตัวประชาชน <span class="dotted">${getVal('pId', '๑-๐๐๐๐-๐๐๐๐๐-๐๐-๐')}</span> โจทก์
+            <span class="dotted">${getVal('pRaceNat')}</span> <span class="dotted">${getVal('pOccAge')}</span>
+            <span class="dotted">${getVal('pAddress')}</span> <span class="dotted">${getVal('pContact')}</span>
           </p>
-          <p class="indent">${getFieldVal('damageSummary', 'การกระทำของจำเลยทำให้โจทก์ได้รับความเสียหาย จึงต้องนำคดีมาฟ้องต่อศาล เพื่อขอบารมีศาลเป็นที่พึ่งต่อไป')}</p>
-          <div style="text-align:center; font-weight:700; margin:12px 0;">ควรมิควรแล้วแต่จะโปรด</div>
-          <div class="page-divider">— คำขอท้ายคำฟ้องแพ่ง (แบบ ๕) —</div>
-          <div style="font-weight:700; margin-bottom:6px;">คำขอท้ายคำฟ้องแพ่ง</div>
-          <p class="indent">เพราะฉะนั้นขอศาลออกหมายเรียกตัวจำเลยมาพิจารณาพิพากษา และบังคับจำเลยตามคำขอต่อไปนี้</p>
-          <p class="indent"><strong>๑.</strong> ${getFieldVal('prayer1', '[ระบุคำขอให้ชำระเงินรวมถึงวันฟ้อง]')}</p>
-          <p class="indent"><strong>๒.</strong> ${getFieldVal('prayer2', '[ระบุคำขอให้ชำระดอกเบี้ยนับถัดจากวันฟ้องจากเงินต้น]')}</p>
-          <p class="indent"><strong>๓.</strong> ${getFieldVal('prayer3', 'ให้จำเลยชดใช้ค่าฤชาธรรมเนียมและค่าทนายความแทนโจทก์')}</p>
-          <p class="indent" style="margin-top:10px;">ข้าพเจ้าได้ยื่นสำเนาคำฟ้องโดยข้อความถูกต้องเป็นอย่างเดียวกัน มาด้วย <span class="dotted">${getFieldVal('copyCount', 'หนึ่ง')}</span> ฉบับ และรอฟังคำสั่งอยู่ ถ้าไม่รอให้ถือว่าทราบแล้ว</p>
-          <div class="sig-block">
-            <div>ลงชื่อ <span class="dotted">${lawyerName}</span> ทนายความโจทก์</div>
-            <div>ใบอนุญาตที่ <span class="dotted">${getFieldVal('lawyerLicense', '......../๒๕....')}</span> | ที่อยู่ <span class="dotted">${getFieldVal('lawyerAddress')}</span></div>
-          </div>
-        `;
-      }
 
-      if (currentDoc === 'criminal_plaint') {
-        const authorName = getFieldVal('authorName');
-        html = `
-          <div class="court-header-top">
-            <div style="font-weight:700; font-size:17px;">คำฟ้อง</div>
-            <div class="court-emblem">แบบพิมพ์ศาล (แบบ ๔)</div>
-            <div>คดีหมายเลขดำที่ <span class="dotted">${getFieldVal('blackCaseNo', 'อ. ........ / ๒๕....')}</span></div>
-          </div>
-          <div class="court-center-meta">
-            <div>ศาล <span class="dotted">${getFieldVal('courtName', 'ศาลอาญา')}</span></div>
-            <div>วันที่ <span class="dotted">${getFieldVal('filingDay', '......')}</span> เดือน <span class="dotted">${getFieldVal('filingMonth', '................')}</span> พุทธศักราช <span class="dotted">${getFieldVal('filingYear', '๒๕....')}</span></div>
-            <div>ความ <span class="dotted">อาญา</span></div>
-          </div>
-          <div class="party-box">
-            <div class="party-row"><div><span class="dotted">${getFieldVal('pName')}</span></div><div><strong>โจทก์</strong></div></div>
-            <div style="margin:2px 0; font-weight:600;">ระหว่าง</div>
-            <div class="party-row"><div><span class="dotted">${getFieldVal('dName')}</span></div><div><strong>จำเลย</strong></div></div>
-          </div>
-          <div>ฐานความผิด / บทมาตราที่ขอให้ลงโทษ <span class="dotted">${getFieldVal('offenseArticles')}</span></div>
-          <p class="indent">รายละเอียดจำเลย / สถานะคดี: <span class="dotted">${getFieldVal('dDetail')}</span></p>
+          <p class="indent">
+            ขอยื่นฟ้อง <span class="dotted">${dName}</span> เลขประจำตัวประชาชน <span class="dotted">${getVal('dId', '๑-๐๐๐๐-๐๐๐๐๐-๐๐-๐')}</span> จำเลย
+            <span class="dotted">${getVal('dRaceNat')}</span> <span class="dotted">${getVal('dOccAge')}</span>
+            <span class="dotted">${getVal('dAddress')}</span> <span class="dotted">${getVal('dContact')}</span>
+          </p>
+
           <div style="font-weight:700; margin-top:8px;">มีข้อความตามที่จะกล่าวต่อไปนี้</div>
-          <p class="indent"><strong>ข้อ ๑.</strong> ${getFieldVal('fact1', '[บรรยายพฤติการณ์การสมคบ วางแผน หรือเตรียมการ]')}</p>
-          <p class="indent"><strong>ข้อ ๒.</strong> ${getFieldVal('fact2', '[บรรยายพฤติการณ์การกระทำ วันเวลา สถานที่เกิดเหตุ การจับกุม และชั้นสอบสวน]')}</p>
-          <p class="indent"><strong>ข้อ ๓.</strong> ${getFieldVal('fact3', '[สรุปการครบองค์ประกอบความผิดและบทมาตราที่เกี่ยวข้อง]')}</p>
-          <p class="indent">เหตุเกิดที่ <span class="dotted">${getFieldVal('incidentPlace')}</span> เมื่อ <span class="dotted">${getFieldVal('incidentTime')}</span></p>
-          <div class="page-divider">— คำขอท้ายคำฟ้องอาญา (แบบ ๖) —</div>
-          <p class="indent"><strong>คำขอท้ายคำฟ้อง:</strong> ${getFieldVal('prayerCriminal', 'ขอศาลได้โปรดพิพากษาลงโทษจำเลยตามกฎหมาย')}</p>
-          <div class="sig-block">
-            <div>ลงชื่อ <span class="dotted">${authorName}</span> ผู้เรียงและฟ้อง</div>
-            <div><span class="dotted">${getFieldVal('authorOffice')}</span></div>
-          </div>
-        `;
-      }
+          <p class="indent"><strong>ข้อ ๑.</strong> ${getVal('clause1', '[ระบุมูลแห่งคดี รายละเอียดสัญญา/การรับเงิน และอ้างเอกสารท้ายฟ้อง]')}</p>
+          <p class="indent"><strong>ข้อ ๒.</strong> ${getVal('clause2', '[ระบุการผิดนัดชำระ การทวงถาม หนังสือบอกกล่าว และอ้างเอกสารท้ายฟ้อง]')}</p>
 
-      if (currentDoc === 'defense') {
-        html = `
-          <div class="court-header-top">
-            <div style="font-weight:700; font-size:17px;">คำให้การ</div>
-            <div class="court-emblem">แบบพิมพ์ศาล (แบบ ๑๑)</div>
-            <div>คดีหมายเลขดำที่ <span class="dotted">${getFieldVal('blackCaseNo')}</span></div>
-          </div>
-          <div class="court-center-meta">
-            <div>ศาล <span class="dotted">${getFieldVal('courtName')}</span> | ความ <span class="dotted">แพ่ง</span></div>
-          </div>
-          <div class="party-box">
-            <div class="party-row"><div><span class="dotted">${getFieldVal('pName')}</span></div><div><strong>โจทก์</strong></div></div>
-            <div class="party-row"><div><span class="dotted">${getFieldVal('dName')}</span></div><div><strong>จำเลย</strong></div></div>
-          </div>
-          <p class="indent">ข้าพเจ้า <span class="dotted">${getFieldVal('dName')}</span> จำเลย ขอยื่นคำให้การต่อสู้คดี ดังต่อไปนี้</p>
-          <p class="indent"><strong>ข้อ ๑. (การรับหรือปฏิเสธข้อเท็จจริง):</strong> ${getFieldVal('pleaFacts', '[ระบุว่ายอมรับหรือปฏิเสธคำฟ้องโจทก์ข้อใดอย่างไร]')}</p>
-          <p class="indent"><strong>ข้อ ๒. (ข้อต่อสู้และเหตุผล):</strong> ${getFieldVal('defenseArguments', '[ระบุข้อต่อสู้ เช่น อายุความ อำนาจฟ้อง ข้อเท็จจริงอีกด้าน]')}</p>
-          <div class="page-divider">— คำขอท้ายคำให้การ —</div>
-          <p class="indent"><strong>คำขอท้ายคำให้การ:</strong> ${getFieldVal('defensePrayer', 'ขอศาลได้โปรดพิพากษายกฟ้องโจทก์ และให้โจทก์ชดใช้ค่าฤชาธรรมเนียมและค่าทนายความแทนจำเลย')}</p>
-          <p class="indent">ยื่นสำเนาคำให้การมาด้วย <span class="dotted">${getFieldVal('copyCount', 'หนึ่ง')}</span> ฉบับ</p>
-          <div class="sig-block">
-            <div>ลงชื่อ <span class="dotted">${getFieldVal('lawyerName')}</span> ทนายความจำเลยผู้เรียงและพิมพ์</div>
-          </div>
-        `;
-      }
+          <p class="indent">
+            การกระทำของจำเลยที่ไม่ชำระเงินต้นและดอกเบี้ยให้แก่โจทก์ตามสัญญาดังกล่าว เป็นการผิดนัดผิดสัญญาต่อโจทก์
+            จำเลยมีหน้าที่ต้องชดใช้เงินจำนวน ${formatMoney(p)} บาท (${numberToThaiText(p)}) และดอกเบี้ยในอัตราร้อยละ ${rate} ต่อปี
+            นับตั้งแต่${getVal('interestStartText', '[วันที่...]')} เป็นต้นมาจนถึงวันฟ้องเป็นระยะเวลา ${getVal('interestPeriodText', '[ระยะเวลา]')}
+            คิดเป็นเงิน ${formatMoney(acc)} บาท (${numberToThaiText(acc)})
+            รวมเป็นต้นเงินและดอกเบี้ยที่จำเลยจะต้องชำระให้แก่โจทก์เป็นเงินทั้งสิ้น ${formatMoney(total)} บาท (${numberToThaiText(total)})
+          </p>
 
-      if (currentDoc === 'petition') {
-        const pType = getFieldVal('petitionType', 'คำร้อง / คำแถลง');
-        html = `
-          <div class="court-header-top">
-            <div style="font-weight:700; font-size:17px;">${pType}</div>
-            <div class="court-emblem">แบบพิมพ์ศาล (แบบ ๗)</div>
-            <div>คดีหมายเลขที่ <span class="dotted">${getFieldVal('caseNo')}</span></div>
+          <p class="indent">${getVal('damageSummary', 'การกระทำของจำเลยทำให้โจทก์ได้รับความเสียหาย จึงต้องนำคดีมาฟ้องต่อศาล เพื่อขอบารมีศาลเป็นที่พึ่งต่อไป')}</p>
+
+          <div style="text-align:center; font-weight:700; margin:12px 0;">ควรมิควรแล้วแต่จะโปรด</div>
+
+          <div class="divider-label">— คำขอท้ายคำฟ้องแพ่ง (แบบ ๕) —</div>
+          <div style="font-weight:700; margin-bottom:4px;">คำขอท้ายคำฟ้องแพ่ง</div>
+          <p class="indent">เพราะฉะนั้นขอศาลออกหมายเรียกตัวจำเลยมาพิจารณาพิพากษา และบังคับจำเลยตามคำขอต่อไปนี้</p>
+          <p class="indent"><strong>๑.</strong> ${getVal('prayer1')}</p>
+          <p class="indent"><strong>๒.</strong> ${getVal('prayer2')}</p>
+          <p class="indent"><strong>๓.</strong> ${getVal('prayer3', 'ให้จำเลยชดใช้ค่าฤชาธรรมเนียมและค่าทนายความแทนโจทก์')}</p>
+          ${(d.prayer4 || '').trim() ? `<p class="indent"><strong>๔.</strong> ${d.prayer4.trim()}</p>` : ''}
+
+          <p class="indent" style="margin-top:10px;">
+            ข้าพเจ้าได้ยื่นสำเนาคำฟ้องโดยข้อความถูกต้องเป็นอย่างเดียวกัน มาด้วย <span class="dotted">${getVal('copyCount', 'หนึ่ง')}</span> ฉบับ และรอฟังคำสั่งอยู่ ถ้าไม่รอให้ถือว่าทราบแล้ว
+          </p>
+
+          <div class="sig-right">
+            <div>ลงชื่อ <span class="dotted">${lawyerName}</span> ทนายความโจทก์</div>
+            <div>(${lawyerName})</div>
           </div>
-          <div class="court-center-meta">
-            <div>ศาล <span class="dotted">${getFieldVal('courtName')}</span></div>
-          </div>
-          <p class="indent">ข้าพเจ้า <span class="dotted">${getFieldVal('applicantName')}</span> ขอเสนอ <span class="dotted">${pType}</span> ต่อศาล ดังต่อไปนี้</p>
-          <p class="indent"><strong>ข้อ ๑.</strong> ${getFieldVal('petitionFacts', '[ระบุข้อเท็จจริงและเหตุผลที่ยื่นคำร้องหรือคำแถลง]')}</p>
-          <div class="page-divider">— คำขอท้าย —</div>
-          <p class="indent"><strong>คำขอท้าย:</strong> ${getFieldVal('petitionPrayer', '[ระบุคำขอให้ศาลมีคำสั่งตามที่ร้องขอ]')}</p>
-          <p class="indent">ยื่นสำเนามาด้วย <span class="dotted">${getFieldVal('copyCount', 'หนึ่ง')}</span> ฉบับ</p>
-          <div class="sig-block">
-            <div>ลงชื่อ <span class="dotted">${getFieldVal('lawyerName')}</span> ผู้ยื่น / ทนายความผู้เรียงและพิมพ์</div>
+
+          <div class="divider-label">— ท้ายคำฟ้อง (พลิก) —</div>
+          <div class="flip-box">
+            <p class="indent">
+              คำฟ้องฉบับนี้ข้าพเจ้า <span class="dotted">${lawyerName}</span> เลขประจำตัวประชาชน <span class="dotted">${getVal('lawyerId', '๑-๐๐๐๐-๐๐๐๐๐-๐๐-๐')}</span>
+              ทนายความใบอนุญาตที่ <span class="dotted">${getVal('lawyerLicense', '๐๐๐/๒๕๕๐')}</span>
+              <span class="dotted">${getVal('lawyerAddress')}</span> เป็นผู้เรียงและพิมพ์
+            </p>
+            <div class="sig-right">
+              <div>ลงชื่อ <span class="dotted">${lawyerName}</span> ผู้เรียงและพิมพ์</div>
+              <div>(${lawyerName})</div>
+            </div>
+            ${(d.writerName || '').trim() ? `
+              <p class="indent" style="margin-top:10px;">คำฟ้องฉบับนี้ข้าพเจ้า <span class="dotted">${d.writerName.trim()}</span> เป็นผู้เขียนหรือพิมพ์</p>
+              <div class="sig-right"><div>ลงชื่อ <span class="dotted">${d.writerName.trim()}</span> ผู้เขียนหรือพิมพ์</div></div>
+            ` : ''}
           </div>
         `;
       }
 
       if (currentDoc === 'notice') {
+        const signName = getVal('signName');
+        const signFull = (d.signFull || '').trim() || `(${signName})`;
         html = `
-          <div style="text-align:right;"><span class="dotted">${getFieldVal('noticeDate')}</span></div>
-          <div style="font-weight:700; font-size:17px; margin:8px 0;">หนังสือบอกกล่าวทวงถาม</div>
-          <div><strong>เรื่อง</strong> <span class="dotted">${getFieldVal('noticeSubject')}</span></div>
-          <div style="margin-top:6px;"><strong>เรียน</strong> <span class="dotted">${getFieldVal('recipientName')}</span></div>
-          <div><strong>ที่อยู่</strong> <span class="dotted">${getFieldVal('recipientAddress')}</span></div>
-          <div style="margin-top:8px;"><strong>ผู้บอกกล่าว</strong> <span class="dotted">${getFieldVal('senderName')}</span></div>
-          <p class="indent" style="margin-top:10px;">${getFieldVal('noticeFacts', '[ระบุข้อเท็จจริงแห่งสัญญา/มูลหนี้ และการผิดนัดชำระ]')}</p>
-          <p class="indent">${getFieldVal('noticeDemand', '[ระบุข้อความทวงถาม กำหนดระยะเวลาให้ชำระ/ปฏิบัติ และผลหากเพิกเฉย]')}</p>
-          <div class="sig-block">
-            <div>ขอแสดงความนับถือ</div>
-            <div style="margin-top:14px;">ลงชื่อ <span class="dotted">${getFieldVal('lawyerName')}</span> ผู้บอกกล่าว</div>
-            <div><span class="dotted">${getFieldVal('lawyerOffice')}</span></div>
+          <div style="text-align:right; margin-bottom:4px;">
+            <div>ทำที่ <span class="dotted">${getVal('noticePlace')}</span></div>
+            <div style="margin-top:8px;"><span class="dotted">${getVal('noticeDate')}</span></div>
           </div>
+
+          <div style="margin-top:10px;"><strong>เรื่อง</strong> <span class="dotted">${getVal('noticeSubject')}</span></div>
+          <div style="margin-top:4px;"><strong>เรียน</strong> <span class="dotted">${getVal('noticeTo')}</span></div>
+          <div style="margin-top:4px;"><strong>อ้างถึง</strong> <span class="dotted">${getVal('noticeRef')}</span></div>
+
+          <p class="indent" style="margin-top:12px;">${getVal('noticePara1', '[บรรยายสัญญา มูลหนี้ วงเงิน เงื่อนไข และทรัพย์สินที่จำนอง/ประกัน]')}</p>
+          <p class="indent">${getVal('noticePara2', '[บรรยายการผิดนัดชำระ ยอดหนี้ค้างชำระ และความประสงค์ของเจ้าหนี้/ผู้มอบอำนาจ]')}</p>
+          <p class="indent">${getVal('noticePara3', '[ระบุคำบอกกล่าว กำหนดเวลาให้ชำระเสร็จสิ้น และผลทางกฎหมายหากเพิกเฉย]')}</p>
+
+          <div class="sig-right" style="margin-top:24px;">
+            <div style="text-align:center; margin-bottom:16px;">ขอแสดงความนับถือ</div>
+            <div><span class="dotted">${signName}</span></div>
+            <div>${signFull}</div>
+            <div><span class="dotted">${getVal('signRole', 'ทนายความผู้รับมอบอำนาจ')}</span></div>
+          </div>
+        `;
+      }
+
+      if (currentDoc === 'criminal_plaint') {
+        html = `
+          <div class="court-top-row">
+            <div style="font-weight:700; font-size:17px;">คำฟ้อง</div>
+            <div class="form-badge-box">แบบพิมพ์ศาล (แบบ ๔)</div>
+            <div>คดีหมายเลขดำที่ <span class="dotted">${getVal('blackCaseNo', 'อ. ........ / ๒๕....')}</span></div>
+          </div>
+          <div class="court-center"><div>ศาล <span class="dotted">${getVal('courtName', 'ศาลอาญา')}</span></div><div>ความ <span class="dotted">อาญา</span></div></div>
+          <div class="party-bracket">
+            <div class="party-line"><div><span class="dotted">${getVal('pName')}</span></div><div><strong>โจทก์</strong></div></div>
+            <div class="party-line"><div><span class="dotted">${getVal('dName')}</span></div><div><strong>จำเลย</strong></div></div>
+          </div>
+          <div>ฐานความผิด / บทมาตรา <span class="dotted">${getVal('offenseArticles')}</span></div>
+          <p class="indent"><strong>ข้อ ๑.</strong> ${getVal('fact1')}</p>
+          <p class="indent"><strong>ข้อ ๒.</strong> ${getVal('fact2')}</p>
+          <p class="indent">เหตุเกิดที่ <span class="dotted">${getVal('incidentPlace')}</span> เมื่อ <span class="dotted">${getVal('incidentTime')}</span></p>
+          <div class="divider-label">— คำขอท้ายคำฟ้องอาญา (แบบ ๖) —</div>
+          <p class="indent">${getVal('prayerCriminal', 'ขอศาลได้โปรดพิพากษาลงโทษจำเลยตามกฎหมาย')}</p>
+          <div class="sig-right"><div>ลงชื่อ <span class="dotted">${getVal('authorName')}</span> ผู้เรียงและฟ้อง</div></div>
+        `;
+      }
+
+      if (currentDoc === 'defense') {
+        html = `
+          <div class="court-top-row">
+            <div style="font-weight:700; font-size:17px;">คำให้การ</div>
+            <div class="form-badge-box">แบบพิมพ์ศาล (แบบ ๑๑)</div>
+            <div>คดีหมายเลขดำที่ <span class="dotted">${getVal('blackCaseNo')}</span></div>
+          </div>
+          <div class="court-center"><div>ศาล <span class="dotted">${getVal('courtName')}</span></div></div>
+          <div class="party-bracket">
+            <div class="party-line"><div><span class="dotted">${getVal('pName')}</span></div><div><strong>โจทก์</strong></div></div>
+            <div class="party-line"><div><span class="dotted">${getVal('dName')}</span></div><div><strong>จำเลย</strong></div></div>
+          </div>
+          <p class="indent"><strong>ข้อ ๑.</strong> ${getVal('pleaFacts')}</p>
+          <p class="indent"><strong>ข้อ ๒.</strong> ${getVal('defenseArguments')}</p>
+          <div class="divider-label">— คำขอท้ายคำให้การ —</div>
+          <p class="indent">${getVal('defensePrayer', 'ขอศาลได้โปรดพิพากษายกฟ้องโจทก์')}</p>
+          <div class="sig-right"><div>ลงชื่อ <span class="dotted">${getVal('lawyerName')}</span> ทนายความจำเลย</div></div>
+        `;
+      }
+
+      if (currentDoc === 'petition') {
+        html = `
+          <div class="court-top-row">
+            <div style="font-weight:700; font-size:17px;">${getVal('petitionType', 'คำร้อง / คำแถลง')}</div>
+            <div class="form-badge-box">แบบพิมพ์ศาล (แบบ ๗)</div>
+            <div>คดีหมายเลขที่ <span class="dotted">${getVal('caseNo')}</span></div>
+          </div>
+          <div class="court-center"><div>ศาล <span class="dotted">${getVal('courtName')}</span></div></div>
+          <p class="indent">ข้าพเจ้า <span class="dotted">${getVal('applicantName')}</span> ขอเสนอเรื่องต่อศาล ดังนี้</p>
+          <p class="indent"><strong>ข้อ ๑.</strong> ${getVal('petitionFacts')}</p>
+          <div class="divider-label">— คำขอท้าย —</div>
+          <p class="indent">${getVal('petitionPrayer')}</p>
+          <div class="sig-right"><div>ลงชื่อ <span class="dotted">${getVal('lawyerName')}</span> ผู้ยื่น / ทนายความ</div></div>
         `;
       }
 
@@ -890,94 +859,96 @@
     function loadSampleForCurrentDoc() {
       if (currentDoc === 'civil_plaint') {
         store.civil_plaint = {
-          courtName: 'ศาลแพ่ง',
+          courtName: 'แพ่ง',
           blackCaseNo: 'พ. ........ / ๒๕๖๓',
           filingDay: '๒๙',
           filingMonth: 'กันยายน',
           filingYear: '๒๕๖๓',
-          causeOfAction: 'ผิดสัญญากู้ยืมเงิน',
           pName: 'นายเก็บออม มั่งมี',
-          pId: '๑-๐๐๐๐-๐๐๐๐๐-๐๐-๐',
-          pDetail: 'เชื้อชาติ ไทย สัญชาติ ไทย อาชีพ ค้าขาย อายุ ๕๐ ปี อยู่บ้านเลขที่ ๑ หมู่ที่ ๑ ถนนรัชดาภิเษก แขวงวงศ์สว่าง เขตบางซื่อ กรุงเทพมหานคร ๑๐๘๐๐',
           dName: 'นางหงส์ ชอบซื้อ',
+          causeOfAction: 'ผิดสัญญากู้ยืมเงิน',
+          pId: '๑-๐๐๐๐-๐๐๐๐๐-๐๐-๐',
+          pRaceNat: 'เชื้อชาติ ไทย สัญชาติ ไทย',
+          pOccAge: 'อาชีพ ค้าขาย อายุ ๕๐ ปี',
+          pAddress: 'อยู่บ้านเลขที่ ๑ หมู่ที่ ๑ ถนนรัชดาภิเษก แขวงวงศ์สว่าง เขตบางซื่อ กรุงเทพมหานคร ๑๐๘๐๐',
+          pContact: 'โทรศัพท์ - โทรสาร - ไปรษณีย์อิเล็กทรอนิกส์ -',
           dId: '๑-๐๐๐๐-๐๐๐๐๐-๐๐-๐',
-          dDetail: 'เชื้อชาติ ไทย สัญชาติ ไทย อาชีพ ค้าขาย อายุ ๔๐ ปี อยู่บ้านเลขที่ ๑๑๑ หมู่ที่ ๕ ถนนรัชดาภิเษก แขวงวงศ์สว่าง เขตบางซื่อ กรุงเทพมหานคร ๑๐๘๐๐',
+          dRaceNat: 'เชื้อชาติ ไทย สัญชาติ ไทย',
+          dOccAge: 'อาชีพ ค้าขาย อายุ ๔๐ ปี',
+          dAddress: 'อยู่บ้านเลขที่ ๑๑๑ หมู่ที่ ๕ ถนนรัชดาภิเษก แขวงวงศ์สว่าง เขตบางซื่อ กรุงเทพมหานคร ๑๐๘๐๐',
+          dContact: 'โทรศัพท์ - โทรสาร - ไปรษณีย์อิเล็กทรอนิกส์ -',
           clause1: 'เมื่อวันที่ ๒๗ มิถุนายน ๒๕๖๒ จำเลยได้ทำสัญญากู้ยืมเงินจำนวน ๕๐๐,๐๐๐ บาท (ห้าแสนบาทถ้วน) โดยโจทก์คิดอัตราดอกเบี้ยร้อยละ ๑๐ ต่อปี โดยจำเลยตกลงชำระหนี้กำหนดระยะเวลา ๑ ปี คือภายในวันที่ ๒๗ มิถุนายน ๒๕๖๓ หากจำเลยประพฤติผิดสัญญาข้อหนึ่งข้อใดยอมให้โจทก์ฟ้องเรียกเงินต้นและดอกเบี้ยตามกฎหมาย ในวันทำสัญญาจำเลยได้รับเงินไปจากโจทก์ครบถ้วนเรียบร้อยแล้ว รายละเอียดปรากฏตามหนังสือสัญญากู้ยืมเงินฉบับลงวันที่ ๒๗ มิถุนายน ๒๕๖๒ เอกสารท้ายฟ้องหมายเลข ๑',
-          clause2: 'หลังจากจำเลยกู้ยืมเงินไปจากโจทก์ ต่อมาเมื่อครบกำหนดชำระหนี้ให้กับโจทก์ปรากฏว่าจำเลยมิได้ชำระเงินต้นและดอกเบี้ยให้แก่โจทก์แต่อย่างใด โจทก์จึงได้ติดต่อทวงถามหลายครั้งแล้วแต่จำเลยเพิกเฉย ต่อมาโจทก์ได้มอบหมายให้ทนายความมีหนังสือบอกกล่าวทวงถามไปยังจำเลย แต่จำเลยยังคงเพิกเฉย รายละเอียดปรากฏตามหนังสือบอกกล่าวและใบตอบรับลงทะเบียนทางไปรษณีย์ เอกสารท้ายคำฟ้องหมายเลข ๒, ๓ และ ๔ ตามลำดับ',
-          damageSummary: 'การกระทำของจำเลยทำให้โจทก์ได้รับความเสียหาย กล่าวคือไม่ได้รับเงินที่จำเลยกู้ยืมจากโจทก์ไป โจทก์ไม่มีทางอื่นใดที่จะบังคับให้จำเลยชำระเงินดังกล่าวให้แก่โจทก์ได้ จึงต้องนำคดีมาฟ้องต่อศาล เพื่อขอบารมีศาลเป็นที่พึ่งต่อไป',
+          clause2: 'หลังจากจำเลยกู้ยืมเงินไปจากโจทก์ ต่อมาเมื่อครบกำหนดชำระหนี้ให้กับโจทก์ปรากฏว่าจำเลยมิได้ชำระเงินต้นและดอกเบี้ยให้แก่โจทก์แต่อย่างใด และโจทก์ไม่ประสงค์ให้จำเลยกู้ยืมอีกต่อไป โจทก์จึงได้ติดต่อทวงถามให้จำเลยชำระเงินดังกล่าวให้แก่โจทก์หลายครั้งแล้วแต่จำเลยเพิกเฉย ต่อมาโจทก์ได้มอบหมายให้ทนายความมีหนังสือบอกกล่าวทวงถามไปยังจำเลย แต่จำเลยยังคงเพิกเฉย รายละเอียดปรากฏตามหนังสือบอกกล่าวและใบตอบรับลงทะเบียนทางไปรษณีย์ เอกสารท้ายคำฟ้องหมายเลข ๒, ๓ และ ๔ ตามลำดับ',
           principal: '500000',
           interestRate: '10',
           accruedInterest: '62499.99',
           interestStartText: 'วันที่ ๒๗ มิถุนายน ๒๕๖๒',
           interestPeriodText: '๑ ปี ๓ เดือน',
+          damageSummary: 'การกระทำของจำเลยทำให้โจทก์ได้รับความเสียหาย กล่าวคือไม่ได้รับเงินที่จำเลยกู้ยืมจากโจทก์ไป โจทก์ไม่มีทางอื่นใดที่จะบังคับให้จำเลยชำระเงินดังกล่าวให้แก่โจทก์ได้ จึงต้องนำคดีมาฟ้องต่อศาล เพื่อขอบารมีศาลเป็นที่พึ่งต่อไป',
           prayer1: 'ให้จำเลยชำระเงินจำนวน 562,499.99 บาท (ห้าแสนหกหมื่นสองพันสี่ร้อยเก้าสิบเก้าบาทเก้าสิบเก้าสตางค์) ให้กับโจทก์',
           prayer2: 'ให้จำเลยชำระดอกเบี้ยในอัตราร้อยละ 10 ต่อปี ของต้นเงินจำนวน 500,000.00 บาท (ห้าแสนบาทถ้วน) นับถัดจากวันฟ้องเป็นต้นไป จนกว่าจะชำระเงินให้แก่โจทก์เสร็จสิ้น',
           prayer3: 'ให้จำเลยชดใช้ค่าฤชาธรรมเนียมและค่าทนายความแทนโจทก์',
+          prayer4: '',
           copyCount: 'หนึ่ง',
-          lawyerName: 'นายขาว ยุติธรรม',
+          lawyerName: 'ขาว ยุติธรรม',
+          lawyerId: '๑-๐๐๐๐-๐๐๐๐๐-๐๐-๐',
           lawyerLicense: '๐๐๐/๒๕๕๐',
-          lawyerAddress: '๓๓ แขวงวงศ์สว่าง เขตบางซื่อ กรุงเทพมหานคร ๑๐๘๐๐'
+          lawyerAddress: 'อยู่บ้านเลขที่ ๓๓ แขวงวงศ์สว่าง เขตบางซื่อ กรุงเทพมหานคร ๑๐๘๐๐ โทรศัพท์ -',
+          writerName: ''
+        };
+      } else if (currentDoc === 'notice') {
+        store.notice = {
+          noticePlace: 'เลขที่ ๑ ซอยธนดาภ ๓ ถนนรัชดาภิเษก ๗๐ แขวงวงศ์สว่าง เขตบางซื่อ กรุงเทพมหานคร',
+          noticeDate: '๑ ตุลาคม ๒๕๕๙',
+          noticeSubject: 'ให้ชำระหนี้เงินกู้และบอกกล่าวบังคับจำนอง',
+          noticeTo: 'นาง ก. ดีงาม ในฐานะผู้กู้และผู้จำนอง',
+          noticeRef: 'หนังสือสัญญากู้ยืมและสัญญาจำนองฉบับลงวันที่ ๑ มกราคม ๒๕๕๕',
+          noticePara1: 'ตามที่ท่านได้ทำสัญญากู้ยืมเงินไว้กับนาง ก. สุขสบาย เมื่อวันที่ ๑ มกราคม ๒๕๕๕ เป็นจำนวนเงิน ๕,๐๐๐,๐๐๐ บาท (ห้าล้านบาทถ้วน) กำหนดชำระ ๓ ปี คิดดอกเบี้ยร้อยละ ๑๒ ต่อปี และเพื่อเป็นประกันการชำระหนี้ตามสัญญากู้ยืมเงินฉบับดังกล่าวข้างต้น ท่านได้นำโฉนดที่ดินเลขที่ ๑๑๑๑ เลขที่ ๒๒๒ ตำบลละหาร อำเภอบางบัวทอง จังหวัดนนทบุรี ไปจดทะเบียนจำนองเป็นประกันหนี้ไว้กับสำนักงานที่ดินสาขาบางบัวทอง จังหวัดนนทบุรี ซึ่งในการกู้ยืมเงินจำนวนดังกล่าวข้างต้นท่านได้รับเงินครบถ้วนแล้ว',
+          noticePara2: 'บัดนี้ ปรากฏว่าท่านได้ผิดสัญญากู้ยืมเงินโดยมีหนี้ค้างชำระตามสัญญากู้ยืมเงินเป็นเงินต้นและดอกเบี้ยรวมเป็นเงินทั้งสิ้น ๓,๕๐๐,๐๐๐ บาท (สามล้านห้าแสนบาทถ้วน) ซึ่งนาง ก. สุขสบาย มีความประสงค์เรียกหนี้ทั้งหมดคืน จึงมอบอำนาจให้ข้าพเจ้าดำเนินการกับท่านตามกฎหมาย',
+          noticePara3: 'ฉะนั้น ข้าพเจ้าในฐานะทนายความผู้รับมอบอำนาจจากนาง ก. สุขสบาย จึงขอบอกกล่าวบังคับจำนองมายังท่าน โดยขอให้ท่านนำต้นเงินและดอกเบี้ยที่ค้างชำระทั้งสิ้นจำนวน ๓,๕๐๐,๐๐๐ บาท (สามล้านห้าแสนบาทถ้วน) พร้อมดอกเบี้ยในอัตราร้อยละ ๑๒ ต่อปี มาชำระให้เสร็จสิ้นภายใน ๖๐ วัน นับแต่วันที่ท่านได้รับหนังสือฉบับนี้ หากท่านเพิกเฉยไม่ปฏิบัติตามหนังสือฉบับนี้ ข้าพเจ้ามีความจำเป็นอย่างยิ่งที่จะต้องดำเนินคดีและบังคับจำนองกับท่านตามกฎหมาย',
+          signName: 'ค. ยุติธรรม',
+          signFull: '(นาย ค. ยุติธรรม)',
+          signRole: 'ทนายความผู้รับมอบอำนาจ'
         };
       } else if (currentDoc === 'criminal_plaint') {
         store.criminal_plaint = {
           courtName: 'ศาลอาญา',
           blackCaseNo: 'อ. ........ / ๒๕๕๖',
-          filingDay: '๑๘',
-          filingMonth: 'มีนาคม',
-          filingYear: '๒๕๕๖',
-          offenseArticles: 'ความผิดฐานร่วมกันเป็นซ่องโจร ตามประมวลกฎหมายอาญา มาตรา ๘๓ และมาตรา ๒๑๐',
-          pName: 'พนักงานอัยการ สำนักงานอัยการพิเศษฝ่ายคดีอาญา',
-          dName: 'ผู้ต้องหาที่ ๑ ถึงที่ ๑๕ (ระบุชื่อตัว นามสกุล อายุ ที่อยู่ ตามสำนวน)',
-          dDetail: 'ในชั้นสอบสวนผู้ต้องหาทุกคนให้การรับสารภาพและได้รับอนุญาตให้ปล่อยชั่วคราว',
-          incidentTime: 'คืนวันศุกร์ที่ ๑๕ มีนาคม ๒๕๕๖ เวลาประมาณ ๐๒.๐๐ นาฬิกา',
+          pName: 'พนักงานอัยการ',
+          dName: 'ผู้ต้องหาที่ ๑ ถึงที่ ๑๕',
+          offenseArticles: 'ความผิดฐานร่วมกันเป็นซ่องโจร ตาม ป.อ. มาตรา ๘๓ และมาตรา ๒๑๐',
+          incidentTime: 'คืนวันศุกร์ที่ ๑๕ มีนาคม ๒๕๕๖ เวลาประมาณ ๐๒.๐๐ น.',
           incidentPlace: 'แขวงบางกอกน้อย กรุงเทพมหานคร',
-          fact1: 'เมื่อคืนวันศุกร์ที่ ๑๕ มีนาคม ๒๕๕๖ เวลาประมาณ ๒ นาฬิกา ผู้ต้องหาที่ ๑ ถึงที่ ๑๕ ซึ่งยังไม่ได้ตัวมาฟ้องได้ร่วมปรึกษาหารือกันเพื่อที่จะเข้าไปลักทรัพย์ในโรงงานผลิตอาหารกระป๋องของบริษัท อิสระอุตสาหกรรม จำกัด อันเป็นความผิดตามกฎหมายที่มีระวางโทษจำคุกอย่างสูงตั้งแต่หนึ่งปีขึ้นไป',
-          fact2: 'ผู้ต้องหาที่ ๑ แต่งตัวอำพรางตนเองโดยสวมชุดสีดำ มีหนวดเคราปลอม และร่วมประชุมปรึกษาหารือกับพวกจนครบ ๑๕ คน ณ ที่เกิดเหตุ แขวงบางกอกน้อย กรุงเทพมหานคร ในขณะกำลังประชุมปรึกษาหารือกัน เจ้าพนักงานตำรวจได้เข้าจับกุมผู้ต้องหาทั้ง ๑๕ คนไว้ได้',
-          fact3: 'การสมคบกันตั้งแต่ห้าคนขึ้นไปเพื่อกระทำความผิดอันมีโทษจำคุกตั้งแต่หนึ่งปีขึ้นไป และร่วมประชุมปรึกษาหารือกันเช่นนี้ เป็นความผิดสำเร็จฐานซ่องโจรตามประมวลกฎหมายอาญา มาตรา ๘๓ และมาตรา ๒๑๐',
+          fact1: 'ผู้ต้องหาที่ ๑ ถึงที่ ๑๕ ได้ร่วมปรึกษาหารือกันเพื่อที่จะเข้าไปลักทรัพย์ในโรงงานผลิตอาหารกระป๋องของบริษัท อิสระอุตสาหกรรม จำกัด อันเป็นความผิดที่มีระวางโทษจำคุกอย่างสูงตั้งแต่หนึ่งปีขึ้นไป',
+          fact2: 'ผู้ต้องหาที่ ๑ แต่งตัวอำพรางสวมชุดสีดำ มีหนวดเคราปลอม และร่วมประชุมปรึกษาหารือกับพวกจนครบ ๑๕ คน ณ ที่เกิดเหตุ เจ้าพนักงานตำรวจได้เข้าจับกุมไว้ได้และรับสารภาพในชั้นสอบสวน',
           prayerCriminal: 'ขอศาลได้โปรดพิพากษาลงโทษจำเลยทั้งสิบห้าคนตามประมวลกฎหมายอาญา มาตรา ๘๓ และมาตรา ๒๑๐',
-          authorName: 'พนักงานอัยการผู้เรียงและฟ้อง',
-          authorOffice: 'สำนักงานอัยการสูงสุด'
+          authorName: 'พนักงานอัยการผู้เรียงและฟ้อง'
         };
       } else if (currentDoc === 'defense') {
         store.defense = {
           courtName: 'ศาลแพ่ง',
           blackCaseNo: 'พ. ........ / ๒๕๖๙',
-          pName: 'นาย ก. โจทก์',
-          dName: 'นาย ข. จำเลย',
-          pleaFacts: 'จำเลยให้การปฏิเสธข้ออ้างและข้อหาตามคำฟ้องโจทก์ทั้งหมด เว้นแต่เฉพาะข้อที่รับว่าจำเลยมีภูมิลำเนาอยู่ตามฟ้อง',
-          defenseArguments: 'มูลหนี้ตามฟ้องเกิดจากสัญญาที่ครบกำหนดและขาดอายุความฟ้องร้องแล้ว หรือจำเลยได้ชำระเงินครบถ้วนแล้ว โจทก์ไม่มีอำนาจฟ้องเรียกเงินและดอกเบี้ยตามฟ้องแต่อย่างใด',
-          defensePrayer: 'ขอศาลได้โปรดพิพากษายกฟ้องโจทก์ และให้โจทก์ชดใช้ค่าฤชาธรรมเนียมและค่าทนายความแทนจำเลย',
-          copyCount: 'หนึ่ง',
+          pName: 'โจทก์',
+          dName: 'จำเลย',
+          pleaFacts: 'จำเลยปฏิเสธข้ออ้างและข้อหาตามคำฟ้องโจทก์ทั้งหมด',
+          defenseArguments: 'ขาดอายุความฟ้องร้อง / ไม่มีมูลหนี้ค้างชำระตามฟ้อง',
+          defensePrayer: 'ขอศาลได้โปรดพิพากษายกฟ้องโจทก์',
           lawyerName: 'ทนายความจำเลย'
         };
-      } else if (currentDoc === 'petition') {
+      } else {
         store.petition = {
           petitionType: 'คำร้องขอเลื่อนคดี',
           courtName: 'ศาลแพ่ง',
           caseNo: 'พ. ........ / ๒๕๖๙',
           applicantName: 'ทนายความโจทก์ / จำเลย',
-          petitionFacts: 'คดีนี้นัดสืบพยานในวันที่ ... แต่พยานสำคัญติดภารกิจไม่สามารถมาเบิกความได้ทันตามกำหนด และผู้ร้องมิได้มีเจตนาประวิงคดีแต่อย่างใด',
-          petitionPrayer: 'ขอศาลได้โปรดอนุญาตให้เลื่อนการพิจารณา/สืบพยานออกไปเป็นวันอื่นตามที่ศาลเห็นสมควร',
-          copyCount: 'หนึ่ง',
+          petitionFacts: 'พยานสำคัญติดภารกิจไม่สามารถมาเบิกความได้ทันตามนัด',
+          petitionPrayer: 'ขอศาลได้โปรดอนุญาตให้เลื่อนการพิจารณาออกไปตามที่เห็นสมควร',
           lawyerName: 'ทนายความผู้ยื่นคำร้อง'
         };
-      } else if (currentDoc === 'notice') {
-        store.notice = {
-          noticeDate: 'วันที่ ๑๐ ตุลาคม ๒๕๖๙',
-          noticeSubject: 'บอกกล่าวทวงถามให้ชำระหนี้เงินกู้ยืมและดอกเบี้ย',
-          senderName: 'นายเก็บออม มั่งมี',
-          recipientName: 'นางหงส์ ชอบซื้อ',
-          recipientAddress: '๑๑๑ หมู่ที่ ๕ ถนนรัชดาภิเษก แขวงวงศ์สว่าง เขตบางซื่อ กรุงเทพมหานคร ๑๐๘๐๐',
-          noticeFacts: 'ตามที่ท่านได้กู้ยืมเงินจากผู้บอกกล่าวตามสัญญากู้ยืมเงิน และครบกำหนดชำระหนี้แล้วแต่ท่านยังไม่ชำระเงินต้นและดอกเบี้ยให้ครบถ้วน',
-          noticeDemand: 'จึงขอให้ท่านชำระเงินต้นพร้อมดอกเบี้ยให้แก่ผู้บอกกล่าวให้เสร็จสิ้นภายใน ๑๕ วัน นับแต่วันที่ได้รับหนังสือบอกกล่าวฉบับนี้ หากพ้นกำหนดแล้วท่านยังเพิกเฉย ผู้บอกกล่าวมีความจำเป็นต้องดำเนินคดีตามกฎหมายและเรียกค่าเสียหาย ค่าฤชาธรรมเนียม และค่าทนายความจากท่านต่อไป',
-          lawyerName: 'นายขาว ยุติธรรม ทนายความผู้รับมอบอำนาจ',
-          lawyerOffice: 'สำนักงานทนายความ... โทร. ๐๒-xxx-xxxx'
-        };
       }
-
       document.getElementById('dynamicFormContainer').innerHTML = buildFormHTML();
       renderPreview();
-      showToast('โหลดตัวอย่างของหมวดนี้เรียบร้อย');
+      showToast('โหลดตัวอย่างเรียบร้อย');
     }
 
     function clearCurrentFields() {
@@ -997,9 +968,8 @@
         <style>
           body { font-family: 'TH Sarabun New', 'Sarabun', serif; font-size: 16pt; line-height: 1.5; }
           .indent { text-indent: 2.5em; text-align: justify; }
-          .party-box { border-top: 1px solid #000; border-bottom: 1px solid #000; padding: 6px 0; }
-          .sig-block { text-align: right; margin-top: 24px; }
-          .page-divider { border-top: 1px dashed #666; margin-top: 18px; padding-top: 6px; text-align: center; font-size: 12pt; }
+          .party-bracket { border-top: 1px solid #000; border-bottom: 1px solid #000; padding: 6px 0; }
+          .sig-right { text-align: right; margin-top: 20px; }
         </style></head><body>${content}</body></html>
       `;
       const blob = new Blob(['\ufeff', docHtml], { type: 'application/msword' });
@@ -1026,7 +996,7 @@
       }
     }
 
-    const STORAGE_KEY = 'legal_draft_studio_v2_saved';
+    const STORAGE_KEY = 'legal_draft_studio_v3_saved';
     function getSavedDrafts() {
       try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); }
       catch { return {}; }
@@ -1043,11 +1013,12 @@
       });
     }
     function saveCurrentDraft() {
-      const def = `[${DOC_META[currentDoc].title}] ${store[currentDoc].pName || store[currentDoc].noticeSubject || 'แบบร่าง'}`;
+      const d = store[currentDoc];
+      const def = `[${DOC_META[currentDoc].title}] ${d.pName || d.noticeSubject || 'แบบร่าง'}`;
       const name = prompt('ตั้งชื่อแบบร่างสำหรับบันทึก:', def);
       if (!name) return;
       const drafts = getSavedDrafts();
-      drafts[name] = { docType: currentDoc, data: { ...store[currentDoc] } };
+      drafts[name] = { docType: currentDoc, data: { ...d } };
       localStorage.setItem(STORAGE_KEY, JSON.stringify(drafts));
       refreshSavedDropdown();
       showToast(`บันทึก "${name}" แล้ว`);
@@ -1060,6 +1031,13 @@
       selectDocType(item.docType);
       showToast(`เปิด "${name}" แล้ว`);
     }
+
+    window.addEventListener('load', () => {
+      setTimeout(() => {
+        const sp = document.getElementById('legalSplash');
+        if (sp) sp.classList.add('hide');
+      }, 650);
+    });
 
     refreshSavedDropdown();
     selectDocType('civil_plaint');
