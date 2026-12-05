@@ -525,39 +525,106 @@
       showToast('เปลี่ยนโจทย์ใหม่แล้ว');
     }
 
-    async function generateProblemWithGemini() {
-      const apiKey = (localStorage.getItem(KEY_STORAGE) || '').trim();
-      const catSelect = document.getElementById('docTargetSelect');
-      const catLabel = catSelect.options[catSelect.selectedIndex].text;
-      const model = document.getElementById('geminiModelSelect').value;
+    async function callGeminiFast(systemInstruction, userPrompt, maxTokens = 900) {
+  const apiKey = (localStorage.getItem(KEY_STORAGE) || '').trim();
+  const modelEl = document.getElementById('geminiModelSelect');
+  const model = (modelEl && modelEl.value) ? modelEl.value.trim() : 'gemini-2.5-flash';
 
-      if (!apiKey) {
-        showToast('ยังไม่ได้ใส่ Gemini API Key — ใช้ปุ่ม "เปลี่ยนโจทย์" ในเครื่องหรือใส่ API Key ก่อนได้ครับ');
-        return;
+  if (!apiKey) {
+    throw new Error('NO_API_KEY');
+  }
+
+  const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+  const res = await fetch(endpoint, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      systemInstruction: { parts: [{ text: systemInstruction }] },
+      contents: [{ role: 'user', parts: [{ text: userPrompt }] }],
+      generationConfig: {
+        maxOutputTokens: maxTokens,
+        temperature: 0.35
       }
+    })
+  });
 
-      const outEl = document.getElementById('geminiReviewOutput');
-      outEl.textContent = `กำลังให้ Gemini สร้างโจทย์ฝึกเขียน "${catLabel}" ที่อิงหลักกฎหมายและแนวคำพิพากษาฎีกา...`;
+  const data = await res.json();
+  if (!res.ok) {
+    throw new Error(data.error?.message || `HTTP ${res.status}`);
+  }
+  return data.candidates?.[0]?.content?.parts?.map(p => p.text).join('\n').trim() || '';
+}
 
-      const systemInstruction = `คุณเป็นผู้ช่วยติวสอบตั๋วทนายและผู้ช่วยจัดทำเอกสารทางกฎหมายไทย
-จงสร้าง "โจทย์ฝึกเขียนคำตอบ" สำหรับหมวดเอกสารที่ผู้เรียนเลือก โดย:
-1. ตั้งข้อเท็จจริงที่เป็นเหตุการณ์สมจริงและท้าทายการร่างคำคู่ความ/เอกสารทางกฎหมายไทย
-2. อิงหลักประมวลกฎหมายและแนวคำพิพากษาฎีกาหรือตำราว่าความที่น่าเชื่อถือ โดยระบุประเด็นกฎหมาย/แนวฎีกาที่เกี่ยวข้องคร่าวๆ เพื่อให้ผู้เรียนนำไปค้นคว้าตรวจทานต่อ
-3. ระบุคำสั่งให้ชัดเจนว่าให้ร่างเอกสารใด และมีจุดใดที่ต้องระวังเป็นพิเศษ
-4. ลงท้ายด้วยคำเตือนว่าผู้เรียนต้องตรวจตัวบทกฎหมายและเลข/เนื้อหาคำพิพากษาฎีกาด้วยตนเองทุกครั้ง`;
+async function generateProblemWithGemini() {
+  const catSelect = document.getElementById('docTargetSelect');
+  const catLabel = catSelect.options[catSelect.selectedIndex].text;
+  const outEl = document.getElementById('geminiReviewOutput');
 
-      try {
-        const res = await fetch(
-          `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`,
-          {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              systemInstruction: { parts: [{ text: systemInstruction }] },
-              contents: [{ role: 'user', parts: [{ text: `ขอโจทย์ฝึกเขียนคำตอบ 1 ข้อ สำหรับหมวด: ${catLabel}` }] }]
-            })
-          }
-        );
+  const systemInstruction =
+    'คุณเป็นผู้ช่วยติวสอบตั๋วทนายไทย จงสร้างโจทย์ฝึกเขียนคำตอบ 1 ข้อแบบกระชับ ชัดเจน ' +
+    'อิงหลักประมวลกฎหมายและแนวคำพิพากษาฎีกาหรือตำราว่าความ ระบุข้อเท็จจริง คำสั่งให้ร่างเอกสาร ' +
+    'และหัวข้อประเด็นที่ต้องระวัง (ย้ำให้ตรวจตัวบทและฎีกาจริงด้วยตนเองทุกครั้ง)';
+
+  try {
+    outEl.textContent = `กำลังสร้างโจทย์ "${catLabel}"...`;
+    const generated = await callGeminiFast(systemInstruction, `สร้างโจทย์ 1 ข้อสำหรับหมวด: ${catLabel}`, 700);
+    if (!generated) {
+      throw new Error('ไม่ได้รับข้อความโจทย์จาก Gemini');
+    }
+    document.getElementById('problemPrompt').value = generated;
+    document.getElementById('problemSourceNote').textContent =
+      `โจทย์สร้างใหม่โดย Gemini (${catLabel}) — ควรตรวจสอบตัวบทและฎีกาจริงด้วยตนเองเสมอ`;
+    outEl.textContent = 'สร้างโจทย์ใหม่เรียบร้อยแล้วครับ ลองพิมพ์คำตอบแล้วกด "ให้ Gemini ตรวจ" ได้เลย';
+    showToast('สร้างโจทย์ใหม่เสร็จแล้ว');
+  } catch (err) {
+    if (err.message === 'NO_API_KEY') {
+      showToast('กรุณาใส่ Gemini API Key ก่อนครับ');
+      return;
+    }
+    outEl.textContent =
+      `สร้างโจทย์ไม่สำเร็จ: ${err.message}\n\n` +
+      'หากขึ้น Failed to fetch ให้ลองปิด Ad Blocker/Shield ในเบราว์เซอร์ ตรวจชื่อโมเดลในช่องด้านบน หรือกด F12 ดูแท็บ Console/Network ครับ';
+    showToast('สร้างโจทย์ไม่สำเร็จ');
+  }
+}
+
+async function askGeminiReview() {
+  const promptText = (document.getElementById('problemPrompt').value || '').trim();
+  const answerText = (document.getElementById('userDraftAnswer').value || '').trim();
+  const catSelect = document.getElementById('docTargetSelect');
+  const catLabel = catSelect.options[catSelect.selectedIndex].text;
+  const outEl = document.getElementById('geminiReviewOutput');
+
+  if (!answerText) {
+    showToast('กรุณาพิมพ์คำตอบหรือร่างเอกสารก่อนกดตรวจ');
+    return;
+  }
+
+  const systemInstruction =
+    'คุณเป็นผู้ช่วยตรวจร่างกฎหมายไทย ตอบสั้นกระชับ ตรงประเด็น แบ่งเป็น 3 หัวข้อ:\n' +
+    '1. จุดที่ทำได้ดี (ไม่เกิน 2 ข้อสั้น)\n' +
+    '2. จุดที่ขาด/เสี่ยงผิดหลักหรือข้อสอบ (ระบุเฉพาะจุดสำคัญ)\n' +
+    '3. ตัวบท/ฎีกา/ตำราที่ควรกลับไปตรวจเพิ่ม\n' +
+    'ย้ำสั้นๆ ว่าต้องตรวจตัวบทและฎีกาจริงด้วยตนเองเสมอ';
+
+  try {
+    outEl.textContent = 'กำลังตรวจคำตอบแบบกระชับ...';
+    const replyText = await callGeminiFast(
+      systemInstruction,
+      `หมวด: ${catLabel}\nโจทย์:\n${promptText || '-'}\n\nคำตอบ:\n${answerText}`,
+      900
+    );
+    outEl.textContent = replyText || 'ไม่ได้รับข้อความตอบกลับ';
+    showToast('ตรวจคำตอบเสร็จแล้ว');
+  } catch (err) {
+    if (err.message === 'NO_API_KEY') {
+      showToast('กรุณาใส่ Gemini API Key ก่อนครับ');
+      return;
+    }
+    outEl.textContent = `เกิดข้อผิดพลาดในการตรวจ: ${err.message}`;
+    showToast('ตรวจคำตอบไม่สำเร็จ');
+  }
+}
 
         const data = await res.json();
         if (!res.ok) throw new Error(data.error?.message || `HTTP ${res.status}`);
