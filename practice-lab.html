@@ -8,7 +8,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
-    :root {
+    :root,
+    :root[data-theme="dark"] {
       --bg: #0f172a;
       --panel: #1e293b;
       --panel-2: #162032;
@@ -20,6 +21,30 @@
       --amber: #f59e0b;
       --green: #22c55e;
       --red: #ef4444;
+      --topbar-bg: rgba(15, 23, 42, 0.94);
+      --btn-hover: #293548;
+      --heading-accent: #93c5fd;
+      --label-color: #cbd5e1;
+      --toast-bg: #1e3a8a;
+    }
+
+    :root[data-theme="light"] {
+      --bg: #eef2f6;
+      --panel: #ffffff;
+      --panel-2: #e2e8f0;
+      --border: #cbd5e1;
+      --text: #0f172a;
+      --muted: #475569;
+      --blue: #2563eb;
+      --teal: #0d9488;
+      --amber: #d97706;
+      --green: #16a34a;
+      --red: #dc2626;
+      --topbar-bg: rgba(255, 255, 255, 0.95);
+      --btn-hover: #e2e8f0;
+      --heading-accent: #1e3a8a;
+      --label-color: #334155;
+      --toast-bg: #0f172a;
     }
 
     * { box-sizing: border-box; }
@@ -39,7 +64,7 @@
       position: sticky;
       top: 0;
       z-index: 40;
-      background: rgba(15, 23, 42, 0.94);
+      background: var(--topbar-bg);
       backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--border);
       padding: 10px 16px;
@@ -53,7 +78,7 @@
     .brand h1 { margin: 0; font-size: 15px; font-weight: 700; }
     .brand p { margin: 0; font-size: 11px; color: var(--muted); }
 
-    .actions { display: flex; flex-wrap: wrap; gap: 6px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
     .btn {
       border: 1px solid var(--border);
       background: var(--panel);
@@ -65,9 +90,15 @@
       font-weight: 600;
       cursor: pointer;
       white-space: nowrap;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
       transform: none !important;
     }
-    .btn:hover { background: #293548; }
+    .btn:hover { background: var(--btn-hover); }
+    .btn-home { background: #334155; border-color: #475569; color: #fff; }
+    :root[data-theme="light"] .btn-home { background: #1e293b; color: #fff; }
     .btn-blue { background: #2563eb; border-color: #3b82f6; color: #fff; }
     .btn-blue:hover { background: #1d4ed8; }
     .btn-teal { background: #0d9488; border-color: #14b8a6; color: #fff; }
@@ -91,8 +122,9 @@
       padding: 5px 9px;
       font-family: inherit;
       font-size: 12px;
+      width: auto;
     }
-    .api-bar input { min-width: 220px; flex: 1; max-width: 340px; }
+    .api-bar input { min-width: 210px; flex: 1; max-width: 320px; }
 
     .grid-main {
       display: grid;
@@ -117,18 +149,43 @@
     .card h2 {
       margin: 0 0 10px;
       font-size: 14px;
-      color: #93c5fd;
+      color: var(--heading-accent);
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
+    }
+
+    .selector-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      margin-bottom: 10px;
+    }
+    .selector-bar select {
+      flex: 1;
+      min-width: 180px;
+      background: var(--panel);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 10px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
     }
 
     label {
       display: block;
       font-size: 12px;
       font-weight: 600;
-      color: #cbd5e1;
+      color: var(--label-color);
       margin-bottom: 4px;
     }
     textarea, input, select {
@@ -147,8 +204,14 @@
       border-color: var(--blue);
     }
 
-    .prompt-box { min-height: 150px; resize: vertical; }
-    .answer-box { min-height: 290px; resize: vertical; line-height: 1.65; }
+    .prompt-box { min-height: 155px; resize: vertical; }
+    .answer-box { min-height: 270px; resize: vertical; line-height: 1.65; }
+
+    .source-note {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 5px;
+    }
 
     .meta-row {
       display: flex;
@@ -180,7 +243,7 @@
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 12px;
-      min-height: 180px;
+      min-height: 170px;
       font-size: 13px;
       white-space: pre-wrap;
       line-height: 1.65;
@@ -209,7 +272,7 @@
       position: fixed;
       bottom: 16px;
       right: 16px;
-      background: #1e3a8a;
+      background: var(--toast-bg);
       color: #fff;
       padding: 9px 14px;
       border-radius: 10px;
@@ -227,40 +290,58 @@
   <header class="topbar">
     <div class="brand">
       <h1>✍️ ห้องฝึกเขียนคำตอบ & ตรวจความถูกต้อง</h1>
-      <p>ซ้อมร่างคำฟ้อง / คำให้การ / หนังสือบอกกล่าว • ตรวจโครงสร้าง & เชื่อมต่อ Gemini API</p>
+      <p>เลือกทดสอบร่าง ๖ ประเภท • เปลี่ยนโจทย์อิงฎีกา/แหล่งอ้างอิง • เชื่อมต่อ Gemini API</p>
     </div>
     <div class="actions">
-      <button class="btn" onclick="presetPrompt('zongjon')">📘 โจทย์: ซ่องโจร (เนติฯ ๖๕)</button>
-      <button class="btn" onclick="presetPrompt('loan')">📗 โจทย์: กู้ยืมเงิน (ตำราว่าความ)</button>
-      <button class="btn btn-teal" onclick="runRuleCheck()">🔍 ตรวจโครงสร้างทันที</button>
-      <button class="btn btn-blue" onclick="askGeminiReview()">✨ ให้ Gemini ช่วยตรวจ</button>
+      <a class="btn btn-home" href="index.html">🏠 หน้าร่างทั้งหมด</a>
+      <button class="btn" id="themeToggleBtn" onclick="toggleTheme()">☀️ โหมดสว่าง</button>
+      <button class="btn btn-teal" onclick="runRuleCheck()">🔍 ตรวจโครงสร้าง</button>
+      <button class="btn btn-blue" onclick="askGeminiReview()">✨ ให้ Gemini ตรวจ</button>
     </div>
   </header>
 
   <div class="api-bar">
     <strong>Gemini API Key (เก็บในเครื่อง):</strong>
     <input id="geminiKeyInput" type="password" placeholder="วาง Gemini API Key ของคุณที่นี่ (บันทึกเฉพาะเครื่องนี้)" onchange="saveApiKey()">
-<select id="geminiModelSelect" style="width:auto;">
+    <select id="geminiModelSelect">
       <option value="gemini-3.8-flash" selected>gemini-3.8-flash (แนะนำ • เร็วและตรวจร่างได้ดี)</option>
       <option value="gemini-2.5-flash">gemini-2.5-flash (สำรอง)</option>
     </select>
     <button class="btn" onclick="clearApiKey()">ล้าง Key</button>
-    <span id="keyStatusText" style="color:#94a3b8;">ยังไม่ได้ใส่ Key (ใช้ตรวจโครงสร้างในเครื่องได้ทันที)</span>
+    <span id="keyStatusText" style="color:var(--muted);">ยังไม่ได้ใส่ Key (ใช้ตรวจโครงสร้างและเปลี่ยนโจทย์ในเครื่องได้ทันที)</span>
   </div>
 
   <main class="grid-main">
-    <!-- ฝั่งซ้าย: โจทย์ & ช่องฝึกเขียนคำตอบ -->
+    <!-- ฝั่งซ้าย: เลือกหมวด 6 อย่าง + เปลี่ยนโจทย์ + ช่องฝึกเขียนคำตอบ -->
     <section class="card">
       <h2>
-        <span>๑. โจทย์ / ข้อเท็จจริง และช่องฝึกเขียนคำตอบ</span>
-        <button class="btn" onclick="saveAttempt()">💾 บันทึกคำตอบ</button>
+        <span>๑. เลือกประเภทที่ทดสอบ & โจทย์ฝึกเขียน</span>
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <button class="btn" onclick="completeAndNextProblem()">✅ ทำเสร็จ / โจทย์ถัดไป</button>
+          <button class="btn" onclick="saveAttempt()">💾 บันทึกคำตอบ</button>
+        </div>
       </h2>
 
-      <label for="problemPrompt">โจทย์ข้อสอบ / ข้อเท็จจริงคดี (แก้ไขหรือวางโจทย์ใหม่ได้)</label>
-      <textarea id="problemPrompt" class="prompt-box" placeholder="วางโจทย์ข้อสอบตั๋วทนาย หรือข้อเท็จจริงคดีที่ต้องการฝึกเขียน..."></textarea>
+      <div class="selector-bar">
+        <label for="docTargetSelect" style="margin:0; white-space:nowrap;">ประเภทที่อยากทดสอบ (๖ อย่าง):</label>
+        <select id="docTargetSelect" onchange="onCategoryChange()">
+          <option value="civil_plaint">๑. คำฟ้องแพ่ง</option>
+          <option value="criminal_plaint">๒. คำฟ้องอาญา</option>
+          <option value="defense">๓. คำให้การจำเลย</option>
+          <option value="petition">๔. คำร้อง</option>
+          <option value="statement">๕. คำแถลง</option>
+          <option value="notice">๖. หนังสือบอกกล่าว</option>
+        </select>
+        <button class="btn" onclick="cyclePresetProblem()">🔄 เปลี่ยนโจทย์</button>
+        <button class="btn btn-blue" onclick="generateProblemWithGemini()">✨ ให้ Gemini สร้างโจทย์ใหม่</button>
+      </div>
 
-      <label for="userDraftAnswer" style="margin-top:10px;">คำตอบ / ร่างคำฟ้องหรือเอกสารของคุณ</label>
-      <textarea id="userDraftAnswer" class="answer-box" placeholder="เริ่มฝึกเขียนคำตอบหรือร่างคำคู่ความตรงนี้..." oninput="updateStats()"></textarea>
+      <label for="problemPrompt">โจทย์ข้อสอบ / ข้อเท็จจริงคดี (อิงแนวฎีกา / ตำราว่าความ — แก้ไขหรือวางโจทย์เองได้)</label>
+      <textarea id="problemPrompt" class="prompt-box" placeholder="เลือกหมวด กดเปลี่ยนโจทย์ หรือให้ Gemini สร้างโจทย์ใหม่..."></textarea>
+      <div class="source-note" id="problemSourceNote">แหล่งอ้างอิงโจทย์: กรุณาตรวจสอบตัวบทกฎหมาย คำพิพากษาฎีกา และตำราว่าความด้วยตนเองทุกครั้ง</div>
+
+      <label for="userDraftAnswer" style="margin-top:10px;">คำตอบ / ร่างเอกสารของคุณ</label>
+      <textarea id="userDraftAnswer" class="answer-box" placeholder="พิมพ์คำตอบหรือร่างเอกสารตามหมวดที่เลือกตรงนี้..." oninput="updateStats()"></textarea>
 
       <div class="meta-row">
         <span id="draftStats">0 ตัวอักษร • 0 บรรทัด</span>
@@ -276,13 +357,13 @@
       <div class="card">
         <h2><span>๒. ผลตรวจจุดสำคัญ & โครงสร้างเบื้องต้น (ในเครื่อง)</span></h2>
         <div id="ruleCheckResult" class="rule-list">
-          <div class="rule-item">กด <strong>"ตรวจโครงสร้างทันที"</strong> เพื่อเช็กจุดที่มักตกหล่น เช่น ศาล คู่ความ วันเวลา/สถานที่ ฐานความผิด/มูลฟ้อง คำขอท้าย และผู้เรียง</div>
+          <div class="rule-item">กด <strong>"ตรวจโครงสร้าง"</strong> เพื่อเช็กจุดที่มักตกหล่น เช่น ศาล/หัวเรื่อง คู่ความ ข้อเท็จจริง/มูลคดี คำขอท้าย และผู้เรียง</div>
         </div>
       </div>
 
       <div class="card">
         <h2><span>๓. ข้อเสนอแนะการตรวจทานจาก Gemini (Draft Review)</span></h2>
-        <div id="geminiReviewOutput" class="ai-output">ยังไม่ได้เรียกตรวจด้วย Gemini — หากใส่ API Key ด้านบนแล้วกด "ให้ Gemini ช่วยตรวจ" ระบบจะช่วยชี้จุดที่ควรระวัง จุดที่อาจขาดองค์ประกอบ หรือจุดที่ควรกลับไปตรวจตัวบท/ฎีกาเพิ่มเติมครับ (เป็นเพียงตัวช่วยตรวจร่าง ต้องตรวจตัวบทและฎีกาด้วยตัวเองทุกครั้ง)</div>
+        <div id="geminiReviewOutput" class="ai-output">พร้อมช่วยตรวจคำตอบและสร้างโจทย์ฝึกทำ — ใส่ Gemini API Key ด้านบนแล้วกด "ให้ Gemini ตรวจ" หรือ "ให้ Gemini สร้างโจทย์ใหม่" ได้ครับ (ผู้ร่างต้องตรวจตัวบทและฎีกาจริงด้วยตนเองทุกครั้ง)</div>
       </div>
 
       <div class="card">
@@ -297,12 +378,102 @@
   <script>
     const KEY_STORAGE = 'legal_draft_gemini_api_key';
     const HIST_STORAGE = 'legal_draft_practice_history_v1';
+    const THEME_STORAGE = 'legal_draft_practice_theme';
+
+    const PROBLEM_BANK = {
+      civil_plaint: [
+        {
+          title: 'คำฟ้องแพ่ง • ผิดสัญญากู้ยืมเงินและคิดดอกเบี้ยถึงวันฟ้อง',
+          source: 'อิงแนวตำราว่าความและจัดทำเอกสารทางกฎหมาย & หลัก ป.พ.พ. ว่าด้วยกู้ยืมเงินและผิดนัด',
+          prompt:
+`ให้ท่านร่างคำฟ้องคดีแพ่ง (แบบ ๔, ๕ และท้ายคำฟ้อง) กรณีโจทก์ (นายเก็บออม มั่งมี) ฟ้องจำเลย (นางหงส์ ชอบซื้อ) ข้อหาผิดสัญญากู้ยืมเงิน โดยเมื่อวันที่ ๒๗ มิถุนายน ๒๕๖๒ จำเลยกู้ยืมเงินโจทก์ไป ๕๐๐,๐๐๐ บาท ดอกเบี้ยร้อยละ ๑๐ ต่อปี กำหนดชำระภายใน ๑ ปี (วันที่ ๒๗ มิถุนายน ๒๕๖๓) จำเลยได้รับเงินครบถ้วนแล้ว เมื่อครบกำหนดจำเลยผิดนัดไม่ชำระ โจทก์ทวงถามและมีหนังสือบอกกล่าวทวงถามแล้วแต่จำเลยเพิกเฉย คิดดอกเบี้ยค้างชำระถึงวันฟ้อง (๒๙ กันยายน ๒๕๖๓ ระยะเวลา ๑ ปี ๓ เดือน) เป็นเงิน ๖๒,๔๙๙.๙๙ บาท รวมทุนทรัพย์ ๕๖๒,๔๙๙.๙๙ บาท ให้บรรยายฟ้อง แยกคำขอท้ายให้คิดดอกเบี้ยหลังวันฟ้องเฉพาะจากเงินต้น และระบุผู้เรียงและพิมพ์`
+        },
+        {
+          title: 'คำฟ้องแพ่ง • ละเมิดขับรถโดยประมาทและเรียกค่าเสียหาย',
+          source: 'อิงแนวคำพิพากษาฎีกาและหลัก ป.พ.พ. มาตรา ๔๒๐, ๔๓๘ และ ป.วิ.พ. มาตรา ๑๔๒, ๑๗๒',
+          prompt:
+`ให้ท่านร่างคำฟ้องคดีแพ่งข้อหาละเมิด กรณีจำเลยขับรถยนต์โดยประมาทเฉี่ยวชนรถของโจทก์เสียหายและโจทก์ได้รับบาดเจ็บ ต้องเสียค่ารักษาพยาบาล ค่าซ่อมรถ และขาดรายได้ตามสมควร ให้บรรยายพฤติการณ์แห่งการละเมิด ความเสียหาย และคำขอท้ายคำฟ้องให้สอดคล้องกับคำบรรยายฟ้องและมูลละเมิด`
+        }
+      ],
+      criminal_plaint: [
+        {
+          title: 'คำฟ้องอาญา • ร่วมกันเป็นซ่องโจร (ป.อ. ม. ๘๓, ๒๑๐)',
+          source: 'อิงแนวข้อสอบเนติฯ สมัยที่ ๖๕ ข้อ ๙ และ ป.วิ.อ. มาตรา ๑๕๘',
+          prompt:
+`ข้อเท็จจริงในสำนวนสอบสวนโดยย่อความว่า เมื่อคืนวันศุกร์ที่ ๑๕ มีนาคม ๒๕๕๖ เวลา ๒ นาฬิกา ผู้ต้องหาที่ ๑ ถึงที่ ๑๕ และที่หลบหนีไปอีก ๑ คน ซึ่งยังไม่ได้ตัวมาฟ้อง ได้แต่งตัวอำพรางตนเองโดยสวมชุดสีดำ มีหนวดเคราไหมพรม ปิดหน้า ร่วมปรึกษากันเพื่อที่จะเข้าไปลักทรัพย์ในโรงงานผลิตอาหารกระป๋องของบริษัท อิสระอุตสาหกรรม จำกัด และเพื่อที่จะไปฆ่านายเอกชนเจ้าของโรงงานดังกล่าวเสีย เหตุเกิดที่แขวงบางขุนนนท์ เขตบางกอกน้อย กรุงเทพมหานคร แต่เจ้าพนักงานตำรวจจับกุมผู้ต้องหาทั้ง ๑๕ คน ได้ในขณะที่ประชุมปรึกษาหารือกัน ในชั้นสอบสวนผู้ต้องหาทุกคนรับสารภาพและได้รับอนุญาตให้ปล่อยชั่วคราว ให้ร่างคำฟ้องเพื่อฟ้องผู้ต้องหาทุกคนในความผิดฐานซ่องโจร ตามประมวลกฎหมายอาญา มาตรา ๘๓ และมาตรา ๒๑๐ (ร่างเฉพาะความผิดในคำฟ้อง)`
+        },
+        {
+          title: 'คำฟ้องอาญา • องค์ประกอบการบรรยายฟ้องตาม ป.วิ.อ. มาตรา ๑๕๘(๕)',
+          source: 'อิงแนวคำพิพากษาฎีกาเกี่ยวกับการบรรยายการกระทำทั้งหลายที่อ้างว่าจำเลยได้กระทำความผิด',
+          prompt:
+`ให้ท่านร่างคำฟ้องคดีอาญาโดยเน้นการบรรยายข้อเท็จจริงและพฤติการณ์แห่งการกระทำครบองค์ประกอบความผิด วัน เวลา สถานที่เกิดเหตุ และคำขอท้ายคำฟ้องให้ชัดเจน ไม่คลุมเครือตามหลัก ป.วิ.อ. มาตรา ๑๕๘`
+        }
+      ],
+      defense: [
+        {
+          title: 'คำให้การจำเลย • ต่อสู้คดีผิดสัญญาและอายุความฟ้องร้อง',
+          source: 'อิงแบบพิมพ์ศาล (แบบ ๑๑) และหลัก ป.วิ.พ. มาตรา ๑๗๗ ว่าด้วยการให้การรับหรือปฏิเสธและเหตุแห่งการปฏิเสธ',
+          prompt:
+`ให้ท่านร่างคำให้การจำเลยในคดีแพ่ง โดยจำเลยให้การปฏิเสธข้ออ้างของโจทก์บางส่วนหรือทั้งหมด ระบุเหตุแห่งการปฏิเสธและข้อต่อสู้ทางกฎหมายอย่างชัดแจ้ง (เช่น กรณีอายุความหรือมูลหนี้) พร้อมคำขอท้ายคำให้การขอให้ยกฟ้อง`
+        }
+      ],
+      petition: [
+        {
+          title: 'คำร้อง • ขอขยายระยะเวลาหรือขอเลื่อนนัดพิจารณาคดี',
+          source: 'อิงแบบพิมพ์ศาล (แบบ ๗) และหลัก ป.วิ.พ. ว่าด้วยคำร้องและการขยาย/เลื่อนกำหนดเวลา',
+          prompt:
+`ให้ท่านร่างคำร้องต่อศาลในคดีแพ่ง โดยระบุเหตุจำเป็นหรือเหตุสุดวิสัยที่ไม่อาจดำเนินการได้ทันภายในกำหนดเวลาหรือวันนัด พร้อมคำขอท้ายคำร้องและคำรับรองของผู้ยื่นคำร้อง/ทนายความ`
+        }
+      ],
+      statement: [
+        {
+          title: 'คำแถลง • แถลงส่งเอกสาร / แถลงข้อเท็จจริงต่อศาล',
+          source: 'อิงแนวปฏิบัติการจัดทำคำแถลงในศาลยุติธรรมและตำราว่าความ',
+          prompt:
+`ให้ท่านร่างคำแถลงเสนอต่อศาลเพื่อแถลงข้อเท็จจริงหรือความคืบหน้าในการดำเนินคดี (เช่น แถลงการส่งหมาย/การรับเงิน/การส่งสำเนาเอกสาร) โดยเรียงลำดับข้อความกระชับ ชัดเจน และลงชื่อผู้แถลง/ทนายความ`
+        }
+      ],
+      notice: [
+        {
+          title: 'หนังสือบอกกล่าว • ให้ชำระหนี้เงินกู้และบอกกล่าวบังคับจำนอง',
+          source: 'อิงตัวอย่างหนังสือบอกกล่าวบังคับจำนองในตำราว่าความและ ป.พ.พ. ว่าด้วยจำนองและการบอกกล่าวทวงถาม',
+          prompt:
+`ให้ท่านร่างหนังสือบอกกล่าวทวงถามและบังคับจำนอง โดยระบุ ทำที่ วันที่ เรื่อง เรียน (ระบุฐานะผู้กู้และผู้จำนอง) อ้างถึง บรรยายสัญญากู้ยืมและสัญญาจำนอง ยอดหนี้ต้นเงินและดอกเบี้ยค้างชำระ การมอบอำนาจ กำหนดระยะเวลาให้ชำระเสร็จสิ้น (เช่น ภายใน ๖๐ วัน) ผลทางกฎหมายหากเพิกเฉย และลงชื่อทนายความผู้รับมอบอำนาจ`
+        }
+      ]
+    };
+
+    const problemIndexMap = {
+      civil_plaint: 0,
+      criminal_plaint: 0,
+      defense: 0,
+      petition: 0,
+      statement: 0,
+      notice: 0
+    };
 
     function showToast(msg) {
       const el = document.getElementById('toast');
       el.textContent = msg;
       el.classList.add('show');
       setTimeout(() => el.classList.remove('show'), 2500);
+    }
+
+    function applyTheme(theme) {
+      const safeTheme = theme === 'light' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', safeTheme);
+      localStorage.setItem(THEME_STORAGE, safeTheme);
+      const btn = document.getElementById('themeToggleBtn');
+      if (btn) {
+        btn.textContent = safeTheme === 'dark' ? '☀️ โหมดสว่าง' : '🌙 โหมดมืด';
+      }
+    }
+
+    function toggleTheme() {
+      const current = document.documentElement.getAttribute('data-theme') || 'dark';
+      const next = current === 'dark' ? 'light' : 'dark';
+      applyTheme(next);
+      showToast(next === 'light' ? 'เปลี่ยนเป็นโหมดสว่างแล้ว' : 'เปลี่ยนเป็นโหมดมืดแล้ว');
     }
 
     function saveApiKey() {
@@ -326,8 +497,82 @@
         st.textContent = '✓ พร้อมเชื่อมต่อ Gemini API (เก็บในเครื่อง)';
         st.style.color = '#4ade80';
       } else {
-        st.textContent = 'ยังไม่ได้ใส่ Key (ใช้ตรวจโครงสร้างในเครื่องได้ทันที)';
-        st.style.color = '#94a3b8';
+        st.textContent = 'ยังไม่ได้ใส่ Key (ใช้ตรวจโครงสร้างและเปลี่ยนโจทย์ในเครื่องได้ทันที)';
+        st.style.color = 'var(--muted)';
+      }
+    }
+
+    function loadProblemForCategory(cat, idx) {
+      const list = PROBLEM_BANK[cat] || PROBLEM_BANK.civil_plaint;
+      const safeIdx = ((idx % list.length) + list.length) % list.length;
+      problemIndexMap[cat] = safeIdx;
+      const item = list[safeIdx];
+      document.getElementById('problemPrompt').value = item.prompt;
+      document.getElementById('problemSourceNote').textContent =
+        `ชุดโจทย์ที่ ${safeIdx + 1}/${list.length} (${item.title}) • ${item.source} — ควรตรวจสอบตัวบทและฎีกาจริงด้วยตนเองเสมอ`;
+    }
+
+    function onCategoryChange() {
+      const cat = document.getElementById('docTargetSelect').value;
+      loadProblemForCategory(cat, problemIndexMap[cat] || 0);
+      showToast('เปลี่ยนหมวดทดสอบแล้ว');
+    }
+
+    function cyclePresetProblem() {
+      const cat = document.getElementById('docTargetSelect').value;
+      const nextIdx = (problemIndexMap[cat] || 0) + 1;
+      loadProblemForCategory(cat, nextIdx);
+      showToast('เปลี่ยนโจทย์ใหม่แล้ว');
+    }
+
+    async function generateProblemWithGemini() {
+      const apiKey = (localStorage.getItem(KEY_STORAGE) || '').trim();
+      const catSelect = document.getElementById('docTargetSelect');
+      const catLabel = catSelect.options[catSelect.selectedIndex].text;
+      const model = document.getElementById('geminiModelSelect').value;
+
+      if (!apiKey) {
+        showToast('ยังไม่ได้ใส่ Gemini API Key — ใช้ปุ่ม "เปลี่ยนโจทย์" ในเครื่องหรือใส่ API Key ก่อนได้ครับ');
+        return;
+      }
+
+      const outEl = document.getElementById('geminiReviewOutput');
+      outEl.textContent = `กำลังให้ Gemini สร้างโจทย์ฝึกเขียน "${catLabel}" ที่อิงหลักกฎหมายและแนวคำพิพากษาฎีกา...`;
+
+      const systemInstruction = `คุณเป็นผู้ช่วยติวสอบตั๋วทนายและผู้ช่วยจัดทำเอกสารทางกฎหมายไทย
+จงสร้าง "โจทย์ฝึกเขียนคำตอบ" สำหรับหมวดเอกสารที่ผู้เรียนเลือก โดย:
+1. ตั้งข้อเท็จจริงที่เป็นเหตุการณ์สมจริงและท้าทายการร่างคำคู่ความ/เอกสารทางกฎหมายไทย
+2. อิงหลักประมวลกฎหมายและแนวคำพิพากษาฎีกาหรือตำราว่าความที่น่าเชื่อถือ โดยระบุประเด็นกฎหมาย/แนวฎีกาที่เกี่ยวข้องคร่าวๆ เพื่อให้ผู้เรียนนำไปค้นคว้าตรวจทานต่อ
+3. ระบุคำสั่งให้ชัดเจนว่าให้ร่างเอกสารใด และมีจุดใดที่ต้องระวังเป็นพิเศษ
+4. ลงท้ายด้วยคำเตือนว่าผู้เรียนต้องตรวจตัวบทกฎหมายและเลข/เนื้อหาคำพิพากษาฎีกาด้วยตนเองทุกครั้ง`;
+
+      try {
+        const res = await fetch(
+          `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`,
+          {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              systemInstruction: { parts: [{ text: systemInstruction }] },
+              contents: [{ role: 'user', parts: [{ text: `ขอโจทย์ฝึกเขียนคำตอบ 1 ข้อ สำหรับหมวด: ${catLabel}` }] }]
+            })
+          }
+        );
+
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error?.message || `HTTP ${res.status}`);
+
+        const generated = data.candidates?.[0]?.content?.parts?.map(p => p.text).join('\n') || '';
+        if (generated) {
+          document.getElementById('problemPrompt').value = generated;
+          document.getElementById('problemSourceNote').textContent =
+            `โจทย์สร้างใหม่โดย Gemini (${catLabel}) • กรุณาตรวจสอบตัวบทและคำพิพากษาฎีกาด้วยตนเองทุกครั้ง`;
+          outEl.textContent = 'สร้างโจทย์ใหม่ลงในช่องซ้ายเรียบร้อยแล้วครับ ลองพิมพ์คำตอบแล้วกด "ให้ Gemini ตรวจ" เพื่อรับข้อเสนอแนะได้เลย';
+          showToast('สร้างโจทย์ใหม่เสร็จแล้ว');
+        }
+      } catch (err) {
+        outEl.textContent = `เกิดข้อผิดพลาดในการสร้างโจทย์: ${err.message}`;
+        showToast('สร้างโจทย์ไม่สำเร็จ');
       }
     }
 
@@ -337,47 +582,41 @@
       document.getElementById('draftStats').textContent = `${txt.length} ตัวอักษร • ${lines} บรรทัด`;
     }
 
-    function presetPrompt(type) {
-      if (type === 'zongjon') {
-        document.getElementById('problemPrompt').value =
-`ข้อ ๙ คำถาม ข้อเท็จจริงในสำนวนสอบสวนโดยย่อความว่า เมื่อคืนวันศุกร์ที่ ๑๕ มีนาคม ๒๕๕๖ เวลา ๒ นาฬิกา ถึงที่ ๑๕ และที่หลบหนีไปอีก ๑ คน ซึ่งยังไม่ได้ตัวมาฟ้อง ได้แต่งตัวอำพรางตนเองโดยสวมชุดสีดำ มีหนวดเคราไหมพรม ปิดหน้า ร่วมปรึกษากันเพื่อที่จะเข้าไปลักทรัพย์ในโรงงานผลิตอาหารกระป๋องของบริษัท อิสระอุตสาหกรรม จำกัด และเพื่อที่จะไปฆ่านายเอกชนเจ้าของโรงงานดังกล่าวเสีย เหตุเกิดที่แขวงบางบางขุนนนท์ เขตบางกอกน้อย กรุงเทพมหานคร แต่เจ้าพนักงานตำรวจจับกุมผู้ต้องหาทั้ง ๑๕ คน ได้ในขณะที่ประชุมปรึกษาหารือกัน ในชั้นสอบสวนผู้ต้องหาทุกคนรับสารภาพและได้รับอนุญาตให้ปล่อยชั่วคราว
-ให้ท่านในฐานะพนักงานอัยการ ร่างคำฟ้องเพื่อฟ้องผู้ต้องหาทุกคนในความผิดฐานซ่องโจร ตามประมวลกฎหมายอาญา มาตรา ๘๓ และมาตรา ๒๑๐ (ให้ร่างเฉพาะในความผิดในคำฟ้องเท่านั้น)
-ลงคำตอบ ร่างคำฟ้องความผิดฐานซ่องโจร ตามประมวลกฎหมายอาญา มาตรา ๘๓ และมาตรา ๒๑๐`;
-        showToast('โหลดโจทย์ซ่องโจร (เนติฯ ๖๕) แล้ว');
-      } else {
-        document.getElementById('problemPrompt').value =
-`ให้ร่างคำฟ้องคดีแพ่ง (ผิดสัญญากู้ยืมเงิน) ตามโครงสร้างแบบพิมพ์ศาล (แบบ ๔, ๕ และท้ายคำฟ้อง) โดยโจทก์ (นายเก็บออม มั่งมี) ฟ้องจำเลย (นางหงส์ ชอบซื้อ) กรณีทำสัญญากู้ยืมเงิน ๕๐๐,๐๐๐ บาท ดอกเบี้ยร้อยละ ๑๐ ต่อปี ครบกำหนดชำระแล้วผิดนัด มีหนังสือบอกกล่าวทวงถาม และคิดดอกเบี้ยค้างชำระถึงวันฟ้อง พร้อมคำขอท้ายคำฟ้องที่แยกคิดดอกเบี้ยหลังวันฟ้องจากเงินต้น`;
-        showToast('โหลดโจทย์กู้ยืมเงิน (ตำราว่าความ) แล้ว');
-      }
-    }
-
     function runRuleCheck() {
+      const cat = document.getElementById('docTargetSelect').value;
       const ans = (document.getElementById('userDraftAnswer').value || '').trim();
+
+      const hasCourtOrHead = cat === 'notice'
+        ? /(ทำที่|เรื่อง|เรียน)/.test(ans)
+        : (/ศาล/.test(ans) && (/โจทก์/.test(ans) || /จำเลย/.test(ans) || /ผู้ร้อง/.test(ans) || /คำแถลง/.test(ans)));
+
       const checks = [
         {
-          label: 'การระบุศาลและหัวคำคู่ความ',
-          ok: /ศาล/.test(ans) && (/โจทก์/.test(ans) || /จำเลย/.test(ans)),
-          tip: 'ควรระบุชื่อศาล คดีหมายเลขดำ/วันเดือนปี และฐานะคู่ความ (โจทก์ / จำเลย) ให้ชัดเจน'
+          label: 'ส่วนหัว / ศาล / คู่ความหรือผู้รับ',
+          ok: hasCourtOrHead,
+          tip: cat === 'notice'
+            ? 'หนังสือบอกกล่าวควรระบุ ทำที่ วันที่ เรื่อง เรียน และอ้างถึง ให้ชัดเจน'
+            : 'ควรระบุชื่อศาล หมายเลขคดี/ฐานะคู่ความหรือหัวเรื่องให้ชัดเจน'
         },
         {
-          label: 'การบรรยายข้อเท็จจริง / พฤติการณ์ / มูลคดี',
-          ok: ans.length >= 120,
-          tip: 'ควรบรรยายข้อเท็จจริงเป็นข้อๆ ตามลำดับเหตุการณ์ ไม่สรุปสั้นจนขาดรายละเอียด'
+          label: 'การบรรยายข้อเท็จจริง / เหตุแห่งเรื่อง',
+          ok: ans.length >= 100,
+          tip: 'ควรบรรยายข้อเท็จจริงหรือพฤติการณ์เป็นลำดับให้ครบถ้วนและชัดเจน'
         },
         {
-          label: 'การระบุฐานความผิด / มาตรา หรือมูลหนี้ / ดอกเบี้ย',
-          ok: /มาตรา|สัญญา|ดอกเบี้ย|ละเมิด|ฐาน/.test(ans),
-          tip: 'ตรวจสอบบทมาตราที่อ้าง มูลหนี้/ฐานความผิด หรือการแยกคิดดอกเบี้ยจากเงินต้นให้แม่นยำ'
+          label: 'ฐานความผิด / บทมาตรา / มูลหนี้หรือเหตุผล',
+          ok: /มาตรา|สัญญา|ดอกเบี้ย|ละเมิด|ฐาน|จำนอง|กำหนด|เหตุ/.test(ans),
+          tip: 'ตรวจสอบบทมาตรา มูลหนี้/ฐานความผิด ระยะเวลา หรือเหตุผลทางกฎหมายที่อ้าง'
         },
         {
-          label: 'คำขอท้ายคำฟ้อง / คำขอท้าย',
-          ok: /ขอศาล|ขอให้|คำขอท้าย|ควรมิควร/.test(ans),
-          tip: 'ตรวจให้คำขอท้ายสอดคล้องกับข้อเท็จจริงที่บรรยายไว้ข้างต้น'
+          label: 'คำขอท้าย / ข้อความบอกกล่าวหรือเรียกร้อง',
+          ok: /ขอศาล|ขอให้|คำขอท้าย|บอกกล่าว|ชำระ|ภายใน/.test(ans),
+          tip: 'ตรวจสอบให้คำขอท้ายหรือข้อความเรียกร้อง/กำหนดเวลาสอดคล้องกับเนื้อหา'
         },
         {
-          label: 'การลงชื่อผู้เรียง / ทนายความหรือพนักงานอัยการ',
-          ok: /ลงชื่อ|ผู้เรียง|ทนายความ|พนักงานอัยการ/.test(ans),
-          tip: 'อย่าลืมส่วนลงชื่อผู้เรียงและฟ้อง/ผู้เรียงและพิมพ์ท้ายคำคู่ความ'
+          label: 'การลงชื่อผู้เรียง / ทนายความ / ผู้ยื่นหรือผู้บอกกล่าว',
+          ok: /ลงชื่อ|ผู้เรียง|ทนายความ|พนักงานอัยการ|ผู้ยื่น|ผู้แถลง|ขอแสดงความนับถือ/.test(ans),
+          tip: 'อย่าลืมส่วนลงชื่อผู้จัดทำ/ผู้เรียง หรือคำลงท้ายเอกสาร'
         }
       ];
 
@@ -394,6 +633,8 @@
       const apiKey = (localStorage.getItem(KEY_STORAGE) || '').trim();
       const promptText = (document.getElementById('problemPrompt').value || '').trim();
       const answerText = (document.getElementById('userDraftAnswer').value || '').trim();
+      const catSelect = document.getElementById('docTargetSelect');
+      const catLabel = catSelect.options[catSelect.selectedIndex].text;
       const model = document.getElementById('geminiModelSelect').value;
 
       if (!apiKey) {
@@ -409,13 +650,13 @@
       outEl.textContent = 'กำลังส่งร่างให้ Gemini ช่วยตรวจทานและวิเคราะห์จุดสำคัญ...';
 
       const systemInstruction = `คุณเป็นผู้ช่วยติวสอบตั๋วทนายและผู้ช่วยตรวจร่างเอกสารทางกฎหมายไทย (อิงหลักการว่าความ การจัดทำเอกสารทางกฎหมาย และแนวคำพิพากษาฎีกา)
-หน้าที่ของคุณคือตรวจ "คำตอบหรือร่างที่ผู้เรียนเขียน" เทียบกับ "โจทย์/ข้อเท็จจริง" โดยจัดหัวข้อชัดเจนดังนี้:
+หน้าที่ของคุณคือตรวจ "คำตอบหรือร่างที่ผู้เรียนเขียน" สำหรับหมวด "${catLabel}" เทียบกับ "โจทย์/ข้อเท็จจริง" โดยจัดหัวข้อชัดเจนดังนี้:
 1. จุดที่เขียนได้ดีและตรงประเด็น
-2. จุดที่อาจขาดองค์ประกอบ / ขาดรายละเอียด / มีความเสี่ยงทางกฎหมายหรือข้อสอบ (เช่น การบรรยายฟ้อง องค์ประกอบความผิด อายุความ ดอกเบี้ย ความสอดคล้องของคำขอท้าย หรือข้อมูลที่โจทย์ไม่ได้ให้มา)
+2. จุดที่อาจขาดองค์ประกอบ / ขาดรายละเอียด / มีความเสี่ยงทางกฎหมายหรือข้อสอบ (เช่น การบรรยายฟ้อง องค์ประกอบความผิด อายุความ ดอกเบี้ย ระยะเวลาบอกกล่าว ความสอดคล้องของคำขอท้าย หรือข้อมูลที่โจทย์ไม่ได้ให้มา)
 3. ข้อเสนอแนะให้กลับไปตรวจตัวบทกฎหมาย / คำพิพากษาฎีกา / ตำราว่าความเพิ่มเติม
 หมายเหตุ: ย้ำเสมอว่าเป็นเพียงข้อเสนอแนะเพื่อช่วยตรวจทาน ผู้ร่างต้องตรวจสอบตัวบทและฎีกาปัจจุบันด้วยตนเองเสมอ`;
 
-      const fullPrompt = `โจทย์ / ข้อเท็จจริง:\n${promptText || '(ไม่ได้ระบุโจทย์)'}\n\n---\nคำตอบ / แบบร่างของผู้เรียน:\n${answerText}`;
+      const fullPrompt = `หมวดที่ทดสอบ: ${catLabel}\nโจทย์ / ข้อเท็จจริง:\n${promptText || '(ไม่ได้ระบุโจทย์)'}\n\n---\nคำตอบ / แบบร่างของผู้เรียน:\n${answerText}`;
 
       try {
         const res = await fetch(
@@ -431,9 +672,7 @@
         );
 
         const data = await res.json();
-        if (!res.ok) {
-          throw new Error(data.error?.message || `HTTP ${res.status}`);
-        }
+        if (!res.ok) throw new Error(data.error?.message || `HTTP ${res.status}`);
 
         const replyText = data.candidates?.[0]?.content?.parts?.map(p => p.text).join('\n') || 'ไม่ได้รับข้อความตอบกลับ';
         outEl.textContent = replyText;
@@ -442,6 +681,17 @@
         outEl.textContent = `เกิดข้อผิดพลาดในการเชื่อมต่อ Gemini API: ${err.message}\n\nคำแนะนำ: ตรวจสอบว่าใส่ API Key ถูกต้อง และบัญชี/โปรเจกต์เปิดใช้งาน Gemini API แล้ว`;
         showToast('เชื่อมต่อ Gemini ไม่สำเร็จ');
       }
+    }
+
+    function completeAndNextProblem() {
+      const ans = (document.getElementById('userDraftAnswer').value || '').trim();
+      if (ans) {
+        saveAttempt(false);
+      }
+      document.getElementById('userDraftAnswer').value = '';
+      updateStats();
+      cyclePresetProblem();
+      showToast('บันทึกชุดนี้และเปลี่ยนโจทย์ใหม่เรียบร้อย');
     }
 
     function copyAnswer() {
@@ -464,53 +714,61 @@
       const list = getHistory();
       const el = document.getElementById('attemptHistoryList');
       if (!list.length) {
-        el.innerHTML = '<div style="color:#94a3b8; font-size:12px;">ยังไม่มีประวัติการบันทึกคำตอบ</div>';
+        el.innerHTML = '<div style="color:var(--muted); font-size:12px;">ยังไม่มีประวัติการบันทึกคำตอบ</div>';
         return;
       }
       el.innerHTML = list.map((item, idx) => `
         <div class="history-item">
           <div>
             <strong>${item.title}</strong>
-            <div style="color:#94a3b8; font-size:11px;">${item.savedAt}</div>
+            <div style="color:var(--muted); font-size:11px;">${item.categoryLabel || ''} • ${item.savedAt}</div>
           </div>
           <button class="btn" onclick="loadHistoryItem(${idx})">เปิดดู</button>
         </div>
       `).join('');
     }
 
-    function saveAttempt() {
+    function saveAttempt(showMsg = true) {
       const ans = (document.getElementById('userDraftAnswer').value || '').trim();
       if (!ans) {
-        showToast('ยังไม่มีคำตอบให้บันทึก');
+        if (showMsg) showToast('ยังไม่มีคำตอบให้บันทึก');
         return;
       }
       const promptTxt = (document.getElementById('problemPrompt').value || '').trim();
-      const firstLine = promptTxt.split(/\r?\n/)[0]?.slice(0, 45) || 'แบบฝึกหัดร่างกฎหมาย';
+      const catSelect = document.getElementById('docTargetSelect');
+      const catVal = catSelect.value;
+      const catLabel = catSelect.options[catSelect.selectedIndex].text;
+      const firstLine = promptTxt.split(/\r?\n/)[0]?.slice(0, 42) || 'แบบฝึกหัดร่างกฎหมาย';
       const list = getHistory();
       list.unshift({
         title: firstLine,
+        category: catVal,
+        categoryLabel: catLabel,
         savedAt: new Date().toLocaleString('th-TH'),
         prompt: promptTxt,
         answer: ans
       });
       localStorage.setItem(HIST_STORAGE, JSON.stringify(list.slice(0, 20)));
       renderHistory();
-      showToast('บันทึกประวัติการฝึกเขียนแล้ว');
+      if (showMsg) showToast('บันทึกประวัติการฝึกเขียนแล้ว');
     }
 
     function loadHistoryItem(idx) {
       const item = getHistory()[idx];
       if (!item) return;
+      if (item.category && document.getElementById('docTargetSelect').querySelector(`option[value="${item.category}"]`)) {
+        document.getElementById('docTargetSelect').value = item.category;
+      }
       document.getElementById('problemPrompt').value = item.prompt || '';
       document.getElementById('userDraftAnswer').value = item.answer || '';
       updateStats();
       showToast('เปิดคำตอบที่บันทึกไว้แล้ว');
     }
 
-    // เริ่มต้นหน้าเว็บ
+    applyTheme(localStorage.getItem(THEME_STORAGE) || 'dark');
     document.getElementById('geminiKeyInput').value = localStorage.getItem(KEY_STORAGE) || '';
     updateKeyStatus();
-    presetPrompt('zongjon');
+    loadProblemForCategory('civil_plaint', 0);
     updateStats();
     renderHistory();
   </script>
