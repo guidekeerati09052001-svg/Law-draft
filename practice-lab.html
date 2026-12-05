@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Legal Draft Studio • ห้องฝึกเขียนคำตอบ & ตรวจความถูกต้อง (Gemini)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0f172a;
+      --panel: #1e293b;
+      --panel-2: #162032;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --blue: #3b82f6;
+      --teal: #14b8a6;
+      --amber: #f59e0b;
+      --green: #22c55e;
+      --red: #ef4444;
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
+      font-family: 'Noto Sans Thai', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(15, 23, 42, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand h1 { margin: 0; font-size: 15px; font-weight: 700; }
+    .brand p { margin: 0; font-size: 11px; color: var(--muted); }
+
+    .actions { display: flex; flex-wrap: wrap; gap: 6px; }
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--panel);
+      color: var(--text);
+      padding: 6px 11px;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transform: none !important;
+    }
+    .btn:hover { background: #293548; }
+    .btn-blue { background: #2563eb; border-color: #3b82f6; color: #fff; }
+    .btn-blue:hover { background: #1d4ed8; }
+    .btn-teal { background: #0d9488; border-color: #14b8a6; color: #fff; }
+    .btn-teal:hover { background: #0f766e; }
+
+    .api-bar {
+      background: var(--panel-2);
+      border-bottom: 1px solid var(--border);
+      padding: 8px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+    }
+    .api-bar input, .api-bar select {
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 5px 9px;
+      font-family: inherit;
+      font-size: 12px;
+    }
+    .api-bar input { min-width: 220px; flex: 1; max-width: 340px; }
+
+    .grid-main {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+      gap: 14px;
+      max-width: 1560px;
+      margin: 0 auto;
+      padding: 14px;
+      width: 100%;
+    }
+    @media (max-width: 1024px) {
+      .grid-main { grid-template-columns: minmax(0, 1fr); }
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      min-width: 0;
+    }
+    .card h2 {
+      margin: 0 0 10px;
+      font-size: 14px;
+      color: #93c5fd;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: #cbd5e1;
+      margin-bottom: 4px;
+    }
+    textarea, input, select {
+      width: 100%;
+      min-width: 0;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 9px 11px;
+      font-family: inherit;
+      font-size: 13px;
+    }
+    textarea:focus, input:focus {
+      outline: none;
+      border-color: var(--blue);
+    }
+
+    .prompt-box { min-height: 150px; resize: vertical; }
+    .answer-box { min-height: 290px; resize: vertical; line-height: 1.65; }
+
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-top: 8px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .rule-list {
+      display: grid;
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .rule-item {
+      padding: 8px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      background: var(--bg);
+      border-left: 4px solid var(--amber);
+    }
+    .rule-item.ok { border-left-color: var(--green); }
+
+    .ai-output {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      min-height: 180px;
+      font-size: 13px;
+      white-space: pre-wrap;
+      line-height: 1.65;
+    }
+
+    .history-list {
+      display: grid;
+      gap: 8px;
+      margin-top: 8px;
+      max-height: 210px;
+      overflow-y: auto;
+    }
+    .history-item {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 16px;
+      right: 16px;
+      background: #1e3a8a;
+      color: #fff;
+      padding: 9px 14px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      opacity: 0;
+      pointer-events: none;
+      transition: 0.2s;
+      z-index: 999;
+    }
+    .toast.show { opacity: 1; }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="brand">
+      <h1>✍️ ห้องฝึกเขียนคำตอบ & ตรวจความถูกต้อง</h1>
+      <p>ซ้อมร่างคำฟ้อง / คำให้การ / หนังสือบอกกล่าว • ตรวจโครงสร้าง & เชื่อมต่อ Gemini API</p>
+    </div>
+    <div class="actions">
+      <button class="btn" onclick="presetPrompt('zongjon')">📘 โจทย์: ซ่องโจร (เนติฯ ๖๕)</button>
+      <button class="btn" onclick="presetPrompt('loan')">📗 โจทย์: กู้ยืมเงิน (ตำราว่าความ)</button>
+      <button class="btn btn-teal" onclick="runRuleCheck()">🔍 ตรวจโครงสร้างทันที</button>
+      <button class="btn btn-blue" onclick="askGeminiReview()">✨ ให้ Gemini ช่วยตรวจ</button>
+    </div>
+  </header>
+
+  <div class="api-bar">
+    <strong>Gemini API Key (เก็บในเครื่อง):</strong>
+    <input id="geminiKeyInput" type="password" placeholder="วาง Gemini API Key ของคุณที่นี่ (บันทึกเฉพาะเครื่องนี้)" onchange="saveApiKey()">
+    <select id="geminiModelSelect" style="width:auto;">
+      <option value="gemini-2.5-flash">gemini-2.5-flash (เร็ว เหมาะกับตรวจร่าง)</option>
+      <option value="gemini-2.5-pro">gemini-2.5-pro (วิเคราะห์ละเอียด)</option>
+    </select>
+    <button class="btn" onclick="clearApiKey()">ล้าง Key</button>
+    <span id="keyStatusText" style="color:#94a3b8;">ยังไม่ได้ใส่ Key (ใช้ตรวจโครงสร้างในเครื่องได้ทันที)</span>
+  </div>
+
+  <main class="grid-main">
+    <!-- ฝั่งซ้าย: โจทย์ & ช่องฝึกเขียนคำตอบ -->
+    <section class="card">
+      <h2>
+        <span>๑. โจทย์ / ข้อเท็จจริง และช่องฝึกเขียนคำตอบ</span>
+        <button class="btn" onclick="saveAttempt()">💾 บันทึกคำตอบ</button>
+      </h2>
+
+      <label for="problemPrompt">โจทย์ข้อสอบ / ข้อเท็จจริงคดี (แก้ไขหรือวางโจทย์ใหม่ได้)</label>
+      <textarea id="problemPrompt" class="prompt-box" placeholder="วางโจทย์ข้อสอบตั๋วทนาย หรือข้อเท็จจริงคดีที่ต้องการฝึกเขียน..."></textarea>
+
+      <label for="userDraftAnswer" style="margin-top:10px;">คำตอบ / ร่างคำฟ้องหรือเอกสารของคุณ</label>
+      <textarea id="userDraftAnswer" class="answer-box" placeholder="เริ่มฝึกเขียนคำตอบหรือร่างคำคู่ความตรงนี้..." oninput="updateStats()"></textarea>
+
+      <div class="meta-row">
+        <span id="draftStats">0 ตัวอักษร • 0 บรรทัด</span>
+        <div style="display:flex; gap:6px;">
+          <button class="btn" onclick="copyAnswer()">📋 คัดลอกคำตอบ</button>
+          <button class="btn" onclick="clearAnswer()">🧹 ล้างคำตอบ</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ฝั่งขวา: ผลตรวจโครงสร้าง + ผลตรวจจาก Gemini + ประวัติ -->
+    <section style="display:grid; gap:14px; min-width:0;">
+      <div class="card">
+        <h2><span>๒. ผลตรวจจุดสำคัญ & โครงสร้างเบื้องต้น (ในเครื่อง)</span></h2>
+        <div id="ruleCheckResult" class="rule-list">
+          <div class="rule-item">กด <strong>"ตรวจโครงสร้างทันที"</strong> เพื่อเช็กจุดที่มักตกหล่น เช่น ศาล คู่ความ วันเวลา/สถานที่ ฐานความผิด/มูลฟ้อง คำขอท้าย และผู้เรียง</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2><span>๓. ข้อเสนอแนะการตรวจทานจาก Gemini (Draft Review)</span></h2>
+        <div id="geminiReviewOutput" class="ai-output">ยังไม่ได้เรียกตรวจด้วย Gemini — หากใส่ API Key ด้านบนแล้วกด "ให้ Gemini ช่วยตรวจ" ระบบจะช่วยชี้จุดที่ควรระวัง จุดที่อาจขาดองค์ประกอบ หรือจุดที่ควรกลับไปตรวจตัวบท/ฎีกาเพิ่มเติมครับ (เป็นเพียงตัวช่วยตรวจร่าง ต้องตรวจตัวบทและฎีกาด้วยตัวเองทุกครั้ง)</div>
+      </div>
+
+      <div class="card">
+        <h2><span>๔. ประวัติการฝึกเขียนที่บันทึกไว้</span></h2>
+        <div id="attemptHistoryList" class="history-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const KEY_STORAGE = 'legal_draft_gemini_api_key';
+    const HIST_STORAGE = 'legal_draft_practice_history_v1';
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      setTimeout(() => el.classList.remove('show'), 2500);
+    }
+
+    function saveApiKey() {
+      const val = document.getElementById('geminiKeyInput').value.trim();
+      localStorage.setItem(KEY_STORAGE, val);
+      updateKeyStatus();
+      showToast(val ? 'บันทึก Gemini API Key ในเครื่องแล้ว' : 'ล้าง API Key แล้ว');
+    }
+
+    function clearApiKey() {
+      document.getElementById('geminiKeyInput').value = '';
+      localStorage.removeItem(KEY_STORAGE);
+      updateKeyStatus();
+      showToast('ล้าง API Key แล้ว');
+    }
+
+    function updateKeyStatus() {
+      const k = localStorage.getItem(KEY_STORAGE) || '';
+      const st = document.getElementById('keyStatusText');
+      if (k) {
+        st.textContent = '✓ พร้อมเชื่อมต่อ Gemini API (เก็บในเครื่อง)';
+        st.style.color = '#4ade80';
+      } else {
+        st.textContent = 'ยังไม่ได้ใส่ Key (ใช้ตรวจโครงสร้างในเครื่องได้ทันที)';
+        st.style.color = '#94a3b8';
+      }
+    }
+
+    function updateStats() {
+      const txt = document.getElementById('userDraftAnswer').value || '';
+      const lines = txt.trim() ? txt.split(/\r?\n/).length : 0;
+      document.getElementById('draftStats').textContent = `${txt.length} ตัวอักษร • ${lines} บรรทัด`;
+    }
+
+    function presetPrompt(type) {
+      if (type === 'zongjon') {
+        document.getElementById('problemPrompt').value =
+`ข้อ ๙ คำถาม ข้อเท็จจริงในสำนวนสอบสวนโดยย่อความว่า เมื่อคืนวันศุกร์ที่ ๑๕ มีนาคม ๒๕๕๖ เวลา ๒ นาฬิกา ถึงที่ ๑๕ และที่หลบหนีไปอีก ๑ คน ซึ่งยังไม่ได้ตัวมาฟ้อง ได้แต่งตัวอำพรางตนเองโดยสวมชุดสีดำ มีหนวดเคราไหมพรม ปิดหน้า ร่วมปรึกษากันเพื่อที่จะเข้าไปลักทรัพย์ในโรงงานผลิตอาหารกระป๋องของบริษัท อิสระอุตสาหกรรม จำกัด และเพื่อที่จะไปฆ่านายเอกชนเจ้าของโรงงานดังกล่าวเสีย เหตุเกิดที่แขวงบางบางขุนนนท์ เขตบางกอกน้อย กรุงเทพมหานคร แต่เจ้าพนักงานตำรวจจับกุมผู้ต้องหาทั้ง ๑๕ คน ได้ในขณะที่ประชุมปรึกษาหารือกัน ในชั้นสอบสวนผู้ต้องหาทุกคนรับสารภาพและได้รับอนุญาตให้ปล่อยชั่วคราว
+ให้ท่านในฐานะพนักงานอัยการ ร่างคำฟ้องเพื่อฟ้องผู้ต้องหาทุกคนในความผิดฐานซ่องโจร ตามประมวลกฎหมายอาญา มาตรา ๘๓ และมาตรา ๒๑๐ (ให้ร่างเฉพาะในความผิดในคำฟ้องเท่านั้น)
+ลงคำตอบ ร่างคำฟ้องความผิดฐานซ่องโจร ตามประมวลกฎหมายอาญา มาตรา ๘๓ และมาตรา ๒๑๐`;
+        showToast('โหลดโจทย์ซ่องโจร (เนติฯ ๖๕) แล้ว');
+      } else {
+        document.getElementById('problemPrompt').value =
+`ให้ร่างคำฟ้องคดีแพ่ง (ผิดสัญญากู้ยืมเงิน) ตามโครงสร้างแบบพิมพ์ศาล (แบบ ๔, ๕ และท้ายคำฟ้อง) โดยโจทก์ (นายเก็บออม มั่งมี) ฟ้องจำเลย (นางหงส์ ชอบซื้อ) กรณีทำสัญญากู้ยืมเงิน ๕๐๐,๐๐๐ บาท ดอกเบี้ยร้อยละ ๑๐ ต่อปี ครบกำหนดชำระแล้วผิดนัด มีหนังสือบอกกล่าวทวงถาม และคิดดอกเบี้ยค้างชำระถึงวันฟ้อง พร้อมคำขอท้ายคำฟ้องที่แยกคิดดอกเบี้ยหลังวันฟ้องจากเงินต้น`;
+        showToast('โหลดโจทย์กู้ยืมเงิน (ตำราว่าความ) แล้ว');
+      }
+    }
+
+    function runRuleCheck() {
+      const ans = (document.getElementById('userDraftAnswer').value || '').trim();
+      const checks = [
+        {
+          label: 'การระบุศาลและหัวคำคู่ความ',
+          ok: /ศาล/.test(ans) && (/โจทก์/.test(ans) || /จำเลย/.test(ans)),
+          tip: 'ควรระบุชื่อศาล คดีหมายเลขดำ/วันเดือนปี และฐานะคู่ความ (โจทก์ / จำเลย) ให้ชัดเจน'
+        },
+        {
+          label: 'การบรรยายข้อเท็จจริง / พฤติการณ์ / มูลคดี',
+          ok: ans.length >= 120,
+          tip: 'ควรบรรยายข้อเท็จจริงเป็นข้อๆ ตามลำดับเหตุการณ์ ไม่สรุปสั้นจนขาดรายละเอียด'
+        },
+        {
+          label: 'การระบุฐานความผิด / มาตรา หรือมูลหนี้ / ดอกเบี้ย',
+          ok: /มาตรา|สัญญา|ดอกเบี้ย|ละเมิด|ฐาน/.test(ans),
+          tip: 'ตรวจสอบบทมาตราที่อ้าง มูลหนี้/ฐานความผิด หรือการแยกคิดดอกเบี้ยจากเงินต้นให้แม่นยำ'
+        },
+        {
+          label: 'คำขอท้ายคำฟ้อง / คำขอท้าย',
+          ok: /ขอศาล|ขอให้|คำขอท้าย|ควรมิควร/.test(ans),
+          tip: 'ตรวจให้คำขอท้ายสอดคล้องกับข้อเท็จจริงที่บรรยายไว้ข้างต้น'
+        },
+        {
+          label: 'การลงชื่อผู้เรียง / ทนายความหรือพนักงานอัยการ',
+          ok: /ลงชื่อ|ผู้เรียง|ทนายความ|พนักงานอัยการ/.test(ans),
+          tip: 'อย่าลืมส่วนลงชื่อผู้เรียงและฟ้อง/ผู้เรียงและพิมพ์ท้ายคำคู่ความ'
+        }
+      ];
+
+      document.getElementById('ruleCheckResult').innerHTML = checks.map(c => `
+        <div class="rule-item ${c.ok ? 'ok' : ''}">
+          <strong>${c.ok ? '✓' : '!'} ${c.label}:</strong> ${c.ok ? 'ตรวจพบองค์ประกอบเบื้องต้นแล้ว' : c.tip}
+        </div>
+      `).join('');
+
+      showToast('ตรวจโครงสร้างเบื้องต้นเสร็จแล้ว');
+    }
+
+    async function askGeminiReview() {
+      const apiKey = (localStorage.getItem(KEY_STORAGE) || '').trim();
+      const promptText = (document.getElementById('problemPrompt').value || '').trim();
+      const answerText = (document.getElementById('userDraftAnswer').value || '').trim();
+      const model = document.getElementById('geminiModelSelect').value;
+
+      if (!apiKey) {
+        showToast('กรุณาใส่ Gemini API Key ก่อนใช้งานการตรวจด้วย AI');
+        return;
+      }
+      if (!answerText) {
+        showToast('กรุณาพิมพ์คำตอบหรือร่างเอกสารก่อนกดตรวจ');
+        return;
+      }
+
+      const outEl = document.getElementById('geminiReviewOutput');
+      outEl.textContent = 'กำลังส่งร่างให้ Gemini ช่วยตรวจทานและวิเคราะห์จุดสำคัญ...';
+
+      const systemInstruction = `คุณเป็นผู้ช่วยติวสอบตั๋วทนายและผู้ช่วยตรวจร่างเอกสารทางกฎหมายไทย (อิงหลักการว่าความ การจัดทำเอกสารทางกฎหมาย และแนวคำพิพากษาฎีกา)
+หน้าที่ของคุณคือตรวจ "คำตอบหรือร่างที่ผู้เรียนเขียน" เทียบกับ "โจทย์/ข้อเท็จจริง" โดยจัดหัวข้อชัดเจนดังนี้:
+1. จุดที่เขียนได้ดีและตรงประเด็น
+2. จุดที่อาจขาดองค์ประกอบ / ขาดรายละเอียด / มีความเสี่ยงทางกฎหมายหรือข้อสอบ (เช่น การบรรยายฟ้อง องค์ประกอบความผิด อายุความ ดอกเบี้ย ความสอดคล้องของคำขอท้าย หรือข้อมูลที่โจทย์ไม่ได้ให้มา)
+3. ข้อเสนอแนะให้กลับไปตรวจตัวบทกฎหมาย / คำพิพากษาฎีกา / ตำราว่าความเพิ่มเติม
+หมายเหตุ: ย้ำเสมอว่าเป็นเพียงข้อเสนอแนะเพื่อช่วยตรวจทาน ผู้ร่างต้องตรวจสอบตัวบทและฎีกาปัจจุบันด้วยตนเองเสมอ`;
+
+      const fullPrompt = `โจทย์ / ข้อเท็จจริง:\n${promptText || '(ไม่ได้ระบุโจทย์)'}\n\n---\nคำตอบ / แบบร่างของผู้เรียน:\n${answerText}`;
+
+      try {
+        const res = await fetch(
+          `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`,
+          {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              systemInstruction: { parts: [{ text: systemInstruction }] },
+              contents: [{ role: 'user', parts: [{ text: fullPrompt }] }]
+            })
+          }
+        );
+
+        const data = await res.json();
+        if (!res.ok) {
+          throw new Error(data.error?.message || `HTTP ${res.status}`);
+        }
+
+        const replyText = data.candidates?.[0]?.content?.parts?.map(p => p.text).join('\n') || 'ไม่ได้รับข้อความตอบกลับ';
+        outEl.textContent = replyText;
+        showToast('Gemini ตรวจร่างเสร็จแล้ว');
+      } catch (err) {
+        outEl.textContent = `เกิดข้อผิดพลาดในการเชื่อมต่อ Gemini API: ${err.message}\n\nคำแนะนำ: ตรวจสอบว่าใส่ API Key ถูกต้อง และบัญชี/โปรเจกต์เปิดใช้งาน Gemini API แล้ว`;
+        showToast('เชื่อมต่อ Gemini ไม่สำเร็จ');
+      }
+    }
+
+    function copyAnswer() {
+      const txt = document.getElementById('userDraftAnswer').value || '';
+      navigator.clipboard.writeText(txt).then(() => showToast('คัดลอกคำตอบแล้ว'));
+    }
+
+    function clearAnswer() {
+      document.getElementById('userDraftAnswer').value = '';
+      updateStats();
+      showToast('ล้างช่องคำตอบแล้ว');
+    }
+
+    function getHistory() {
+      try { return JSON.parse(localStorage.getItem(HIST_STORAGE) || '[]'); }
+      catch { return []; }
+    }
+
+    function renderHistory() {
+      const list = getHistory();
+      const el = document.getElementById('attemptHistoryList');
+      if (!list.length) {
+        el.innerHTML = '<div style="color:#94a3b8; font-size:12px;">ยังไม่มีประวัติการบันทึกคำตอบ</div>';
+        return;
+      }
+      el.innerHTML = list.map((item, idx) => `
+        <div class="history-item">
+          <div>
+            <strong>${item.title}</strong>
+            <div style="color:#94a3b8; font-size:11px;">${item.savedAt}</div>
+          </div>
+          <button class="btn" onclick="loadHistoryItem(${idx})">เปิดดู</button>
+        </div>
+      `).join('');
+    }
+
+    function saveAttempt() {
+      const ans = (document.getElementById('userDraftAnswer').value || '').trim();
+      if (!ans) {
+        showToast('ยังไม่มีคำตอบให้บันทึก');
+        return;
+      }
+      const promptTxt = (document.getElementById('problemPrompt').value || '').trim();
+      const firstLine = promptTxt.split(/\r?\n/)[0]?.slice(0, 45) || 'แบบฝึกหัดร่างกฎหมาย';
+      const list = getHistory();
+      list.unshift({
+        title: firstLine,
+        savedAt: new Date().toLocaleString('th-TH'),
+        prompt: promptTxt,
+        answer: ans
+      });
+      localStorage.setItem(HIST_STORAGE, JSON.stringify(list.slice(0, 20)));
+      renderHistory();
+      showToast('บันทึกประวัติการฝึกเขียนแล้ว');
+    }
+
+    function loadHistoryItem(idx) {
+      const item = getHistory()[idx];
+      if (!item) return;
+      document.getElementById('problemPrompt').value = item.prompt || '';
+      document.getElementById('userDraftAnswer').value = item.answer || '';
+      updateStats();
+      showToast('เปิดคำตอบที่บันทึกไว้แล้ว');
+    }
+
+    // เริ่มต้นหน้าเว็บ
+    document.getElementById('geminiKeyInput').value = localStorage.getItem(KEY_STORAGE) || '';
+    updateKeyStatus();
+    presetPrompt('zongjon');
+    updateStats();
+    renderHistory();
+  </script>
+</body>
+</html>
