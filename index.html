@@ -3,24 +3,48 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Legal Draft Studio</title>
+  <title>Legal Draft Studio • ห้องฝึกเขียนคำตอบ & ตรวจความถูกต้อง (Gemini)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&family=Sarabun:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
-    :root {
+    :root,
+    :root[data-theme="dark"] {
+      --bg: #0f172a;
+      --panel: #1e293b;
+      --panel-2: #162032;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --blue: #3b82f6;
+      --teal: #14b8a6;
+      --amber: #f59e0b;
+      --green: #22c55e;
+      --red: #ef4444;
+      --topbar-bg: rgba(15, 23, 42, 0.94);
+      --btn-hover: #293548;
+      --heading-accent: #93c5fd;
+      --label-color: #cbd5e1;
+      --toast-bg: #1e3a8a;
+    }
+
+    :root[data-theme="light"] {
       --bg: #eef2f6;
-      --surface: #ffffff;
-      --surface-2: #f8fafc;
+      --panel: #ffffff;
+      --panel-2: #e2e8f0;
       --border: #cbd5e1;
       --text: #0f172a;
       --muted: #475569;
-      --primary: #1e3a8a;
-      --accent: #0f766e;
-      --warn-bg: #fef3c7;
-      --warn-text: #92400e;
-      --ok-bg: #dcfce7;
-      --ok-text: #166534;
+      --blue: #2563eb;
+      --teal: #0d9488;
+      --amber: #d97706;
+      --green: #16a34a;
+      --red: #dc2626;
+      --topbar-bg: rgba(255, 255, 255, 0.95);
+      --btn-hover: #e2e8f0;
+      --heading-accent: #1e3a8a;
+      --label-color: #334155;
+      --toast-bg: #0f172a;
     }
 
     * { box-sizing: border-box; }
@@ -33,331 +57,318 @@
       font-family: 'Noto Sans Thai', sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.5;
-    }
-
-    /* Splash Overlay */
-    #legalSplash {
-      position: fixed;
-      inset: 0;
-      z-index: 9999;
-      background: linear-gradient(145deg, #0f172a 0%, #1e3a8a 100%);
-      color: #fff;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      opacity: 1;
-      visibility: visible;
-      transition: opacity 360ms ease, visibility 360ms ease;
-    }
-    #legalSplash.hide {
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-    }
-    .splash-icon {
-      width: 72px;
-      height: 72px;
-      border-radius: 20px;
-      background: rgba(255,255,255,0.12);
-      display: grid;
-      place-items: center;
-      font-size: 34px;
-      animation: splashPop 650ms cubic-bezier(0.16, 1, 0.3, 1);
-    }
-    @keyframes splashPop {
-      0% { transform: scale(0.84); opacity: 0; }
-      100% { transform: scale(1); opacity: 1; }
+      line-height: 1.6;
     }
 
     .topbar {
       position: sticky;
       top: 0;
-      z-index: 50;
-      background: #0f172a;
-      color: #fff;
-      padding: 10px 14px;
+      z-index: 40;
+      background: var(--topbar-bg);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 16px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.18);
+      gap: 10px;
     }
-    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
-    .brand-badge {
-      background: linear-gradient(135deg, #2563eb, #0d9488);
-      width: 36px; height: 36px; border-radius: 10px;
-      display: grid; place-items: center; font-size: 18px; flex-shrink: 0;
-    }
-    .brand h1 { margin: 0; font-size: 14px; font-weight: 700; }
-    .brand p { margin: 0; font-size: 11px; color: #94a3b8; }
 
-    .toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+    .brand h1 { margin: 0; font-size: 15px; font-weight: 700; }
+    .brand p { margin: 0; font-size: 11px; color: var(--muted); }
+
+    .actions { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
     .btn {
-      border: 1px solid rgba(255,255,255,0.2);
-      background: rgba(255,255,255,0.1);
-      color: #fff;
-      padding: 6px 10px;
+      border: 1px solid var(--border);
+      background: var(--panel);
+      color: var(--text);
+      padding: 6px 11px;
       border-radius: 8px;
       font-family: inherit;
       font-size: 12px;
       font-weight: 600;
       cursor: pointer;
       white-space: nowrap;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
       transform: none !important;
     }
-    .btn:hover { background: rgba(255,255,255,0.2); }
-    .btn-primary { background: #2563eb; border-color: #3b82f6; }
-    .btn-success { background: #0d9488; border-color: #14b8a6; }
-    .btn-light { background: #fff; color: #0f172a; border-color: var(--border); }
+    .btn:hover { background: var(--btn-hover); }
+    .btn-home { background: #334155; border-color: #475569; color: #fff; }
+    :root[data-theme="light"] .btn-home { background: #1e293b; color: #fff; }
+    .btn-blue { background: #2563eb; border-color: #3b82f6; color: #fff; }
+    .btn-blue:hover { background: #1d4ed8; }
+    .btn-teal { background: #0d9488; border-color: #14b8a6; color: #fff; }
+    .btn-teal:hover { background: #0f766e; }
 
-    /* Fixed Doc Type Tabs (no expansion on click) */
-    .doc-type-strip {
-      background: #e2e8f0;
+    .api-bar {
+      background: var(--panel-2);
       border-bottom: 1px solid var(--border);
-      padding: 8px 14px;
+      padding: 8px 16px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      justify-content: space-between;
       gap: 8px;
-      width: 100%;
+      font-size: 12px;
     }
-    .doc-tabs {
-      display: grid;
-      grid-template-columns: repeat(5, minmax(0, 1fr));
-      gap: 6px;
-      width: 100%;
-    }
-    @media (max-width: 820px) {
-      .doc-tabs {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-      }
-    }
-    @media (max-width: 480px) {
-      .doc-tabs {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-    }
-    .doc-tab {
-      border: 1px solid #94a3b8;
-      background: #fff;
-      color: #1e293b;
-      padding: 7px 8px;
-      border-radius: 9px;
+    .api-bar input, .api-bar select {
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 5px 9px;
       font-family: inherit;
       font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-      min-width: 0;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-      transform: none !important;
+      width: auto;
     }
-    .doc-tab.active {
-      background: #1e3a8a;
-      color: #fff;
-      border-color: #1e3a8a;
-    }
+    .api-bar input { min-width: 210px; flex: 1; max-width: 320px; }
 
-    .workspace {
+    .grid-main {
       display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
       gap: 14px;
-      max-width: 1580px;
+      max-width: 1560px;
       margin: 0 auto;
       padding: 14px;
       width: 100%;
     }
     @media (max-width: 1024px) {
-      .workspace { grid-template-columns: minmax(0, 1fr); }
+      .grid-main { grid-template-columns: minmax(0, 1fr); }
     }
 
-    .panel {
-      background: var(--surface);
+    .card {
+      background: var(--panel);
       border: 1px solid var(--border);
       border-radius: 14px;
-      overflow: hidden;
+      padding: 14px;
       min-width: 0;
     }
-    .panel-header {
-      padding: 10px 14px;
-      background: var(--surface-2);
-      border-bottom: 1px solid var(--border);
+    .card h2 {
+      margin: 0 0 10px;
+      font-size: 14px;
+      color: var(--heading-accent);
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
     }
-    .panel-header h2 { margin: 0; font-size: 14px; color: var(--primary); }
 
-    .form-body {
-      padding: 14px;
-      max-height: calc(100vh - 220px);
+    .selector-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      margin-bottom: 10px;
+    }
+    .selector-bar select {
+      flex: 1;
+      min-width: 180px;
+      background: var(--panel);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 10px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--label-color);
+      margin-bottom: 4px;
+    }
+    textarea, input, select {
+      width: 100%;
+      min-width: 0;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 9px 11px;
+      font-family: inherit;
+      font-size: 13px;
+    }
+    textarea:focus, input:focus {
+      outline: none;
+      border-color: var(--blue);
+    }
+
+    .prompt-box { min-height: 155px; resize: vertical; }
+    .answer-box { min-height: 270px; resize: vertical; line-height: 1.65; }
+
+    .source-note {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 5px;
+    }
+
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-top: 8px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .rule-list {
+      display: grid;
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .rule-item {
+      padding: 8px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      background: var(--bg);
+      border-left: 4px solid var(--amber);
+    }
+    .rule-item.ok { border-left-color: var(--green); }
+
+    .ai-output {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      min-height: 170px;
+      font-size: 13px;
+      white-space: pre-wrap;
+      line-height: 1.65;
+    }
+
+    .history-list {
+      display: grid;
+      gap: 8px;
+      margin-top: 8px;
+      max-height: 210px;
       overflow-y: auto;
     }
-    @media (max-width: 1024px) { .form-body { max-height: none; } }
-
-    .section-title {
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--primary);
-      margin: 14px 0 8px;
-      padding-bottom: 5px;
-      border-bottom: 1px dashed var(--border);
-    }
-    .section-title:first-child { margin-top: 0; }
-
-    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
-    @media (max-width: 600px) { .grid-2, .grid-3 { grid-template-columns: minmax(0, 1fr); } }
-
-    .field { margin-bottom: 10px; min-width: 0; }
-    .field label {
-      display: block; font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 4px;
-    }
-    .field input, .field textarea {
-      width: 100%; min-width: 0; padding: 8px 10px;
-      border: 1px solid var(--border); border-radius: 8px;
-      font-family: inherit; font-size: 13px; color: var(--text); background: #fff;
-    }
-    .field textarea { min-height: 82px; resize: vertical; }
-
-    .note-box {
-      background: #eff6ff; border: 1px solid #bfdbfe; color: #1e40af;
-      border-radius: 10px; padding: 9px 12px; font-size: 12px; margin-bottom: 12px;
-    }
-
-    .checklist-bar {
-      padding: 8px 14px; background: #f8fafc; border-bottom: 1px solid var(--border);
-      display: flex; flex-wrap: wrap; gap: 6px;
-    }
-    .check-pill { font-size: 11px; font-weight: 600; padding: 3px 9px; border-radius: 999px; }
-    .check-pill.ok { background: var(--ok-bg); color: var(--ok-text); }
-    .check-pill.warn { background: var(--warn-bg); color: var(--warn-text); }
-
-    .preview-scroll {
-      background: #cbd5e1; padding: 16px;
-      max-height: calc(100vh - 220px); overflow-y: auto;
-    }
-    @media (max-width: 1024px) { .preview-scroll { max-height: none; padding: 10px; } }
-
-    .court-page {
-      background: #fff; color: #000;
-      font-family: 'Sarabun', serif; font-size: 15.5px; line-height: 1.62;
-      width: 100%; max-width: 794px; margin: 0 auto;
-      padding: 36px 44px; box-shadow: 0 6px 20px rgba(0,0,0,0.16);
-      border: 1px solid #94a3b8;
-    }
-    @media (max-width: 600px) { .court-page { padding: 20px 16px; font-size: 14px; } }
-
-    .court-top-row {
-      display: flex; justify-content: space-between; align-items: flex-start; gap: 8px;
-    }
-    .form-badge-box {
-      border: 1px solid #334155; padding: 4px 10px; font-size: 12.5px; font-weight: 700; text-align: center;
-    }
-    .court-center { text-align: center; margin: 4px 0 12px; }
-    .party-bracket {
-      border-top: 1px solid #000; border-bottom: 1px solid #000;
-      padding: 8px 0; margin: 10px 0;
-    }
-    .party-line { display: flex; justify-content: space-between; margin: 4px 0; }
-    .indent { text-indent: 2.5em; margin: 6px 0; text-align: justify; }
-    .dotted { border-bottom: 1px dotted #334155; padding: 0 4px; font-weight: 600; }
-    .sig-right { margin-top: 20px; text-align: right; }
-    .divider-label {
-      border-top: 2px dashed #64748b; margin: 18px 0 12px; padding-top: 6px;
-      text-align: center; font-size: 12px; color: #475569;
-    }
-    .flip-box {
-      border: 1px solid #64748b; padding: 12px 14px; margin-top: 10px; background: #fafafa;
+    .history-item {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
     }
 
     .toast {
-      position: fixed; bottom: 16px; right: 16px; background: #0f172a; color: #fff;
-      padding: 10px 14px; border-radius: 10px; font-size: 13px; opacity: 0;
-      pointer-events: none; transition: 0.2s; z-index: 9999;
+      position: fixed;
+      bottom: 16px;
+      right: 16px;
+      background: var(--toast-bg);
+      color: #fff;
+      padding: 9px 14px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      opacity: 0;
+      pointer-events: none;
+      transition: 0.2s;
+      z-index: 999;
     }
     .toast.show { opacity: 1; }
-
-    @media print {
-      body { background: #fff; }
-      #legalSplash, .topbar, .doc-type-strip, .form-panel, .preview-header, .checklist-bar, .toast { display: none !important; }
-      .workspace { display: block; padding: 0; max-width: none; }
-      .panel { border: none; }
-      .preview-scroll { background: #fff; padding: 0; max-height: none; overflow: visible; }
-      .court-page { box-shadow: none; border: none; margin: 0; padding: 15mm 18mm; max-width: none; }
-      .flip-box { background: #fff; }
-    }
   </style>
 </head>
 <body>
 
-  <div id="legalSplash">
-    <div class="splash-icon">⚖️</div>
-    <div style="font-weight:700; font-size:17px;">Legal Draft Studio</div>
-    <div style="font-size:12px; color:#cbd5e1;">ผู้ช่วยร่างคำฟ้องและเอกสารทางกฎหมาย • แบบพิมพ์ศาล & ตำราว่าความ</div>
-  </div>
-
   <header class="topbar">
     <div class="brand">
-      <div class="brand-badge">⚖️</div>
-      <div>
-        <h1>Legal Draft Studio</h1>
-        <p>อัปเดตฟอร์มคำฟ้องแพ่ง ๔ หน้า & หนังสือบอกกล่าวตามแบบตัวอย่าง</p>
-      </div>
+      <h1>✍️ ห้องฝึกเขียนคำตอบ & ตรวจความถูกต้อง</h1>
+      <p>เลือกทดสอบร่าง ๖ ประเภท • เปลี่ยนโจทย์อิงฎีกา/แหล่งอ้างอิง • เชื่อมต่อ Gemini API</p>
     </div>
-    <div class="toolbar">
-      <button class="btn" onclick="loadSampleForCurrentDoc()">📘 โหลดตัวอย่างหมวดนี้</button>
-      <button class="btn" onclick="clearCurrentFields()">🧹 ล้างข้อมูล</button>
-      <button class="btn btn-primary" onclick="exportWord()">📄 ส่งออก Word</button>
-      <button class="btn btn-success" onclick="window.print()">🖨️ บันทึก PDF / พิมพ์</button>
-      <button class="btn" onclick="copyPlainText()">📋 คัดลอกร่าง</button>
-      <button class="btn" onclick="shareDraft()">🔗 แชร์ร่าง</button>
-      <a class="btn btn-primary" href="practice-lab.html" style="text-decoration:none;">✍️ โหมดฝึกเขียน</a>
+    <div class="actions">
+      <a class="btn btn-home" href="index.html">🏠 หน้าร่างทั้งหมด</a>
+      <button class="btn" id="themeToggleBtn" onclick="toggleTheme()">☀️ โหมดสว่าง</button>
+      <button class="btn btn-teal" onclick="runRuleCheck()">🔍 ตรวจโครงสร้าง</button>
+      <button class="btn btn-blue" onclick="askGeminiReview()">✨ ให้ Gemini ตรวจ</button>
     </div>
   </header>
 
-  <div class="doc-type-strip">
-    <div class="doc-tabs" id="docTabs">
-      <button class="doc-tab active" data-doc="civil_plaint" onclick="selectDocType('civil_plaint')">คำฟ้องแพ่ง</button>
-      <button class="doc-tab" data-doc="criminal_plaint" onclick="selectDocType('criminal_plaint')">คำฟ้องอาญา</button>
-      <button class="doc-tab" data-doc="defense" onclick="selectDocType('defense')">คำให้การจำเลย</button>
-      <button class="doc-tab" data-doc="petition" onclick="selectDocType('petition')">คำร้อง / คำแถลง</button>
-      <button class="doc-tab" data-doc="notice" onclick="selectDocType('notice')">หนังสือบอกกล่าว</button>
-    </div>
-
-    <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
-      <select id="savedDraftsSelect" onchange="loadSavedDraft(this.value)" style="padding:5px 8px; border-radius:8px; border:1px solid #94a3b8; font-size:12px; background:#fff;">
-        <option value="">-- แบบร่างที่บันทึกไว้ --</option>
-      </select>
-      <button class="btn btn-light" onclick="saveCurrentDraft()">💾 บันทึกร่าง</button>
-    </div>
+  <div class="api-bar">
+    <strong>Gemini API Key (เก็บในเครื่อง):</strong>
+    <input id="geminiKeyInput" type="password" placeholder="วาง Gemini API Key ของคุณที่นี่ (บันทึกเฉพาะเครื่องนี้)" onchange="saveApiKey()">
+    <select id="geminiModelSelect">
+      <option value="gemini-3.8-flash" selected>gemini-3.8-flash (แนะนำ • เร็วและตรวจร่างได้ดี)</option>
+      <option value="gemini-2.5-flash">gemini-2.5-flash (สำรอง)</option>
+    </select>
+    <button class="btn" onclick="clearApiKey()">ล้าง Key</button>
+    <span id="keyStatusText" style="color:var(--muted);">ยังไม่ได้ใส่ Key (ใช้ตรวจโครงสร้างและเปลี่ยนโจทย์ในเครื่องได้ทันที)</span>
   </div>
 
-  <main class="workspace">
-    <section class="panel form-panel">
-      <div class="panel-header">
-        <h2 id="formPanelTitle">📝 ฟอร์มกรอกข้อมูล</h2>
-        <span id="formDocBadge" style="font-size:11px; font-weight:700; color:#0f766e;"></span>
+  <main class="grid-main">
+    <!-- ฝั่งซ้าย: เลือกหมวด 6 อย่าง + เปลี่ยนโจทย์ + ช่องฝึกเขียนคำตอบ -->
+    <section class="card">
+      <h2>
+        <span>๑. เลือกประเภทที่ทดสอบ & โจทย์ฝึกเขียน</span>
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <button class="btn" onclick="completeAndNextProblem()">✅ ทำเสร็จ / โจทย์ถัดไป</button>
+          <button class="btn" onclick="saveAttempt()">💾 บันทึกคำตอบ</button>
+        </div>
+      </h2>
+
+      <div class="selector-bar">
+        <label for="docTargetSelect" style="margin:0; white-space:nowrap;">ประเภทที่อยากทดสอบ (๖ อย่าง):</label>
+        <select id="docTargetSelect" onchange="onCategoryChange()">
+          <option value="civil_plaint">๑. คำฟ้องแพ่ง</option>
+          <option value="criminal_plaint">๒. คำฟ้องอาญา</option>
+          <option value="defense">๓. คำให้การจำเลย</option>
+          <option value="petition">๔. คำร้อง</option>
+          <option value="statement">๕. คำแถลง</option>
+          <option value="notice">๖. หนังสือบอกกล่าว</option>
+        </select>
+        <button class="btn" onclick="cyclePresetProblem()">🔄 เปลี่ยนโจทย์</button>
+        <button class="btn btn-blue" onclick="generateProblemWithGemini()">✨ ให้ Gemini สร้างโจทย์ใหม่</button>
       </div>
-      <div class="form-body" id="dynamicFormContainer"></div>
+
+      <label for="problemPrompt">โจทย์ข้อสอบ / ข้อเท็จจริงคดี (อิงแนวฎีกา / ตำราว่าความ — แก้ไขหรือวางโจทย์เองได้)</label>
+      <textarea id="problemPrompt" class="prompt-box" placeholder="เลือกหมวด กดเปลี่ยนโจทย์ หรือให้ Gemini สร้างโจทย์ใหม่..."></textarea>
+      <div class="source-note" id="problemSourceNote">แหล่งอ้างอิงโจทย์: กรุณาตรวจสอบตัวบทกฎหมาย คำพิพากษาฎีกา และตำราว่าความด้วยตนเองทุกครั้ง</div>
+
+      <label for="userDraftAnswer" style="margin-top:10px;">คำตอบ / ร่างเอกสารของคุณ</label>
+      <textarea id="userDraftAnswer" class="answer-box" placeholder="พิมพ์คำตอบหรือร่างเอกสารตามหมวดที่เลือกตรงนี้..." oninput="updateStats()"></textarea>
+
+      <div class="meta-row">
+        <span id="draftStats">0 ตัวอักษร • 0 บรรทัด</span>
+        <div style="display:flex; gap:6px;">
+          <button class="btn" onclick="copyAnswer()">📋 คัดลอกคำตอบ</button>
+          <button class="btn" onclick="clearAnswer()">🧹 ล้างคำตอบ</button>
+        </div>
+      </div>
     </section>
 
-    <section class="panel">
-      <div class="panel-header preview-header">
-        <h2>⚖️ ตัวอย่างร่างเอกสาร (Live Preview)</h2>
-        <span style="font-size:11px; color:#475569;">อัปเดตอัตโนมัติ</span>
+    <!-- ฝั่งขวา: ผลตรวจโครงสร้าง + ผลตรวจจาก Gemini + ประวัติ -->
+    <section style="display:grid; gap:14px; min-width:0;">
+      <div class="card">
+        <h2><span>๒. ผลตรวจจุดสำคัญ & โครงสร้างเบื้องต้น (ในเครื่อง)</span></h2>
+        <div id="ruleCheckResult" class="rule-list">
+          <div class="rule-item">กด <strong>"ตรวจโครงสร้าง"</strong> เพื่อเช็กจุดที่มักตกหล่น เช่น ศาล/หัวเรื่อง คู่ความ ข้อเท็จจริง/มูลคดี คำขอท้าย และผู้เรียง</div>
+        </div>
       </div>
-      <div class="checklist-bar" id="checklistBar"></div>
-      <div class="preview-scroll">
-        <div class="court-page" id="courtDocumentPreview"></div>
+
+      <div class="card">
+        <h2><span>๓. ข้อเสนอแนะการตรวจทานจาก Gemini (Draft Review)</span></h2>
+        <div id="geminiReviewOutput" class="ai-output">พร้อมช่วยตรวจคำตอบและสร้างโจทย์ฝึกทำ — ใส่ Gemini API Key ด้านบนแล้วกด "ให้ Gemini ตรวจ" หรือ "ให้ Gemini สร้างโจทย์ใหม่" ได้ครับ (ผู้ร่างต้องตรวจตัวบทและฎีกาจริงด้วยตนเองทุกครั้ง)</div>
+      </div>
+
+      <div class="card">
+        <h2><span>๔. ประวัติการฝึกเขียนที่บันทึกไว้</span></h2>
+        <div id="attemptHistoryList" class="history-list"></div>
       </div>
     </section>
   </main>
@@ -365,21 +376,80 @@
   <div class="toast" id="toast"></div>
 
   <script>
-    const DOC_META = {
-      civil_plaint: { title: 'ฟอร์มคำฟ้องคดีแพ่ง (แบบ ๔, ๕ และท้ายคำฟ้อง)', badge: 'อิงตัวอย่างหน้า ๒๓–๒๖' },
-      criminal_plaint: { title: 'ฟอร์มคำฟ้องคดีอาญา (แบบ ๔ และ ๖)', badge: 'ป.วิ.อ. ม. ๑๕๘' },
-      defense: { title: 'ฟอร์มคำให้การจำเลย (แบบ ๑๑)', badge: 'คำคู่ความต่อสู้' },
-      petition: { title: 'ฟอร์มคำร้อง / คำแถลง (แบบ ๗)', badge: 'คำร้องทั่วไป / ระหว่างพิจารณา' },
-      notice: { title: 'ฟอร์มหนังสือบอกกล่าว (Notice)', badge: 'อิงตัวอย่างหนังสือบอกกล่าวบังคับจำนอง' }
+    const KEY_STORAGE = 'legal_draft_gemini_api_key';
+    const HIST_STORAGE = 'legal_draft_practice_history_v1';
+    const THEME_STORAGE = 'legal_draft_practice_theme';
+
+    const PROBLEM_BANK = {
+      civil_plaint: [
+        {
+          title: 'คำฟ้องแพ่ง • ผิดสัญญากู้ยืมเงินและคิดดอกเบี้ยถึงวันฟ้อง',
+          source: 'อิงแนวตำราว่าความและจัดทำเอกสารทางกฎหมาย & หลัก ป.พ.พ. ว่าด้วยกู้ยืมเงินและผิดนัด',
+          prompt:
+`ให้ท่านร่างคำฟ้องคดีแพ่ง (แบบ ๔, ๕ และท้ายคำฟ้อง) กรณีโจทก์ (นายเก็บออม มั่งมี) ฟ้องจำเลย (นางหงส์ ชอบซื้อ) ข้อหาผิดสัญญากู้ยืมเงิน โดยเมื่อวันที่ ๒๗ มิถุนายน ๒๕๖๒ จำเลยกู้ยืมเงินโจทก์ไป ๕๐๐,๐๐๐ บาท ดอกเบี้ยร้อยละ ๑๐ ต่อปี กำหนดชำระภายใน ๑ ปี (วันที่ ๒๗ มิถุนายน ๒๕๖๓) จำเลยได้รับเงินครบถ้วนแล้ว เมื่อครบกำหนดจำเลยผิดนัดไม่ชำระ โจทก์ทวงถามและมีหนังสือบอกกล่าวทวงถามแล้วแต่จำเลยเพิกเฉย คิดดอกเบี้ยค้างชำระถึงวันฟ้อง (๒๙ กันยายน ๒๕๖๓ ระยะเวลา ๑ ปี ๓ เดือน) เป็นเงิน ๖๒,๔๙๙.๙๙ บาท รวมทุนทรัพย์ ๕๖๒,๔๙๙.๙๙ บาท ให้บรรยายฟ้อง แยกคำขอท้ายให้คิดดอกเบี้ยหลังวันฟ้องเฉพาะจากเงินต้น และระบุผู้เรียงและพิมพ์`
+        },
+        {
+          title: 'คำฟ้องแพ่ง • ละเมิดขับรถโดยประมาทและเรียกค่าเสียหาย',
+          source: 'อิงแนวคำพิพากษาฎีกาและหลัก ป.พ.พ. มาตรา ๔๒๐, ๔๓๘ และ ป.วิ.พ. มาตรา ๑๔๒, ๑๗๒',
+          prompt:
+`ให้ท่านร่างคำฟ้องคดีแพ่งข้อหาละเมิด กรณีจำเลยขับรถยนต์โดยประมาทเฉี่ยวชนรถของโจทก์เสียหายและโจทก์ได้รับบาดเจ็บ ต้องเสียค่ารักษาพยาบาล ค่าซ่อมรถ และขาดรายได้ตามสมควร ให้บรรยายพฤติการณ์แห่งการละเมิด ความเสียหาย และคำขอท้ายคำฟ้องให้สอดคล้องกับคำบรรยายฟ้องและมูลละเมิด`
+        }
+      ],
+      criminal_plaint: [
+        {
+          title: 'คำฟ้องอาญา • ร่วมกันเป็นซ่องโจร (ป.อ. ม. ๘๓, ๒๑๐)',
+          source: 'อิงแนวข้อสอบเนติฯ สมัยที่ ๖๕ ข้อ ๙ และ ป.วิ.อ. มาตรา ๑๕๘',
+          prompt:
+`ข้อเท็จจริงในสำนวนสอบสวนโดยย่อความว่า เมื่อคืนวันศุกร์ที่ ๑๕ มีนาคม ๒๕๕๖ เวลา ๒ นาฬิกา ผู้ต้องหาที่ ๑ ถึงที่ ๑๕ และที่หลบหนีไปอีก ๑ คน ซึ่งยังไม่ได้ตัวมาฟ้อง ได้แต่งตัวอำพรางตนเองโดยสวมชุดสีดำ มีหนวดเคราไหมพรม ปิดหน้า ร่วมปรึกษากันเพื่อที่จะเข้าไปลักทรัพย์ในโรงงานผลิตอาหารกระป๋องของบริษัท อิสระอุตสาหกรรม จำกัด และเพื่อที่จะไปฆ่านายเอกชนเจ้าของโรงงานดังกล่าวเสีย เหตุเกิดที่แขวงบางขุนนนท์ เขตบางกอกน้อย กรุงเทพมหานคร แต่เจ้าพนักงานตำรวจจับกุมผู้ต้องหาทั้ง ๑๕ คน ได้ในขณะที่ประชุมปรึกษาหารือกัน ในชั้นสอบสวนผู้ต้องหาทุกคนรับสารภาพและได้รับอนุญาตให้ปล่อยชั่วคราว ให้ร่างคำฟ้องเพื่อฟ้องผู้ต้องหาทุกคนในความผิดฐานซ่องโจร ตามประมวลกฎหมายอาญา มาตรา ๘๓ และมาตรา ๒๑๐ (ร่างเฉพาะความผิดในคำฟ้อง)`
+        },
+        {
+          title: 'คำฟ้องอาญา • องค์ประกอบการบรรยายฟ้องตาม ป.วิ.อ. มาตรา ๑๕๘(๕)',
+          source: 'อิงแนวคำพิพากษาฎีกาเกี่ยวกับการบรรยายการกระทำทั้งหลายที่อ้างว่าจำเลยได้กระทำความผิด',
+          prompt:
+`ให้ท่านร่างคำฟ้องคดีอาญาโดยเน้นการบรรยายข้อเท็จจริงและพฤติการณ์แห่งการกระทำครบองค์ประกอบความผิด วัน เวลา สถานที่เกิดเหตุ และคำขอท้ายคำฟ้องให้ชัดเจน ไม่คลุมเครือตามหลัก ป.วิ.อ. มาตรา ๑๕๘`
+        }
+      ],
+      defense: [
+        {
+          title: 'คำให้การจำเลย • ต่อสู้คดีผิดสัญญาและอายุความฟ้องร้อง',
+          source: 'อิงแบบพิมพ์ศาล (แบบ ๑๑) และหลัก ป.วิ.พ. มาตรา ๑๗๗ ว่าด้วยการให้การรับหรือปฏิเสธและเหตุแห่งการปฏิเสธ',
+          prompt:
+`ให้ท่านร่างคำให้การจำเลยในคดีแพ่ง โดยจำเลยให้การปฏิเสธข้ออ้างของโจทก์บางส่วนหรือทั้งหมด ระบุเหตุแห่งการปฏิเสธและข้อต่อสู้ทางกฎหมายอย่างชัดแจ้ง (เช่น กรณีอายุความหรือมูลหนี้) พร้อมคำขอท้ายคำให้การขอให้ยกฟ้อง`
+        }
+      ],
+      petition: [
+        {
+          title: 'คำร้อง • ขอขยายระยะเวลาหรือขอเลื่อนนัดพิจารณาคดี',
+          source: 'อิงแบบพิมพ์ศาล (แบบ ๗) และหลัก ป.วิ.พ. ว่าด้วยคำร้องและการขยาย/เลื่อนกำหนดเวลา',
+          prompt:
+`ให้ท่านร่างคำร้องต่อศาลในคดีแพ่ง โดยระบุเหตุจำเป็นหรือเหตุสุดวิสัยที่ไม่อาจดำเนินการได้ทันภายในกำหนดเวลาหรือวันนัด พร้อมคำขอท้ายคำร้องและคำรับรองของผู้ยื่นคำร้อง/ทนายความ`
+        }
+      ],
+      statement: [
+        {
+          title: 'คำแถลง • แถลงส่งเอกสาร / แถลงข้อเท็จจริงต่อศาล',
+          source: 'อิงแนวปฏิบัติการจัดทำคำแถลงในศาลยุติธรรมและตำราว่าความ',
+          prompt:
+`ให้ท่านร่างคำแถลงเสนอต่อศาลเพื่อแถลงข้อเท็จจริงหรือความคืบหน้าในการดำเนินคดี (เช่น แถลงการส่งหมาย/การรับเงิน/การส่งสำเนาเอกสาร) โดยเรียงลำดับข้อความกระชับ ชัดเจน และลงชื่อผู้แถลง/ทนายความ`
+        }
+      ],
+      notice: [
+        {
+          title: 'หนังสือบอกกล่าว • ให้ชำระหนี้เงินกู้และบอกกล่าวบังคับจำนอง',
+          source: 'อิงตัวอย่างหนังสือบอกกล่าวบังคับจำนองในตำราว่าความและ ป.พ.พ. ว่าด้วยจำนองและการบอกกล่าวทวงถาม',
+          prompt:
+`ให้ท่านร่างหนังสือบอกกล่าวทวงถามและบังคับจำนอง โดยระบุ ทำที่ วันที่ เรื่อง เรียน (ระบุฐานะผู้กู้และผู้จำนอง) อ้างถึง บรรยายสัญญากู้ยืมและสัญญาจำนอง ยอดหนี้ต้นเงินและดอกเบี้ยค้างชำระ การมอบอำนาจ กำหนดระยะเวลาให้ชำระเสร็จสิ้น (เช่น ภายใน ๖๐ วัน) ผลทางกฎหมายหากเพิกเฉย และลงชื่อทนายความผู้รับมอบอำนาจ`
+        }
+      ]
     };
 
-    let currentDoc = 'civil_plaint';
-    const store = {
-      civil_plaint: {},
-      criminal_plaint: {},
-      defense: {},
-      petition: {},
-      notice: {}
+    const problemIndexMap = {
+      civil_plaint: 0,
+      criminal_plaint: 0,
+      defense: 0,
+      petition: 0,
+      statement: 0,
+      notice: 0
     };
 
     function showToast(msg) {
@@ -389,660 +459,318 @@
       setTimeout(() => el.classList.remove('show'), 2500);
     }
 
-    function numberToThaiText(amount) {
-      const num = Number(amount);
-      if (isNaN(num) || num === 0) return 'ศูนย์บาทถ้วน';
-      const txtNum = ['ศูนย์', 'หนึ่ง', 'สอง', 'สาม', 'สี่', 'ห้า', 'หก', 'เจ็ด', 'แปด', 'เก้า'];
-      const txtDigit = ['', 'สิบ', 'ร้อย', 'พัน', 'หมื่น', 'แสน', 'ล้าน'];
-      function convertInt(str) {
-        let res = '';
-        const len = str.length;
-        for (let i = 0; i < len; i++) {
-          const n = parseInt(str[i], 10);
-          const pos = len - i - 1;
-          if (n !== 0) {
-            if (pos % 6 === 1 && n === 1) res += '';
-            else if (pos % 6 === 1 && n === 2) res += 'ยี่';
-            else if (pos % 6 === 0 && n === 1 && i > 0 && str[i - 1] !== '0') res += 'เอ็ด';
-            else res += txtNum[n];
-            res += txtDigit[pos % 6];
+    function applyTheme(theme) {
+      const safeTheme = theme === 'light' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', safeTheme);
+      localStorage.setItem(THEME_STORAGE, safeTheme);
+      const btn = document.getElementById('themeToggleBtn');
+      if (btn) {
+        btn.textContent = safeTheme === 'dark' ? '☀️ โหมดสว่าง' : '🌙 โหมดมืด';
+      }
+    }
+
+    function toggleTheme() {
+      const current = document.documentElement.getAttribute('data-theme') || 'dark';
+      const next = current === 'dark' ? 'light' : 'dark';
+      applyTheme(next);
+      showToast(next === 'light' ? 'เปลี่ยนเป็นโหมดสว่างแล้ว' : 'เปลี่ยนเป็นโหมดมืดแล้ว');
+    }
+
+    function saveApiKey() {
+      const val = document.getElementById('geminiKeyInput').value.trim();
+      localStorage.setItem(KEY_STORAGE, val);
+      updateKeyStatus();
+      showToast(val ? 'บันทึก Gemini API Key ในเครื่องแล้ว' : 'ล้าง API Key แล้ว');
+    }
+
+    function clearApiKey() {
+      document.getElementById('geminiKeyInput').value = '';
+      localStorage.removeItem(KEY_STORAGE);
+      updateKeyStatus();
+      showToast('ล้าง API Key แล้ว');
+    }
+
+    function updateKeyStatus() {
+      const k = localStorage.getItem(KEY_STORAGE) || '';
+      const st = document.getElementById('keyStatusText');
+      if (k) {
+        st.textContent = '✓ พร้อมเชื่อมต่อ Gemini API (เก็บในเครื่อง)';
+        st.style.color = '#4ade80';
+      } else {
+        st.textContent = 'ยังไม่ได้ใส่ Key (ใช้ตรวจโครงสร้างและเปลี่ยนโจทย์ในเครื่องได้ทันที)';
+        st.style.color = 'var(--muted)';
+      }
+    }
+
+    function loadProblemForCategory(cat, idx) {
+      const list = PROBLEM_BANK[cat] || PROBLEM_BANK.civil_plaint;
+      const safeIdx = ((idx % list.length) + list.length) % list.length;
+      problemIndexMap[cat] = safeIdx;
+      const item = list[safeIdx];
+      document.getElementById('problemPrompt').value = item.prompt;
+      document.getElementById('problemSourceNote').textContent =
+        `ชุดโจทย์ที่ ${safeIdx + 1}/${list.length} (${item.title}) • ${item.source} — ควรตรวจสอบตัวบทและฎีกาจริงด้วยตนเองเสมอ`;
+    }
+
+    function onCategoryChange() {
+      const cat = document.getElementById('docTargetSelect').value;
+      loadProblemForCategory(cat, problemIndexMap[cat] || 0);
+      showToast('เปลี่ยนหมวดทดสอบแล้ว');
+    }
+
+    function cyclePresetProblem() {
+      const cat = document.getElementById('docTargetSelect').value;
+      const nextIdx = (problemIndexMap[cat] || 0) + 1;
+      loadProblemForCategory(cat, nextIdx);
+      showToast('เปลี่ยนโจทย์ใหม่แล้ว');
+    }
+
+    async function generateProblemWithGemini() {
+      const apiKey = (localStorage.getItem(KEY_STORAGE) || '').trim();
+      const catSelect = document.getElementById('docTargetSelect');
+      const catLabel = catSelect.options[catSelect.selectedIndex].text;
+      const model = document.getElementById('geminiModelSelect').value;
+
+      if (!apiKey) {
+        showToast('ยังไม่ได้ใส่ Gemini API Key — ใช้ปุ่ม "เปลี่ยนโจทย์" ในเครื่องหรือใส่ API Key ก่อนได้ครับ');
+        return;
+      }
+
+      const outEl = document.getElementById('geminiReviewOutput');
+      outEl.textContent = `กำลังให้ Gemini สร้างโจทย์ฝึกเขียน "${catLabel}" ที่อิงหลักกฎหมายและแนวคำพิพากษาฎีกา...`;
+
+      const systemInstruction = `คุณเป็นผู้ช่วยติวสอบตั๋วทนายและผู้ช่วยจัดทำเอกสารทางกฎหมายไทย
+จงสร้าง "โจทย์ฝึกเขียนคำตอบ" สำหรับหมวดเอกสารที่ผู้เรียนเลือก โดย:
+1. ตั้งข้อเท็จจริงที่เป็นเหตุการณ์สมจริงและท้าทายการร่างคำคู่ความ/เอกสารทางกฎหมายไทย
+2. อิงหลักประมวลกฎหมายและแนวคำพิพากษาฎีกาหรือตำราว่าความที่น่าเชื่อถือ โดยระบุประเด็นกฎหมาย/แนวฎีกาที่เกี่ยวข้องคร่าวๆ เพื่อให้ผู้เรียนนำไปค้นคว้าตรวจทานต่อ
+3. ระบุคำสั่งให้ชัดเจนว่าให้ร่างเอกสารใด และมีจุดใดที่ต้องระวังเป็นพิเศษ
+4. ลงท้ายด้วยคำเตือนว่าผู้เรียนต้องตรวจตัวบทกฎหมายและเลข/เนื้อหาคำพิพากษาฎีกาด้วยตนเองทุกครั้ง`;
+
+      try {
+        const res = await fetch(
+          `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`,
+          {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              systemInstruction: { parts: [{ text: systemInstruction }] },
+              contents: [{ role: 'user', parts: [{ text: `ขอโจทย์ฝึกเขียนคำตอบ 1 ข้อ สำหรับหมวด: ${catLabel}` }] }]
+            })
           }
-          if (pos !== 0 && pos % 6 === 0) res += 'ล้าน';
+        );
+
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error?.message || `HTTP ${res.status}`);
+
+        const generated = data.candidates?.[0]?.content?.parts?.map(p => p.text).join('\n') || '';
+        if (generated) {
+          document.getElementById('problemPrompt').value = generated;
+          document.getElementById('problemSourceNote').textContent =
+            `โจทย์สร้างใหม่โดย Gemini (${catLabel}) • กรุณาตรวจสอบตัวบทและคำพิพากษาฎีกาด้วยตนเองทุกครั้ง`;
+          outEl.textContent = 'สร้างโจทย์ใหม่ลงในช่องซ้ายเรียบร้อยแล้วครับ ลองพิมพ์คำตอบแล้วกด "ให้ Gemini ตรวจ" เพื่อรับข้อเสนอแนะได้เลย';
+          showToast('สร้างโจทย์ใหม่เสร็จแล้ว');
         }
-        return res;
+      } catch (err) {
+        outEl.textContent = `เกิดข้อผิดพลาดในการสร้างโจทย์: ${err.message}`;
+        showToast('สร้างโจทย์ไม่สำเร็จ');
       }
-      const [intPart, decPart] = num.toFixed(2).split('.');
-      let result = (parseInt(intPart, 10) === 0 ? 'ศูนย์' : convertInt(intPart)) + 'บาท';
-      result += (decPart === '00') ? 'ถ้วน' : (convertInt(decPart) + 'สตางค์');
-      return result;
     }
 
-    function formatMoney(num) {
-      return Number(num || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    function updateStats() {
+      const txt = document.getElementById('userDraftAnswer').value || '';
+      const lines = txt.trim() ? txt.split(/\r?\n/).length : 0;
+      document.getElementById('draftStats').textContent = `${txt.length} ตัวอักษร • ${lines} บรรทัด`;
     }
 
-    function getVal(key, fallback = '....................................') {
-      const v = (store[currentDoc][key] || '').trim();
-      return v ? v : fallback;
-    }
+    function runRuleCheck() {
+      const cat = document.getElementById('docTargetSelect').value;
+      const ans = (document.getElementById('userDraftAnswer').value || '').trim();
 
-    function onInputChange(key, value) {
-      store[currentDoc][key] = value;
+      const hasCourtOrHead = cat === 'notice'
+        ? /(ทำที่|เรื่อง|เรียน)/.test(ans)
+        : (/ศาล/.test(ans) && (/โจทก์/.test(ans) || /จำเลย/.test(ans) || /ผู้ร้อง/.test(ans) || /คำแถลง/.test(ans)));
 
-      if (currentDoc === 'civil_plaint' && ['principal', 'interestRate', 'accruedInterest'].includes(key)) {
-        const p = parseFloat(store.civil_plaint.principal) || 0;
-        const rate = parseFloat(store.civil_plaint.interestRate) || 0;
-        const acc = parseFloat(store.civil_plaint.accruedInterest) || 0;
-        const total = +(p + acc).toFixed(2);
-        store.civil_plaint.prayer1 = `ให้จำเลยชำระเงินจำนวน ${formatMoney(total)} บาท (${numberToThaiText(total)}) ให้กับโจทก์`;
-        store.civil_plaint.prayer2 = `ให้จำเลยชำระดอกเบี้ยในอัตราร้อยละ ${rate} ต่อปี ของต้นเงินจำนวน ${formatMoney(p)} บาท (${numberToThaiText(p)}) นับถัดจากวันฟ้องเป็นต้นไป จนกว่าจะชำระเงินให้แก่โจทก์เสร็จสิ้น`;
-        const p1 = document.getElementById('f_prayer1');
-        const p2 = document.getElementById('f_prayer2');
-        const tot = document.getElementById('f_totalDisplay');
-        if (p1) p1.value = store.civil_plaint.prayer1;
-        if (p2) p2.value = store.civil_plaint.prayer2;
-        if (tot) tot.value = `${formatMoney(total)} บาท (${numberToThaiText(total)})`;
-      }
+      const checks = [
+        {
+          label: 'ส่วนหัว / ศาล / คู่ความหรือผู้รับ',
+          ok: hasCourtOrHead,
+          tip: cat === 'notice'
+            ? 'หนังสือบอกกล่าวควรระบุ ทำที่ วันที่ เรื่อง เรียน และอ้างถึง ให้ชัดเจน'
+            : 'ควรระบุชื่อศาล หมายเลขคดี/ฐานะคู่ความหรือหัวเรื่องให้ชัดเจน'
+        },
+        {
+          label: 'การบรรยายข้อเท็จจริง / เหตุแห่งเรื่อง',
+          ok: ans.length >= 100,
+          tip: 'ควรบรรยายข้อเท็จจริงหรือพฤติการณ์เป็นลำดับให้ครบถ้วนและชัดเจน'
+        },
+        {
+          label: 'ฐานความผิด / บทมาตรา / มูลหนี้หรือเหตุผล',
+          ok: /มาตรา|สัญญา|ดอกเบี้ย|ละเมิด|ฐาน|จำนอง|กำหนด|เหตุ/.test(ans),
+          tip: 'ตรวจสอบบทมาตรา มูลหนี้/ฐานความผิด ระยะเวลา หรือเหตุผลทางกฎหมายที่อ้าง'
+        },
+        {
+          label: 'คำขอท้าย / ข้อความบอกกล่าวหรือเรียกร้อง',
+          ok: /ขอศาล|ขอให้|คำขอท้าย|บอกกล่าว|ชำระ|ภายใน/.test(ans),
+          tip: 'ตรวจสอบให้คำขอท้ายหรือข้อความเรียกร้อง/กำหนดเวลาสอดคล้องกับเนื้อหา'
+        },
+        {
+          label: 'การลงชื่อผู้เรียง / ทนายความ / ผู้ยื่นหรือผู้บอกกล่าว',
+          ok: /ลงชื่อ|ผู้เรียง|ทนายความ|พนักงานอัยการ|ผู้ยื่น|ผู้แถลง|ขอแสดงความนับถือ/.test(ans),
+          tip: 'อย่าลืมส่วนลงชื่อผู้จัดทำ/ผู้เรียง หรือคำลงท้ายเอกสาร'
+        }
+      ];
 
-      renderPreview();
-    }
-
-    function inp(label, key, placeholder = '', type = 'text', extra = '') {
-      const v = store[currentDoc][key] || '';
-      return `
-        <div class="field">
-          <label>${label}</label>
-          <input id="f_${key}" type="${type}" value="${v.replace(/"/g, '&quot;')}" placeholder="${placeholder}" ${extra} oninput="onInputChange('${key}', this.value)">
+      document.getElementById('ruleCheckResult').innerHTML = checks.map(c => `
+        <div class="rule-item ${c.ok ? 'ok' : ''}">
+          <strong>${c.ok ? '✓' : '!'} ${c.label}:</strong> ${c.ok ? 'ตรวจพบองค์ประกอบเบื้องต้นแล้ว' : c.tip}
         </div>
-      `;
+      `).join('');
+
+      showToast('ตรวจโครงสร้างเบื้องต้นเสร็จแล้ว');
     }
 
-    function ta(label, key, placeholder = '') {
-      const v = store[currentDoc][key] || '';
-      return `
-        <div class="field">
-          <label>${label}</label>
-          <textarea id="f_${key}" placeholder="${placeholder}" oninput="onInputChange('${key}', this.value)">${v}</textarea>
+    async function askGeminiReview() {
+      const apiKey = (localStorage.getItem(KEY_STORAGE) || '').trim();
+      const promptText = (document.getElementById('problemPrompt').value || '').trim();
+      const answerText = (document.getElementById('userDraftAnswer').value || '').trim();
+      const catSelect = document.getElementById('docTargetSelect');
+      const catLabel = catSelect.options[catSelect.selectedIndex].text;
+      const model = document.getElementById('geminiModelSelect').value;
+
+      if (!apiKey) {
+        showToast('กรุณาใส่ Gemini API Key ก่อนใช้งานการตรวจด้วย AI');
+        return;
+      }
+      if (!answerText) {
+        showToast('กรุณาพิมพ์คำตอบหรือร่างเอกสารก่อนกดตรวจ');
+        return;
+      }
+
+      const outEl = document.getElementById('geminiReviewOutput');
+      outEl.textContent = 'กำลังส่งร่างให้ Gemini ช่วยตรวจทานและวิเคราะห์จุดสำคัญ...';
+
+      const systemInstruction = `คุณเป็นผู้ช่วยติวสอบตั๋วทนายและผู้ช่วยตรวจร่างเอกสารทางกฎหมายไทย (อิงหลักการว่าความ การจัดทำเอกสารทางกฎหมาย และแนวคำพิพากษาฎีกา)
+หน้าที่ของคุณคือตรวจ "คำตอบหรือร่างที่ผู้เรียนเขียน" สำหรับหมวด "${catLabel}" เทียบกับ "โจทย์/ข้อเท็จจริง" โดยจัดหัวข้อชัดเจนดังนี้:
+1. จุดที่เขียนได้ดีและตรงประเด็น
+2. จุดที่อาจขาดองค์ประกอบ / ขาดรายละเอียด / มีความเสี่ยงทางกฎหมายหรือข้อสอบ (เช่น การบรรยายฟ้อง องค์ประกอบความผิด อายุความ ดอกเบี้ย ระยะเวลาบอกกล่าว ความสอดคล้องของคำขอท้าย หรือข้อมูลที่โจทย์ไม่ได้ให้มา)
+3. ข้อเสนอแนะให้กลับไปตรวจตัวบทกฎหมาย / คำพิพากษาฎีกา / ตำราว่าความเพิ่มเติม
+หมายเหตุ: ย้ำเสมอว่าเป็นเพียงข้อเสนอแนะเพื่อช่วยตรวจทาน ผู้ร่างต้องตรวจสอบตัวบทและฎีกาปัจจุบันด้วยตนเองเสมอ`;
+
+      const fullPrompt = `หมวดที่ทดสอบ: ${catLabel}\nโจทย์ / ข้อเท็จจริง:\n${promptText || '(ไม่ได้ระบุโจทย์)'}\n\n---\nคำตอบ / แบบร่างของผู้เรียน:\n${answerText}`;
+
+      try {
+        const res = await fetch(
+          `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`,
+          {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              systemInstruction: { parts: [{ text: systemInstruction }] },
+              contents: [{ role: 'user', parts: [{ text: fullPrompt }] }]
+            })
+          }
+        );
+
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error?.message || `HTTP ${res.status}`);
+
+        const replyText = data.candidates?.[0]?.content?.parts?.map(p => p.text).join('\n') || 'ไม่ได้รับข้อความตอบกลับ';
+        outEl.textContent = replyText;
+        showToast('Gemini ตรวจร่างเสร็จแล้ว');
+      } catch (err) {
+        outEl.textContent = `เกิดข้อผิดพลาดในการเชื่อมต่อ Gemini API: ${err.message}\n\nคำแนะนำ: ตรวจสอบว่าใส่ API Key ถูกต้อง และบัญชี/โปรเจกต์เปิดใช้งาน Gemini API แล้ว`;
+        showToast('เชื่อมต่อ Gemini ไม่สำเร็จ');
+      }
+    }
+
+    function completeAndNextProblem() {
+      const ans = (document.getElementById('userDraftAnswer').value || '').trim();
+      if (ans) {
+        saveAttempt(false);
+      }
+      document.getElementById('userDraftAnswer').value = '';
+      updateStats();
+      cyclePresetProblem();
+      showToast('บันทึกชุดนี้และเปลี่ยนโจทย์ใหม่เรียบร้อย');
+    }
+
+    function copyAnswer() {
+      const txt = document.getElementById('userDraftAnswer').value || '';
+      navigator.clipboard.writeText(txt).then(() => showToast('คัดลอกคำตอบแล้ว'));
+    }
+
+    function clearAnswer() {
+      document.getElementById('userDraftAnswer').value = '';
+      updateStats();
+      showToast('ล้างช่องคำตอบแล้ว');
+    }
+
+    function getHistory() {
+      try { return JSON.parse(localStorage.getItem(HIST_STORAGE) || '[]'); }
+      catch { return []; }
+    }
+
+    function renderHistory() {
+      const list = getHistory();
+      const el = document.getElementById('attemptHistoryList');
+      if (!list.length) {
+        el.innerHTML = '<div style="color:var(--muted); font-size:12px;">ยังไม่มีประวัติการบันทึกคำตอบ</div>';
+        return;
+      }
+      el.innerHTML = list.map((item, idx) => `
+        <div class="history-item">
+          <div>
+            <strong>${item.title}</strong>
+            <div style="color:var(--muted); font-size:11px;">${item.categoryLabel || ''} • ${item.savedAt}</div>
+          </div>
+          <button class="btn" onclick="loadHistoryItem(${idx})">เปิดดู</button>
         </div>
-      `;
+      `).join('');
     }
 
-    function buildFormHTML() {
-      const d = store[currentDoc];
-
-      if (currentDoc === 'civil_plaint') {
-        const p = parseFloat(d.principal) || 0;
-        const acc = parseFloat(d.accruedInterest) || 0;
-        const total = +(p + acc).toFixed(2);
-        return `
-          <div class="section-title">๑. หัวคำฟ้อง (แบบ ๔)</div>
-          <div class="grid-2">
-            ${inp('ศาล', 'courtName', 'แพ่ง')}
-            ${inp('คดีหมายเลขดำที่', 'blackCaseNo', 'พ. ........ / ๒๕๖๓')}
-          </div>
-          <div class="grid-3">
-            ${inp('วันที่', 'filingDay', '๒๙')}
-            ${inp('เดือน', 'filingMonth', 'กันยายน')}
-            ${inp('พุทธศักราช', 'filingYear', '๒๕๖๓')}
-          </div>
-          <div class="grid-2">
-            ${inp('โจทก์ (ในช่องระหว่าง)', 'pName')}
-            ${inp('จำเลย (ในช่องระหว่าง)', 'dName')}
-          </div>
-          ${inp('ข้อหาหรือฐานความผิด', 'causeOfAction', 'ผิดสัญญากู้ยืมเงิน')}
-
-          <div class="section-title">๒. รายละเอียดโจทก์ และ จำเลย</div>
-          <div class="grid-2">
-            ${inp('เลขประจำตัวประชาชน โจทก์', 'pId', '๑-๐๐๐๐-๐๐๐๐๐-๐๐-๐')}
-            ${inp('เชื้อชาติ / สัญชาติ โจทก์', 'pRaceNat', 'เชื้อชาติ ไทย สัญชาติ ไทย')}
-          </div>
-          <div class="grid-2">
-            ${inp('อาชีพ / อายุ โจทก์', 'pOccAge', 'อาชีพ ค้าขาย อายุ ๕๐ ปี')}
-            ${inp('ที่อยู่ โจทก์', 'pAddress', 'อยู่บ้านเลขที่ ๑ หมู่ที่ ๑ ถนนรัชดาภิเษก แขวงวงศ์สว่าง เขตบางซื่อ กรุงเทพมหานคร ๑๐๘๐๐')}
-          </div>
-          ${inp('โทรศัพท์ / โทรสาร / ไปรษณีย์อิเล็กทรอนิกส์ โจทก์', 'pContact', 'โทรศัพท์ - โทรสาร - ไปรษณีย์อิเล็กทรอนิกส์ -')}
-
-          <div class="grid-2">
-            ${inp('เลขประจำตัวประชาชน จำเลย', 'dId', '๑-๐๐๐๐-๐๐๐๐๐-๐๐-๐')}
-            ${inp('เชื้อชาติ / สัญชาติ จำเลย', 'dRaceNat', 'เชื้อชาติ ไทย สัญชาติ ไทย')}
-          </div>
-          <div class="grid-2">
-            ${inp('อาชีพ / อายุ จำเลย', 'dOccAge', 'อาชีพ ค้าขาย อายุ ๔๐ ปี')}
-            ${inp('ที่อยู่ จำเลย', 'dAddress', 'อยู่บ้านเลขที่ ๑๑๑ หมู่ที่ ๕ ถนนรัชดาภิเษก แขวงวงศ์สว่าง เขตบางซื่อ กรุงเทพมหานคร ๑๐๘๐๐')}
-          </div>
-          ${inp('โทรศัพท์ / โทรสาร / ไปรษณีย์อิเล็กทรอนิกส์ จำเลย', 'dContact', 'โทรศัพท์ - โทรสาร - ไปรษณีย์อิเล็กทรอนิกส์ -')}
-
-          <div class="section-title">๓. มีข้อความตามที่จะกล่าวต่อไปนี้ (คำบรรยายฟ้อง)</div>
-          ${ta('ข้อ ๑.', 'clause1')}
-          ${ta('ข้อ ๒.', 'clause2')}
-          <div class="grid-3">
-            ${inp('เงินต้น (บาท)', 'principal', '500000', 'number', 'step="0.01"')}
-            ${inp('ดอกเบี้ย (% ต่อปี)', 'interestRate', '10', 'number', 'step="0.01"')}
-            ${inp('ดอกเบี้ยค้างถึงวันฟ้อง (บาท)', 'accruedInterest', '62499.99', 'number', 'step="0.01"')}
-          </div>
-          <div class="grid-2">
-            ${inp('นับตั้งแต่วันที่', 'interestStartText', 'วันที่ ๒๗ มิถุนายน ๒๕๖๒')}
-            ${inp('เป็นระยะเวลา', 'interestPeriodText', '๑ ปี ๓ เดือน')}
-          </div>
-          <div class="field">
-            <label>จำนวนทุนทรัพย์รวม (คำนวณอัตโนมัติ)</label>
-            <input id="f_totalDisplay" readonly style="background:#f1f5f9; font-weight:700;" value="${formatMoney(total)} บาท (${numberToThaiText(total)})">
-          </div>
-          ${ta('ความเสียหายและขอพึ่งบารมีศาล', 'damageSummary')}
-
-          <div class="section-title">๔. คำขอท้ายคำฟ้องแพ่ง (แบบ ๕) & ท้ายคำฟ้อง (พลิก)</div>
-          ${ta('คำขอท้ายข้อ ๑.', 'prayer1')}
-          ${ta('คำขอท้ายข้อ ๒. (คิดจากเงินต้น)', 'prayer2')}
-          ${inp('คำขอท้ายข้อ ๓.', 'prayer3', 'ให้จำเลยชดใช้ค่าฤชาธรรมเนียมและค่าทนายความแทนโจทก์')}
-          ${inp('คำขอท้ายข้อ ๔. (ถ้ามี)', 'prayer4', '')}
-          <div class="grid-2">
-            ${inp('จำนวนสำเนาคำฟ้องที่มาด้วย', 'copyCount', 'หนึ่ง')}
-            ${inp('ชื่อทนายความโจทก์', 'lawyerName', 'ขาว ยุติธรรม')}
-          </div>
-          <div class="grid-2">
-            ${inp('เลขประจำตัวประชาชน ผู้เรียง', 'lawyerId', '๑-๐๐๐๐-๐๐๐๐๐-๐๐-๐')}
-            ${inp('ทนายความใบอนุญาตที่', 'lawyerLicense', '๐๐๐/๒๕๕๐')}
-          </div>
-          ${inp('ที่อยู่และช่องทางติดต่อ ผู้เรียงและพิมพ์', 'lawyerAddress', 'อยู่บ้านเลขที่ ๓๓ แขวงวงศ์สว่าง เขตบางซื่อ กรุงเทพมหานคร ๑๐๘๐๐')}
-          ${inp('ผู้เขียนหรือพิมพ์ (ถ้ามี)', 'writerName', '')}
-        `;
+    function saveAttempt(showMsg = true) {
+      const ans = (document.getElementById('userDraftAnswer').value || '').trim();
+      if (!ans) {
+        if (showMsg) showToast('ยังไม่มีคำตอบให้บันทึก');
+        return;
       }
-
-      if (currentDoc === 'notice') {
-        return `
-          <div class="note-box"><strong>โครงสร้างหนังสือบอกกล่าว (ตามตัวอย่างหนังสือบอกกล่าวบังคับจำนอง):</strong> ระบุ ทำที่ / วันที่ / เรื่อง / เรียน / อ้างถึง ข้อเท็จจริงแห่งหนี้และหลักประกัน การผิดนัด ระยะเวลาที่ให้ชำระ และผู้ลงนามทนายความผู้รับมอบอำนาจ</div>
-          <div class="section-title">๑. ส่วนหัวหนังสือบอกกล่าว</div>
-          ${inp('ทำที่', 'noticePlace', 'เลขที่ ๑ ซอยธนดาภ ๓ ถนนรัชดาภิเษก ๗๐ แขวงวงศ์สว่าง เขตบางซื่อ กรุงเทพมหานคร')}
-          <div class="grid-2">
-            ${inp('วันที่', 'noticeDate', '๑ ตุลาคม ๒๕๕๙')}
-            ${inp('เรื่อง', 'noticeSubject', 'ให้ชำระหนี้เงินกู้และบอกกล่าวบังคับจำนอง')}
-          </div>
-          ${inp('เรียน (ระบุชื่อและฐานะ)', 'noticeTo', 'นาง ก. ดีงาม ในฐานะผู้กู้และผู้จำนอง')}
-          ${inp('อ้างถึง', 'noticeRef', 'หนังสือสัญญากู้ยืมและสัญญาจำนองฉบับลงวันที่ ๑ มกราคม ๒๕๕๕')}
-
-          <div class="section-title">๒. เนื้อความบอกกล่าว</div>
-          ${ta('ย่อหน้าที่ ๑ : มูลหนี้ สัญญา และทรัพย์สินที่จำนอง/ประกัน', 'noticePara1')}
-          ${ta('ย่อหน้าที่ ๒ : การผิดนัดชำระ ยอดหนี้ค้างชำระ และการมอบอำนาจ', 'noticePara2')}
-          ${ta('ย่อหน้าที่ ๓ : คำบอกกล่าว กำหนดเวลา และผลหากเพิกเฉย', 'noticePara3')}
-
-          <div class="section-title">๓. ลงชื่อผู้บอกกล่าว</div>
-          <div class="grid-2">
-            ${inp('ชื่อลงนาม', 'signName', 'ค. ยุติธรรม')}
-            ${inp('ชื่อเต็มในวงเล็บ', 'signFull', '(นาย ค. ยุติธรรม)')}
-          </div>
-          ${inp('ตำแหน่ง / สถานะ', 'signRole', 'ทนายความผู้รับมอบอำนาจ')}
-        `;
-      }
-
-      if (currentDoc === 'criminal_plaint') {
-        return `
-          <div class="section-title">๑. หัวคำฟ้องอาญา (แบบ ๔)</div>
-          <div class="grid-2">
-            ${inp('ชื่อศาล', 'courtName', 'ศาลอาญา')}
-            ${inp('คดีหมายเลขดำที่', 'blackCaseNo', 'อ. ........ / ๒๕๖๙')}
-          </div>
-          <div class="grid-2">
-            ${inp('โจทก์', 'pName')}
-            ${inp('จำเลย', 'dName')}
-          </div>
-          ${inp('ฐานความผิด / บทมาตรา', 'offenseArticles')}
-          <div class="grid-2">
-            ${inp('วัน เวลา เกิดเหตุ', 'incidentTime')}
-            ${inp('สถานที่เกิดเหตุ', 'incidentPlace')}
-          </div>
-          ${ta('ข้อ ๑. พฤติการณ์การกระทำ / การสมคบ', 'fact1')}
-          ${ta('ข้อ ๒. การจับกุม / ชั้นสอบสวน / องค์ประกอบความผิด', 'fact2')}
-          ${ta('คำขอท้ายคำฟ้องอาญา (แบบ ๖)', 'prayerCriminal')}
-          ${inp('ผู้เรียงและฟ้อง', 'authorName')}
-        `;
-      }
-
-      if (currentDoc === 'defense') {
-        return `
-          <div class="section-title">๑. คำให้การจำเลย (แบบ ๑๑)</div>
-          <div class="grid-2">
-            ${inp('ชื่อศาล', 'courtName', 'ศาลแพ่ง')}
-            ${inp('คดีหมายเลขดำที่', 'blackCaseNo', 'พ. ........ / ๒๕๖๙')}
-          </div>
-          <div class="grid-2">
-            ${inp('โจทก์', 'pName')}
-            ${inp('จำเลย', 'dName')}
-          </div>
-          ${ta('การรับหรือปฏิเสธข้อเท็จจริง', 'pleaFacts')}
-          ${ta('ข้อต่อสู้และเหตุผล (เช่น อายุความ / อำนาจฟ้อง)', 'defenseArguments')}
-          ${ta('คำขอท้ายคำให้การ', 'defensePrayer')}
-          ${inp('ทนายความจำเลยผู้เรียงและพิมพ์', 'lawyerName')}
-        `;
-      }
-
-      return `
-        <div class="section-title">๑. คำร้อง / คำแถลง (แบบ ๗)</div>
-        <div class="grid-2">
-          ${inp('ประเภทเอกสาร', 'petitionType', 'คำร้อง / คำแถลง')}
-          ${inp('ชื่อศาล', 'courtName', 'ศาลแพ่ง')}
-        </div>
-        <div class="grid-2">
-          ${inp('คดีหมายเลข', 'caseNo', 'พ. ........ / ๒๕๖๙')}
-          ${inp('ผู้ร้อง / คู่ความ', 'applicantName')}
-        </div>
-        ${ta('ข้อเท็จจริงและเหตุผล', 'petitionFacts')}
-        ${ta('คำขอท้าย', 'petitionPrayer')}
-        ${inp('ผู้ยื่น / ทนายความผู้เรียงและพิมพ์', 'lawyerName')}
-      `;
-    }
-
-    function updateChecklist() {
-      const d = store[currentDoc];
-      let items = [];
-      if (currentDoc === 'civil_plaint') {
-        items = [
-          { label: 'ระบุศาล & คดี', ok: !!(d.courtName || '').trim() },
-          { label: 'คู่ความ & เลขบัตร', ok: !!(d.pName || '').trim() && !!(d.dName || '').trim() },
-          { label: 'คำบรรยายฟ้อง', ok: !!(d.clause1 || '').trim() },
-          { label: 'ทุนทรัพย์ > 0', ok: (parseFloat(d.principal) || 0) > 0 },
-          { label: 'ผู้เรียง/พิมพ์', ok: !!(d.lawyerName || '').trim() }
-        ];
-      } else if (currentDoc === 'notice') {
-        items = [
-          { label: 'ทำที่ & วันที่', ok: !!(d.noticePlace || '').trim() && !!(d.noticeDate || '').trim() },
-          { label: 'เรื่อง & เรียน', ok: !!(d.noticeSubject || '').trim() && !!(d.noticeTo || '').trim() },
-          { label: 'มูลหนี้ & ระยะเวลา', ok: !!(d.noticePara1 || '').trim() && !!(d.noticePara3 || '').trim() },
-          { label: 'ผู้ลงนามทนายความ', ok: !!(d.signName || '').trim() }
-        ];
-      } else {
-        items = [
-          { label: 'ระบุหัวข้อหลัก', ok: !!(d.courtName || d.noticeSubject || d.petitionType || '').trim() },
-          { label: 'เนื้อหาครบถ้วน', ok: !!(d.fact1 || d.pleaFacts || d.petitionFacts || '').trim() }
-        ];
-      }
-      document.getElementById('checklistBar').innerHTML = items.map(x =>
-        `<span class="check-pill ${x.ok ? 'ok' : 'warn'}">${x.ok ? '✓' : '!'} ${x.label}</span>`
-      ).join('');
-    }
-
-    function renderPreview() {
-      updateChecklist();
-      const d = store[currentDoc];
-      let html = '';
-
-      if (currentDoc === 'civil_plaint') {
-        const p = parseFloat(d.principal) || 0;
-        const rate = parseFloat(d.interestRate) || 0;
-        const acc = parseFloat(d.accruedInterest) || 0;
-        const total = +(p + acc).toFixed(2);
-        const [bahtStr, satangStr] = total.toFixed(2).split('.');
-        const pName = getVal('pName');
-        const dName = getVal('dName');
-        const lawyerName = getVal('lawyerName');
-
-        html = `
-          <div class="court-top-row">
-            <div style="font-weight:700; font-size:17px;">คำฟ้อง</div>
-            <div class="form-badge-box">ครุฑ / แบบพิมพ์ศาล (แบบ ๔)</div>
-            <div>คดีหมายเลขดำที่ <span class="dotted">${getVal('blackCaseNo', 'พ. ........ / ๒๕....')}</span></div>
-          </div>
-
-          <div class="court-center">
-            <div>ศาล <span class="dotted">${getVal('courtName', 'แพ่ง')}</span></div>
-            <div>วันที่ <span class="dotted">${getVal('filingDay', '......')}</span> เดือน <span class="dotted">${getVal('filingMonth', '................')}</span> พุทธศักราช <span class="dotted">${getVal('filingYear', '๒๕....')}</span></div>
-            <div>ความ <span class="dotted">แพ่ง</span></div>
-          </div>
-
-          <div class="party-bracket">
-            <div class="party-line"><div><span class="dotted">${pName}</span></div><div><strong>โจทก์</strong></div></div>
-            <div style="font-weight:600; margin:2px 0;">ระหว่าง</div>
-            <div class="party-line"><div><span class="dotted">${dName}</span></div><div><strong>จำเลย</strong></div></div>
-          </div>
-
-          <div>ข้อหาหรือฐานความผิด <span class="dotted">${getVal('causeOfAction')}</span></div>
-          <div>จำนวนทุนทรัพย์ <span class="dotted">${Number(bahtStr).toLocaleString('en-US')}</span> บาท <span class="dotted">${satangStr}</span> สตางค์</div>
-
-          <p class="indent">
-            ข้าพเจ้า <span class="dotted">${pName}</span> เลขประจำตัวประชาชน <span class="dotted">${getVal('pId', '๑-๐๐๐๐-๐๐๐๐๐-๐๐-๐')}</span> โจทก์
-            <span class="dotted">${getVal('pRaceNat')}</span> <span class="dotted">${getVal('pOccAge')}</span>
-            <span class="dotted">${getVal('pAddress')}</span> <span class="dotted">${getVal('pContact')}</span>
-          </p>
-
-          <p class="indent">
-            ขอยื่นฟ้อง <span class="dotted">${dName}</span> เลขประจำตัวประชาชน <span class="dotted">${getVal('dId', '๑-๐๐๐๐-๐๐๐๐๐-๐๐-๐')}</span> จำเลย
-            <span class="dotted">${getVal('dRaceNat')}</span> <span class="dotted">${getVal('dOccAge')}</span>
-            <span class="dotted">${getVal('dAddress')}</span> <span class="dotted">${getVal('dContact')}</span>
-          </p>
-
-          <div style="font-weight:700; margin-top:8px;">มีข้อความตามที่จะกล่าวต่อไปนี้</div>
-          <p class="indent"><strong>ข้อ ๑.</strong> ${getVal('clause1', '[ระบุมูลแห่งคดี รายละเอียดสัญญา/การรับเงิน และอ้างเอกสารท้ายฟ้อง]')}</p>
-          <p class="indent"><strong>ข้อ ๒.</strong> ${getVal('clause2', '[ระบุการผิดนัดชำระ การทวงถาม หนังสือบอกกล่าว และอ้างเอกสารท้ายฟ้อง]')}</p>
-
-          <p class="indent">
-            การกระทำของจำเลยที่ไม่ชำระเงินต้นและดอกเบี้ยให้แก่โจทก์ตามสัญญาดังกล่าว เป็นการผิดนัดผิดสัญญาต่อโจทก์
-            จำเลยมีหน้าที่ต้องชดใช้เงินจำนวน ${formatMoney(p)} บาท (${numberToThaiText(p)}) และดอกเบี้ยในอัตราร้อยละ ${rate} ต่อปี
-            นับตั้งแต่${getVal('interestStartText', '[วันที่...]')} เป็นต้นมาจนถึงวันฟ้องเป็นระยะเวลา ${getVal('interestPeriodText', '[ระยะเวลา]')}
-            คิดเป็นเงิน ${formatMoney(acc)} บาท (${numberToThaiText(acc)})
-            รวมเป็นต้นเงินและดอกเบี้ยที่จำเลยจะต้องชำระให้แก่โจทก์เป็นเงินทั้งสิ้น ${formatMoney(total)} บาท (${numberToThaiText(total)})
-          </p>
-
-          <p class="indent">${getVal('damageSummary', 'การกระทำของจำเลยทำให้โจทก์ได้รับความเสียหาย จึงต้องนำคดีมาฟ้องต่อศาล เพื่อขอบารมีศาลเป็นที่พึ่งต่อไป')}</p>
-
-          <div style="text-align:center; font-weight:700; margin:12px 0;">ควรมิควรแล้วแต่จะโปรด</div>
-
-          <div class="divider-label">— คำขอท้ายคำฟ้องแพ่ง (แบบ ๕) —</div>
-          <div style="font-weight:700; margin-bottom:4px;">คำขอท้ายคำฟ้องแพ่ง</div>
-          <p class="indent">เพราะฉะนั้นขอศาลออกหมายเรียกตัวจำเลยมาพิจารณาพิพากษา และบังคับจำเลยตามคำขอต่อไปนี้</p>
-          <p class="indent"><strong>๑.</strong> ${getVal('prayer1')}</p>
-          <p class="indent"><strong>๒.</strong> ${getVal('prayer2')}</p>
-          <p class="indent"><strong>๓.</strong> ${getVal('prayer3', 'ให้จำเลยชดใช้ค่าฤชาธรรมเนียมและค่าทนายความแทนโจทก์')}</p>
-          ${(d.prayer4 || '').trim() ? `<p class="indent"><strong>๔.</strong> ${d.prayer4.trim()}</p>` : ''}
-
-          <p class="indent" style="margin-top:10px;">
-            ข้าพเจ้าได้ยื่นสำเนาคำฟ้องโดยข้อความถูกต้องเป็นอย่างเดียวกัน มาด้วย <span class="dotted">${getVal('copyCount', 'หนึ่ง')}</span> ฉบับ และรอฟังคำสั่งอยู่ ถ้าไม่รอให้ถือว่าทราบแล้ว
-          </p>
-
-          <div class="sig-right">
-            <div>ลงชื่อ <span class="dotted">${lawyerName}</span> ทนายความโจทก์</div>
-            <div>(${lawyerName})</div>
-          </div>
-
-          <div class="divider-label">— ท้ายคำฟ้อง (พลิก) —</div>
-          <div class="flip-box">
-            <p class="indent">
-              คำฟ้องฉบับนี้ข้าพเจ้า <span class="dotted">${lawyerName}</span> เลขประจำตัวประชาชน <span class="dotted">${getVal('lawyerId', '๑-๐๐๐๐-๐๐๐๐๐-๐๐-๐')}</span>
-              ทนายความใบอนุญาตที่ <span class="dotted">${getVal('lawyerLicense', '๐๐๐/๒๕๕๐')}</span>
-              <span class="dotted">${getVal('lawyerAddress')}</span> เป็นผู้เรียงและพิมพ์
-            </p>
-            <div class="sig-right">
-              <div>ลงชื่อ <span class="dotted">${lawyerName}</span> ผู้เรียงและพิมพ์</div>
-              <div>(${lawyerName})</div>
-            </div>
-            ${(d.writerName || '').trim() ? `
-              <p class="indent" style="margin-top:10px;">คำฟ้องฉบับนี้ข้าพเจ้า <span class="dotted">${d.writerName.trim()}</span> เป็นผู้เขียนหรือพิมพ์</p>
-              <div class="sig-right"><div>ลงชื่อ <span class="dotted">${d.writerName.trim()}</span> ผู้เขียนหรือพิมพ์</div></div>
-            ` : ''}
-          </div>
-        `;
-      }
-
-      if (currentDoc === 'notice') {
-        const signName = getVal('signName');
-        const signFull = (d.signFull || '').trim() || `(${signName})`;
-        html = `
-          <div style="text-align:right; margin-bottom:4px;">
-            <div>ทำที่ <span class="dotted">${getVal('noticePlace')}</span></div>
-            <div style="margin-top:8px;"><span class="dotted">${getVal('noticeDate')}</span></div>
-          </div>
-
-          <div style="margin-top:10px;"><strong>เรื่อง</strong> <span class="dotted">${getVal('noticeSubject')}</span></div>
-          <div style="margin-top:4px;"><strong>เรียน</strong> <span class="dotted">${getVal('noticeTo')}</span></div>
-          <div style="margin-top:4px;"><strong>อ้างถึง</strong> <span class="dotted">${getVal('noticeRef')}</span></div>
-
-          <p class="indent" style="margin-top:12px;">${getVal('noticePara1', '[บรรยายสัญญา มูลหนี้ วงเงิน เงื่อนไข และทรัพย์สินที่จำนอง/ประกัน]')}</p>
-          <p class="indent">${getVal('noticePara2', '[บรรยายการผิดนัดชำระ ยอดหนี้ค้างชำระ และความประสงค์ของเจ้าหนี้/ผู้มอบอำนาจ]')}</p>
-          <p class="indent">${getVal('noticePara3', '[ระบุคำบอกกล่าว กำหนดเวลาให้ชำระเสร็จสิ้น และผลทางกฎหมายหากเพิกเฉย]')}</p>
-
-          <div class="sig-right" style="margin-top:24px;">
-            <div style="text-align:center; margin-bottom:16px;">ขอแสดงความนับถือ</div>
-            <div><span class="dotted">${signName}</span></div>
-            <div>${signFull}</div>
-            <div><span class="dotted">${getVal('signRole', 'ทนายความผู้รับมอบอำนาจ')}</span></div>
-          </div>
-        `;
-      }
-
-      if (currentDoc === 'criminal_plaint') {
-        html = `
-          <div class="court-top-row">
-            <div style="font-weight:700; font-size:17px;">คำฟ้อง</div>
-            <div class="form-badge-box">แบบพิมพ์ศาล (แบบ ๔)</div>
-            <div>คดีหมายเลขดำที่ <span class="dotted">${getVal('blackCaseNo', 'อ. ........ / ๒๕....')}</span></div>
-          </div>
-          <div class="court-center"><div>ศาล <span class="dotted">${getVal('courtName', 'ศาลอาญา')}</span></div><div>ความ <span class="dotted">อาญา</span></div></div>
-          <div class="party-bracket">
-            <div class="party-line"><div><span class="dotted">${getVal('pName')}</span></div><div><strong>โจทก์</strong></div></div>
-            <div class="party-line"><div><span class="dotted">${getVal('dName')}</span></div><div><strong>จำเลย</strong></div></div>
-          </div>
-          <div>ฐานความผิด / บทมาตรา <span class="dotted">${getVal('offenseArticles')}</span></div>
-          <p class="indent"><strong>ข้อ ๑.</strong> ${getVal('fact1')}</p>
-          <p class="indent"><strong>ข้อ ๒.</strong> ${getVal('fact2')}</p>
-          <p class="indent">เหตุเกิดที่ <span class="dotted">${getVal('incidentPlace')}</span> เมื่อ <span class="dotted">${getVal('incidentTime')}</span></p>
-          <div class="divider-label">— คำขอท้ายคำฟ้องอาญา (แบบ ๖) —</div>
-          <p class="indent">${getVal('prayerCriminal', 'ขอศาลได้โปรดพิพากษาลงโทษจำเลยตามกฎหมาย')}</p>
-          <div class="sig-right"><div>ลงชื่อ <span class="dotted">${getVal('authorName')}</span> ผู้เรียงและฟ้อง</div></div>
-        `;
-      }
-
-      if (currentDoc === 'defense') {
-        html = `
-          <div class="court-top-row">
-            <div style="font-weight:700; font-size:17px;">คำให้การ</div>
-            <div class="form-badge-box">แบบพิมพ์ศาล (แบบ ๑๑)</div>
-            <div>คดีหมายเลขดำที่ <span class="dotted">${getVal('blackCaseNo')}</span></div>
-          </div>
-          <div class="court-center"><div>ศาล <span class="dotted">${getVal('courtName')}</span></div></div>
-          <div class="party-bracket">
-            <div class="party-line"><div><span class="dotted">${getVal('pName')}</span></div><div><strong>โจทก์</strong></div></div>
-            <div class="party-line"><div><span class="dotted">${getVal('dName')}</span></div><div><strong>จำเลย</strong></div></div>
-          </div>
-          <p class="indent"><strong>ข้อ ๑.</strong> ${getVal('pleaFacts')}</p>
-          <p class="indent"><strong>ข้อ ๒.</strong> ${getVal('defenseArguments')}</p>
-          <div class="divider-label">— คำขอท้ายคำให้การ —</div>
-          <p class="indent">${getVal('defensePrayer', 'ขอศาลได้โปรดพิพากษายกฟ้องโจทก์')}</p>
-          <div class="sig-right"><div>ลงชื่อ <span class="dotted">${getVal('lawyerName')}</span> ทนายความจำเลย</div></div>
-        `;
-      }
-
-      if (currentDoc === 'petition') {
-        html = `
-          <div class="court-top-row">
-            <div style="font-weight:700; font-size:17px;">${getVal('petitionType', 'คำร้อง / คำแถลง')}</div>
-            <div class="form-badge-box">แบบพิมพ์ศาล (แบบ ๗)</div>
-            <div>คดีหมายเลขที่ <span class="dotted">${getVal('caseNo')}</span></div>
-          </div>
-          <div class="court-center"><div>ศาล <span class="dotted">${getVal('courtName')}</span></div></div>
-          <p class="indent">ข้าพเจ้า <span class="dotted">${getVal('applicantName')}</span> ขอเสนอเรื่องต่อศาล ดังนี้</p>
-          <p class="indent"><strong>ข้อ ๑.</strong> ${getVal('petitionFacts')}</p>
-          <div class="divider-label">— คำขอท้าย —</div>
-          <p class="indent">${getVal('petitionPrayer')}</p>
-          <div class="sig-right"><div>ลงชื่อ <span class="dotted">${getVal('lawyerName')}</span> ผู้ยื่น / ทนายความ</div></div>
-        `;
-      }
-
-      document.getElementById('courtDocumentPreview').innerHTML = html;
-    }
-
-    function selectDocType(docKey) {
-      currentDoc = docKey;
-      document.querySelectorAll('.doc-tab').forEach(b => b.classList.toggle('active', b.dataset.doc === docKey));
-      document.getElementById('formPanelTitle').textContent = '📝 ' + DOC_META[docKey].title;
-      document.getElementById('formDocBadge').textContent = DOC_META[docKey].badge;
-      document.getElementById('dynamicFormContainer').innerHTML = buildFormHTML();
-      renderPreview();
-    }
-
-    function loadSampleForCurrentDoc() {
-      if (currentDoc === 'civil_plaint') {
-        store.civil_plaint = {
-          courtName: 'แพ่ง',
-          blackCaseNo: 'พ. ........ / ๒๕๖๓',
-          filingDay: '๒๙',
-          filingMonth: 'กันยายน',
-          filingYear: '๒๕๖๓',
-          pName: 'นายเก็บออม มั่งมี',
-          dName: 'นางหงส์ ชอบซื้อ',
-          causeOfAction: 'ผิดสัญญากู้ยืมเงิน',
-          pId: '๑-๐๐๐๐-๐๐๐๐๐-๐๐-๐',
-          pRaceNat: 'เชื้อชาติ ไทย สัญชาติ ไทย',
-          pOccAge: 'อาชีพ ค้าขาย อายุ ๕๐ ปี',
-          pAddress: 'อยู่บ้านเลขที่ ๑ หมู่ที่ ๑ ถนนรัชดาภิเษก แขวงวงศ์สว่าง เขตบางซื่อ กรุงเทพมหานคร ๑๐๘๐๐',
-          pContact: 'โทรศัพท์ - โทรสาร - ไปรษณีย์อิเล็กทรอนิกส์ -',
-          dId: '๑-๐๐๐๐-๐๐๐๐๐-๐๐-๐',
-          dRaceNat: 'เชื้อชาติ ไทย สัญชาติ ไทย',
-          dOccAge: 'อาชีพ ค้าขาย อายุ ๔๐ ปี',
-          dAddress: 'อยู่บ้านเลขที่ ๑๑๑ หมู่ที่ ๕ ถนนรัชดาภิเษก แขวงวงศ์สว่าง เขตบางซื่อ กรุงเทพมหานคร ๑๐๘๐๐',
-          dContact: 'โทรศัพท์ - โทรสาร - ไปรษณีย์อิเล็กทรอนิกส์ -',
-          clause1: 'เมื่อวันที่ ๒๗ มิถุนายน ๒๕๖๒ จำเลยได้ทำสัญญากู้ยืมเงินจำนวน ๕๐๐,๐๐๐ บาท (ห้าแสนบาทถ้วน) โดยโจทก์คิดอัตราดอกเบี้ยร้อยละ ๑๐ ต่อปี โดยจำเลยตกลงชำระหนี้กำหนดระยะเวลา ๑ ปี คือภายในวันที่ ๒๗ มิถุนายน ๒๕๖๓ หากจำเลยประพฤติผิดสัญญาข้อหนึ่งข้อใดยอมให้โจทก์ฟ้องเรียกเงินต้นและดอกเบี้ยตามกฎหมาย ในวันทำสัญญาจำเลยได้รับเงินไปจากโจทก์ครบถ้วนเรียบร้อยแล้ว รายละเอียดปรากฏตามหนังสือสัญญากู้ยืมเงินฉบับลงวันที่ ๒๗ มิถุนายน ๒๕๖๒ เอกสารท้ายฟ้องหมายเลข ๑',
-          clause2: 'หลังจากจำเลยกู้ยืมเงินไปจากโจทก์ ต่อมาเมื่อครบกำหนดชำระหนี้ให้กับโจทก์ปรากฏว่าจำเลยมิได้ชำระเงินต้นและดอกเบี้ยให้แก่โจทก์แต่อย่างใด และโจทก์ไม่ประสงค์ให้จำเลยกู้ยืมอีกต่อไป โจทก์จึงได้ติดต่อทวงถามให้จำเลยชำระเงินดังกล่าวให้แก่โจทก์หลายครั้งแล้วแต่จำเลยเพิกเฉย ต่อมาโจทก์ได้มอบหมายให้ทนายความมีหนังสือบอกกล่าวทวงถามไปยังจำเลย แต่จำเลยยังคงเพิกเฉย รายละเอียดปรากฏตามหนังสือบอกกล่าวและใบตอบรับลงทะเบียนทางไปรษณีย์ เอกสารท้ายคำฟ้องหมายเลข ๒, ๓ และ ๔ ตามลำดับ',
-          principal: '500000',
-          interestRate: '10',
-          accruedInterest: '62499.99',
-          interestStartText: 'วันที่ ๒๗ มิถุนายน ๒๕๖๒',
-          interestPeriodText: '๑ ปี ๓ เดือน',
-          damageSummary: 'การกระทำของจำเลยทำให้โจทก์ได้รับความเสียหาย กล่าวคือไม่ได้รับเงินที่จำเลยกู้ยืมจากโจทก์ไป โจทก์ไม่มีทางอื่นใดที่จะบังคับให้จำเลยชำระเงินดังกล่าวให้แก่โจทก์ได้ จึงต้องนำคดีมาฟ้องต่อศาล เพื่อขอบารมีศาลเป็นที่พึ่งต่อไป',
-          prayer1: 'ให้จำเลยชำระเงินจำนวน 562,499.99 บาท (ห้าแสนหกหมื่นสองพันสี่ร้อยเก้าสิบเก้าบาทเก้าสิบเก้าสตางค์) ให้กับโจทก์',
-          prayer2: 'ให้จำเลยชำระดอกเบี้ยในอัตราร้อยละ 10 ต่อปี ของต้นเงินจำนวน 500,000.00 บาท (ห้าแสนบาทถ้วน) นับถัดจากวันฟ้องเป็นต้นไป จนกว่าจะชำระเงินให้แก่โจทก์เสร็จสิ้น',
-          prayer3: 'ให้จำเลยชดใช้ค่าฤชาธรรมเนียมและค่าทนายความแทนโจทก์',
-          prayer4: '',
-          copyCount: 'หนึ่ง',
-          lawyerName: 'ขาว ยุติธรรม',
-          lawyerId: '๑-๐๐๐๐-๐๐๐๐๐-๐๐-๐',
-          lawyerLicense: '๐๐๐/๒๕๕๐',
-          lawyerAddress: 'อยู่บ้านเลขที่ ๓๓ แขวงวงศ์สว่าง เขตบางซื่อ กรุงเทพมหานคร ๑๐๘๐๐ โทรศัพท์ -',
-          writerName: ''
-        };
-      } else if (currentDoc === 'notice') {
-        store.notice = {
-          noticePlace: 'เลขที่ ๑ ซอยธนดาภ ๓ ถนนรัชดาภิเษก ๗๐ แขวงวงศ์สว่าง เขตบางซื่อ กรุงเทพมหานคร',
-          noticeDate: '๑ ตุลาคม ๒๕๕๙',
-          noticeSubject: 'ให้ชำระหนี้เงินกู้และบอกกล่าวบังคับจำนอง',
-          noticeTo: 'นาง ก. ดีงาม ในฐานะผู้กู้และผู้จำนอง',
-          noticeRef: 'หนังสือสัญญากู้ยืมและสัญญาจำนองฉบับลงวันที่ ๑ มกราคม ๒๕๕๕',
-          noticePara1: 'ตามที่ท่านได้ทำสัญญากู้ยืมเงินไว้กับนาง ก. สุขสบาย เมื่อวันที่ ๑ มกราคม ๒๕๕๕ เป็นจำนวนเงิน ๕,๐๐๐,๐๐๐ บาท (ห้าล้านบาทถ้วน) กำหนดชำระ ๓ ปี คิดดอกเบี้ยร้อยละ ๑๒ ต่อปี และเพื่อเป็นประกันการชำระหนี้ตามสัญญากู้ยืมเงินฉบับดังกล่าวข้างต้น ท่านได้นำโฉนดที่ดินเลขที่ ๑๑๑๑ เลขที่ ๒๒๒ ตำบลละหาร อำเภอบางบัวทอง จังหวัดนนทบุรี ไปจดทะเบียนจำนองเป็นประกันหนี้ไว้กับสำนักงานที่ดินสาขาบางบัวทอง จังหวัดนนทบุรี ซึ่งในการกู้ยืมเงินจำนวนดังกล่าวข้างต้นท่านได้รับเงินครบถ้วนแล้ว',
-          noticePara2: 'บัดนี้ ปรากฏว่าท่านได้ผิดสัญญากู้ยืมเงินโดยมีหนี้ค้างชำระตามสัญญากู้ยืมเงินเป็นเงินต้นและดอกเบี้ยรวมเป็นเงินทั้งสิ้น ๓,๕๐๐,๐๐๐ บาท (สามล้านห้าแสนบาทถ้วน) ซึ่งนาง ก. สุขสบาย มีความประสงค์เรียกหนี้ทั้งหมดคืน จึงมอบอำนาจให้ข้าพเจ้าดำเนินการกับท่านตามกฎหมาย',
-          noticePara3: 'ฉะนั้น ข้าพเจ้าในฐานะทนายความผู้รับมอบอำนาจจากนาง ก. สุขสบาย จึงขอบอกกล่าวบังคับจำนองมายังท่าน โดยขอให้ท่านนำต้นเงินและดอกเบี้ยที่ค้างชำระทั้งสิ้นจำนวน ๓,๕๐๐,๐๐๐ บาท (สามล้านห้าแสนบาทถ้วน) พร้อมดอกเบี้ยในอัตราร้อยละ ๑๒ ต่อปี มาชำระให้เสร็จสิ้นภายใน ๖๐ วัน นับแต่วันที่ท่านได้รับหนังสือฉบับนี้ หากท่านเพิกเฉยไม่ปฏิบัติตามหนังสือฉบับนี้ ข้าพเจ้ามีความจำเป็นอย่างยิ่งที่จะต้องดำเนินคดีและบังคับจำนองกับท่านตามกฎหมาย',
-          signName: 'ค. ยุติธรรม',
-          signFull: '(นาย ค. ยุติธรรม)',
-          signRole: 'ทนายความผู้รับมอบอำนาจ'
-        };
-      } else if (currentDoc === 'criminal_plaint') {
-        store.criminal_plaint = {
-          courtName: 'ศาลอาญา',
-          blackCaseNo: 'อ. ........ / ๒๕๕๖',
-          pName: 'พนักงานอัยการ',
-          dName: 'ผู้ต้องหาที่ ๑ ถึงที่ ๑๕',
-          offenseArticles: 'ความผิดฐานร่วมกันเป็นซ่องโจร ตาม ป.อ. มาตรา ๘๓ และมาตรา ๒๑๐',
-          incidentTime: 'คืนวันศุกร์ที่ ๑๕ มีนาคม ๒๕๕๖ เวลาประมาณ ๐๒.๐๐ น.',
-          incidentPlace: 'แขวงบางกอกน้อย กรุงเทพมหานคร',
-          fact1: 'ผู้ต้องหาที่ ๑ ถึงที่ ๑๕ ได้ร่วมปรึกษาหารือกันเพื่อที่จะเข้าไปลักทรัพย์ในโรงงานผลิตอาหารกระป๋องของบริษัท อิสระอุตสาหกรรม จำกัด อันเป็นความผิดที่มีระวางโทษจำคุกอย่างสูงตั้งแต่หนึ่งปีขึ้นไป',
-          fact2: 'ผู้ต้องหาที่ ๑ แต่งตัวอำพรางสวมชุดสีดำ มีหนวดเคราปลอม และร่วมประชุมปรึกษาหารือกับพวกจนครบ ๑๕ คน ณ ที่เกิดเหตุ เจ้าพนักงานตำรวจได้เข้าจับกุมไว้ได้และรับสารภาพในชั้นสอบสวน',
-          prayerCriminal: 'ขอศาลได้โปรดพิพากษาลงโทษจำเลยทั้งสิบห้าคนตามประมวลกฎหมายอาญา มาตรา ๘๓ และมาตรา ๒๑๐',
-          authorName: 'พนักงานอัยการผู้เรียงและฟ้อง'
-        };
-      } else if (currentDoc === 'defense') {
-        store.defense = {
-          courtName: 'ศาลแพ่ง',
-          blackCaseNo: 'พ. ........ / ๒๕๖๙',
-          pName: 'โจทก์',
-          dName: 'จำเลย',
-          pleaFacts: 'จำเลยปฏิเสธข้ออ้างและข้อหาตามคำฟ้องโจทก์ทั้งหมด',
-          defenseArguments: 'ขาดอายุความฟ้องร้อง / ไม่มีมูลหนี้ค้างชำระตามฟ้อง',
-          defensePrayer: 'ขอศาลได้โปรดพิพากษายกฟ้องโจทก์',
-          lawyerName: 'ทนายความจำเลย'
-        };
-      } else {
-        store.petition = {
-          petitionType: 'คำร้องขอเลื่อนคดี',
-          courtName: 'ศาลแพ่ง',
-          caseNo: 'พ. ........ / ๒๕๖๙',
-          applicantName: 'ทนายความโจทก์ / จำเลย',
-          petitionFacts: 'พยานสำคัญติดภารกิจไม่สามารถมาเบิกความได้ทันตามนัด',
-          petitionPrayer: 'ขอศาลได้โปรดอนุญาตให้เลื่อนการพิจารณาออกไปตามที่เห็นสมควร',
-          lawyerName: 'ทนายความผู้ยื่นคำร้อง'
-        };
-      }
-      document.getElementById('dynamicFormContainer').innerHTML = buildFormHTML();
-      renderPreview();
-      showToast('โหลดตัวอย่างเรียบร้อย');
-    }
-
-    function clearCurrentFields() {
-      store[currentDoc] = {};
-      document.getElementById('dynamicFormContainer').innerHTML = buildFormHTML();
-      renderPreview();
-      showToast('ล้างข้อมูลหมวดนี้แล้ว');
-    }
-
-    function exportWord() {
-      const content = document.getElementById('courtDocumentPreview').innerHTML;
-      const docHtml = `
-        <html xmlns:o='urn:schemas-microsoft-com:office:office'
-              xmlns:w='urn:schemas-microsoft-com:office:word'
-              xmlns='http://www.w3.org/TR/REC-html40'>
-        <head><meta charset="utf-8"><title>${DOC_META[currentDoc].title}</title>
-        <style>
-          body { font-family: 'TH Sarabun New', 'Sarabun', serif; font-size: 16pt; line-height: 1.5; }
-          .indent { text-indent: 2.5em; text-align: justify; }
-          .party-bracket { border-top: 1px solid #000; border-bottom: 1px solid #000; padding: 6px 0; }
-          .sig-right { text-align: right; margin-top: 20px; }
-        </style></head><body>${content}</body></html>
-      `;
-      const blob = new Blob(['\ufeff', docHtml], { type: 'application/msword' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `ร่าง_${DOC_META[currentDoc].title}.doc`;
-      a.click();
-      URL.revokeObjectURL(url);
-      showToast('ส่งออกไฟล์ Word เรียบร้อย');
-    }
-
-    function copyPlainText() {
-      const text = document.getElementById('courtDocumentPreview').innerText;
-      navigator.clipboard.writeText(text).then(() => showToast('คัดลอกร่างเอกสารแล้ว'));
-    }
-
-    function shareDraft() {
-      const text = document.getElementById('courtDocumentPreview').innerText;
-      if (navigator.share) {
-        navigator.share({ title: DOC_META[currentDoc].title, text }).catch(() => {});
-      } else {
-        copyPlainText();
-      }
-    }
-
-    const STORAGE_KEY = 'legal_draft_studio_v3_saved';
-    function getSavedDrafts() {
-      try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); }
-      catch { return {}; }
-    }
-    function refreshSavedDropdown() {
-      const drafts = getSavedDrafts();
-      const sel = document.getElementById('savedDraftsSelect');
-      sel.innerHTML = '<option value="">-- แบบร่างที่บันทึกไว้ --</option>';
-      Object.keys(drafts).forEach(k => {
-        const opt = document.createElement('option');
-        opt.value = k;
-        opt.textContent = k;
-        sel.appendChild(opt);
+      const promptTxt = (document.getElementById('problemPrompt').value || '').trim();
+      const catSelect = document.getElementById('docTargetSelect');
+      const catVal = catSelect.value;
+      const catLabel = catSelect.options[catSelect.selectedIndex].text;
+      const firstLine = promptTxt.split(/\r?\n/)[0]?.slice(0, 42) || 'แบบฝึกหัดร่างกฎหมาย';
+      const list = getHistory();
+      list.unshift({
+        title: firstLine,
+        category: catVal,
+        categoryLabel: catLabel,
+        savedAt: new Date().toLocaleString('th-TH'),
+        prompt: promptTxt,
+        answer: ans
       });
+      localStorage.setItem(HIST_STORAGE, JSON.stringify(list.slice(0, 20)));
+      renderHistory();
+      if (showMsg) showToast('บันทึกประวัติการฝึกเขียนแล้ว');
     }
-    function saveCurrentDraft() {
-      const d = store[currentDoc];
-      const def = `[${DOC_META[currentDoc].title}] ${d.pName || d.noticeSubject || 'แบบร่าง'}`;
-      const name = prompt('ตั้งชื่อแบบร่างสำหรับบันทึก:', def);
-      if (!name) return;
-      const drafts = getSavedDrafts();
-      drafts[name] = { docType: currentDoc, data: { ...d } };
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(drafts));
-      refreshSavedDropdown();
-      showToast(`บันทึก "${name}" แล้ว`);
-    }
-    function loadSavedDraft(name) {
-      if (!name) return;
-      const item = getSavedDrafts()[name];
+
+    function loadHistoryItem(idx) {
+      const item = getHistory()[idx];
       if (!item) return;
-      store[item.docType] = { ...item.data };
-      selectDocType(item.docType);
-      showToast(`เปิด "${name}" แล้ว`);
+      if (item.category && document.getElementById('docTargetSelect').querySelector(`option[value="${item.category}"]`)) {
+        document.getElementById('docTargetSelect').value = item.category;
+      }
+      document.getElementById('problemPrompt').value = item.prompt || '';
+      document.getElementById('userDraftAnswer').value = item.answer || '';
+      updateStats();
+      showToast('เปิดคำตอบที่บันทึกไว้แล้ว');
     }
 
-    window.addEventListener('load', () => {
-      setTimeout(() => {
-        const sp = document.getElementById('legalSplash');
-        if (sp) sp.classList.add('hide');
-      }, 650);
-    });
-
-    refreshSavedDropdown();
-    selectDocType('civil_plaint');
-    loadSampleForCurrentDoc();
+    applyTheme(localStorage.getItem(THEME_STORAGE) || 'dark');
+    document.getElementById('geminiKeyInput').value = localStorage.getItem(KEY_STORAGE) || '';
+    updateKeyStatus();
+    loadProblemForCategory('civil_plaint', 0);
+    updateStats();
+    renderHistory();
   </script>
 </body>
 </html>
